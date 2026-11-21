@@ -1,0 +1,294 @@
+[
+  {
+    "qid": 1,
+    "expected": "SocialMin_OldAgeAll_2013_00_Policy_v1",
+    "status": "FOUND",
+    "matches": [
+      "SocialMin_OldAgeAll_2013_00_Policy_v1.pdf"
+    ]
+  },
+  {
+    "qid": 2,
+    "expected": "Agri_NationalSocialSecurityStrategy_2015_07_Strategy_v1",
+    "status": "MISSING",
+    "matches": []
+  },
+  {
+    "qid": 2,
+    "expected": "Agri_SocialWelfareCitizensCharter_0000_00_Charter_v1",
+    "status": "MISSING",
+    "matches": []
+  },
+  {
+    "qid": 3,
+    "expected": "Agri_NationalSocialSecurityStrategy_2015_07_Strategy_v1",
+    "status": "MISSING",
+    "matches": []
+  },
+  {
+    "qid": 3,
+    "expected": "Agri_SocialWelfareCitizensCharter",
+    "status": "MISSING",
+    "matches": []
+  },
+  {
+    "qid": 3,
+    "expected": "Agri_RabiCropsIncentive_2025_09_Order_v1",
+    "status": "MISSING",
+    "matches": []
+  },
+  {
+    "qid": 3,
+    "expected": "Agri_BoroHybridRiceIncentive_2025_10_Order_v1",
+    "status": "MISSING",
+    "matches": []
+  },
+  {
+    "qid": 4,
+    "expected": "Agri_FarmerCardIncentive_2026_03_Order_v1",
+    "status": "MISSING",
+    "matches": []
+  },
+  {
+    "qid": 4,
+    "expected": "Agri_NationalSocialSecurityStrategy_2015_07_Strategy_v1",
+    "status": "MISSING",
+    "matches": []
+  },
+  {
+    "qid": 5,
+    "expected": "Agri_AgriculturalFarmWorkerRecruitmentControlPolicy_2017_06_Policy_v1",
+    "status": "MISSING",
+    "matches": []
+  },
+  {
+    "qid": 5,
+    "expected": "Agri_NationalSocialSecurityStrategy_2015_07_Strategy_v1",
+    "status": "MISSING",
+    "matches": []
+  },
+  {
+    "qid": 6,
+    "expected": "Agri_FertilizerDealerPolicy_2025_11_Policy_v1",
+    "status": "MISSING",
+    "matches": []
+  },
+  {
+    "qid": 6,
+    "expected": "Agri_FertilizerDealerPolicy_2009_08_Policy_v1",
+    "status": "MISSING",
+    "matches": []
+  },
+  {
+    "qid": 6,
+    "expected": "Agri_FertilizerControlOrder_1999_12_Order_v1",
+    "status": "MISSING",
+    "matches": []
+  },
+  {
+    "qid": 7,
+    "expected": "Agri_GrievanceRedressSystem_2018_12_Guideline_v1",
+    "status": "MISSING",
+    "matches": []
+  },
+  {
+    "qid": 7,
+    "expected": "Agri_GRSComplaintRedressActionPlan_2024_00_ActionPlan_v1",
+    "status": "MISSING",
+    "matches": []
+  },
+  {
+    "qid": 8,
+    "expected": "Agri_NationalSocialSecurityStrategy_2015_07_Strategy_v1",
+    "status": "MISSING",
+    "matches": []
+  },
+  {
+    "qid": 8,
+    "expected": "Agri_SDGMinistryMapping_2016_09_Handbook_v1",
+    "status": "MISSING",
+    "matches": []
+  },
+  {
+    "qid": 9,
+    "expected": "Agri_NationalSocialSecurityStrategy_2015_07_Strategy_v1",
+    "status": "MISSING",
+    "matches": []
+  },
+  {
+    "qid": 9,
+    "expected": "Agri_SDGMinistryMapping_2016_09_Handbook_v1",
+    "status": "MISSING",
+    "matches": []
+  },
+  {
+    "qid": 10,
+    "expected": "Agri_DAERecruitment_1985_02_Rules_v1",
+    "status": "MISSING",
+    "matches": []
+  },
+  {
+    "qid": 10,
+    "expected": "Agri_BARIServiceRegulation_2011_07_Regulation_v1",
+    "status": "MISSING",
+    "matches": []
+  },
+  {
+    "qid": 11,
+    "expected": "Agri_NationalSocialSecurityStrategy_2015_07_Strategy_v1",
+    "status": "MISSING",
+    "matches": []
+  },
+  {
+    "qid": 12,
+    "expected": "Agri_BoroHybridRiceIncentive_2025_10_Order_v1",
+    "status": "MISSING",
+    "matches": []
+  },
+  {
+    "qid": 12,
+    "expected": "Agri_BoroUfshiIncentive_2025_10_Order_v1",
+    "status": "MISSING",
+    "matches": []
+  },
+  {
+    "qid": 13,
+    "expected": "Agri_FertilizerManagementActAndNonUreaSubsidy_2006_02_Act_v1",
+    "status": "MISSING",
+    "matches": []
+  },
+  {
+    "qid": 14,
+    "expected": "Agri_GroundwaterManagementForAgriculture_2019_05_Regulation_v1",
+    "status": "MISSING",
+    "matches": []
+  },
+  {
+    "qid": 14,
+    "expected": "Agri_GroundwaterManagementAct_2018_01_Act_v1",
+    "status": "MISSING",
+    "matches": []
+  },
+  {
+    "qid": 15,
+    "expected": "Agri_EarlyShortDurationCropVarietyTechnologyPolicy_2021_08_Policy_v1",
+    "status": "MISSING",
+    "matches": []
+  },
+  {
+    "qid": 15,
+    "expected": "Agri_NationalAgriculturalPolicy_2018_08_Policy_v1",
+    "status": "MISSING",
+    "matches": []
+  },
+  {
+    "qid": 16,
+    "expected": "Agri_FarmerCardIncentive_2026_03_Order_v1",
+    "status": "MISSING",
+    "matches": []
+  },
+  {
+    "qid": 17,
+    "expected": "Agri_GrievanceRedressSystem_2018_12_Guideline_v1",
+    "status": "MISSING",
+    "matches": []
+  },
+  {
+    "qid": 18,
+    "expected": "Agri_GrievanceRedressSystem_2018_12_Guideline_v1",
+    "status": "MISSING",
+    "matches": []
+  },
+  {
+    "qid": 18,
+    "expected": "Agri_NationalIntegrityStrategyActionPlan_2023_11_ActionPlan_v1",
+    "status": "MISSING",
+    "matches": []
+  },
+  {
+    "qid": 19,
+    "expected": "Agri_NationalAgriculturalPolicy_2018_08_Policy_v1",
+    "status": "MISSING",
+    "matches": []
+  },
+  {
+    "qid": 19,
+    "expected": "Agri_NationalAgriExtensionPolicy_2020_00_Policy_v1",
+    "status": "MISSING",
+    "matches": []
+  },
+  {
+    "qid": 20,
+    "expected": "Agri_PesticidesAct_2018_07_Act_v1",
+    "status": "MISSING",
+    "matches": []
+  },
+  {
+    "qid": 20,
+    "expected": "Agri_IPMPolicy_2002_01_Policy_v1",
+    "status": "MISSING",
+    "matches": []
+  },
+  {
+    "qid": 21,
+    "expected": "Agri_RabiCropsIncentiveFundRelease_2025_09_Order_v1",
+    "status": "MISSING",
+    "matches": []
+  },
+  {
+    "qid": 21,
+    "expected": "Agri_MinistryOfAgricultureAnnualReport_2021_10_Report_v1",
+    "status": "MISSING",
+    "matches": []
+  },
+  {
+    "qid": 23,
+    "expected": "SW_DEPR_Bede, Dalit, AND Harijan_2013_00_Policy_v3",
+    "status": "FOUND",
+    "matches": [
+      "SW_DEPR_Bede, Dalit, AND Harijan_2013_00_Policy_v3"
+    ]
+  },
+  {
+    "qid": 24,
+    "expected": "SM_Family_Card_Policies_03_03_2026_v1",
+    "status": "FOUND",
+    "matches": [
+      "SM_Family_Card_Policies_03_03_2026_v1"
+    ]
+  },
+  {
+    "qid": 25,
+    "expected": "SM_Family_Card_Policies_03_03_2026_v1",
+    "status": "FOUND",
+    "matches": [
+      "SM_Family_Card_Policies_03_03_2026_v1"
+    ]
+  },
+  {
+    "qid": 30,
+    "expected": "National Strategy for Disaster Risk Financing",
+    "status": "FOUND",
+    "matches": [
+      "National Strategy for Disaster Risk Financing"
+    ]
+  },
+  {
+    "qid": 31,
+    "expected": "National Strategy for Disaster Risk Financing",
+    "status": "FOUND",
+    "matches": [
+      "National Strategy for Disaster Risk Financing"
+    ]
+  },
+  {
+    "qid": 32,
+    "expected": "গ্রামীণ অবকাঠামো রক্ষণাবেক্ষণ",
+    "status": "FOUND",
+    "matches": [
+      "DM_TR_Alloc_চলতি ২০২৪-২৫ অর্থবছরে গ্রামীণ অবকাঠামো রক্ষণাবেক্ষণ (টিআর) কর্মসূচির",
+      "গ্রামীণ অবকাঠামো রক্ষণাবেক্ষণ (টিআর-খাদ্যশস্য-নগদ টাকা) কর্মসূচি বাস্তবায়ন নির্দ",
+      "গ্রামীণ অবকাঠামো রক্ষণাবেক্ষণ (টিআর-খাদ্যশস্য - নগদ টাকা) কর্মসূচি বাস্তবায়ন নির"
+    ]
+  }
+]

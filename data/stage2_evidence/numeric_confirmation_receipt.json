@@ -1,0 +1,27 @@
+{
+  "scope": "previously_confirmed_numeric_values_only;_not_full_OCR_reference_approval",
+  "origin": "user confirmation 2026-10-12",
+  "documents": {
+    "SocialMin_OldAgeAll_2013_00_Policy_v1.pdf": {
+      "approval_origin": "user confirmation 2026-10-12",
+      "facts": {
+        "male_age": 65,
+        "female_age": 62
+      }
+    },
+    "SW_DEPR_Bede, Dalit, AND Harijan_2013_00_Policy_v3": {
+      "approval_origin": "user confirmation 2026-10-12",
+      "facts": {
+        "age": 50,
+        "income_limit": 36000
+      }
+    },
+    "SW_Tea Workers_2013_00_Policy_v1": {
+      "approval_origin": "user confirmation 2026-10-12",
+      "facts": {
+        "age": 18,
+        "income_limit": 36000
+      }
+    }
+  }
+}

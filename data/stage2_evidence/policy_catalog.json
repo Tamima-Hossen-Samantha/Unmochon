@@ -1,0 +1,30 @@
+{
+  "SocialMin_OldAgeAll_2013_00_Policy_v1.pdf": {
+    "program": "old_age",
+    "policy_year": 2013,
+    "document_kind": "policy",
+    "policy_year_basis": "historical_document_title_and_reviewed_pilot_source",
+    "source_filename": "1dc1cb350560492899dae073c1971b42.pdf"
+  },
+  "SW_DEPR_Bede, Dalit, AND Harijan_2013_00_Policy_v3": {
+    "program": "bede_dalit_harijan",
+    "policy_year": 2013,
+    "document_kind": "policy",
+    "policy_year_basis": "historical_document_title_and_reviewed_pilot_source",
+    "source_filename": "4bdc4d21-cd61-4a20-b368-069eb3b7abbb.pdf"
+  },
+  "SW_Tea Workers_2013_00_Policy_v1": {
+    "program": "tea_workers",
+    "policy_year": 2013,
+    "document_kind": "policy",
+    "policy_year_basis": "historical_document_title_and_reviewed_pilot_source",
+    "source_filename": "2f02ac431d4f42aabe0342647f8f7259.pdf"
+  },
+  "জাতীয় কৃষি বিপণন নীতি ২০২৩": {
+    "program": "agricultural_marketing",
+    "policy_year": 2023,
+    "document_kind": "policy",
+    "policy_year_basis": "historical_document_title_and_reviewed_pilot_source",
+    "source_filename": "66402ae51c0246e394473bf0eba7e8f5.pdf"
+  }
+}

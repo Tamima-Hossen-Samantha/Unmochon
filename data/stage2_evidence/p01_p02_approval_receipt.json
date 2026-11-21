@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "approval_scope": "P01_and_P02_source_text_corrections_only",
+  "candidate_corpus_sha256": "394ce02a45caf1e645d3cc6398d56a85647861fdbe87f9129891f69742cf54f6",
+  "patches": [
+    {
+      "patch_id": "P01",
+      "clause_id": "জাতীয় কৃষি বিপণন নীতি ২০২৩_C0038",
+      "approved_span": "জাতীয় কৃষি বিপণন নীতি ২০২৩ প্রতি পাঁচ বছরে পর্যালোচনা করা হবে।",
+      "source_filename": "66402ae51c0246e394473bf0eba7e8f5.pdf",
+      "pdf_viewer_page": 27,
+      "status": "approved",
+      "reviewer": "chat_user",
+      "reviewed_at": "2026-10-13T15:43:07+06:00",
+      "approval_evidence": "P01 ঠিক, P02 ঠিক",
+      "approved_span_sha256": "21ded8c654a91844944a44ebda5ebf933e6e78ebbf7af2c8d866f61c815da498",
+      "indexed_clause_text_sha256": "67cf04fd370aaa5871e86b848f5936e336e0c0b628d7f4ecd78066dcd7c5e30a"
+    },
+    {
+      "patch_id": "P02",
+      "clause_id": "SW_DEPR_Bede, Dalit, AND Harijan_2013_00_Policy_v3_C0032",
+      "approved_span": "৪. সর্বনিম্ন ৫০ বছর বয়স হতে হবে। ভাতা প্রাপ্তির ক্ষেত্রে সরকার কর্তৃক সময় সময় নির্ধারিত বয়স অনুসরণ করতে হবে;",
+      "source_filename": "4bdc4d21-cd61-4a20-b368-069eb3b7abbb.pdf",
+      "pdf_viewer_page": 11,
+      "status": "approved",
+      "reviewer": "chat_user",
+      "reviewed_at": "2026-10-13T15:43:07+06:00",
+      "approval_evidence": "P01 ঠিক, P02 ঠিক",
+      "approved_span_sha256": "4111f89e6e75da6a7f72828263f7a494e1e6fc1f34cccd4d8d82704a2a08acca",
+      "indexed_clause_text_sha256": "4111f89e6e75da6a7f72828263f7a494e1e6fc1f34cccd4d8d82704a2a08acca"
+    }
+  ],
+  "query_labels_approved_by_this_message": 0,
+  "full_ocr_references_approved_by_this_message": false,
+  "production_approved_by_this_message": false,
+  "index_text_or_embeddings_changed": false
+}

@@ -1,0 +1,1644 @@
+{
+  "1": {
+    "question_bn": "বয়স্ক ভাতা পেতে সর্বনিম্ন বয়স কত হতে হবে?",
+    "ministry": "Social Welfare",
+    "intents": [
+      "age"
+    ],
+    "expected_docs": [
+      "SocialMin_OldAgeAll_2013_00_Policy_v1"
+    ],
+    "weight_enabled": true,
+    "route": "normal",
+    "top_returned": {
+      "clause_id": "SW_DEPR_Bede, Dalit, AND Harijan_2013_00_Policy_v3_C0032",
+      "doc_id": "SW_DEPR_Bede, Dalit, AND Harijan_2013_00_Policy_v3",
+      "score": 1.35,
+      "confidence_tier": "high",
+      "components": {
+        "max_extractor_conf": 0.95,
+        "semantic": 1.0,
+        "overlap": 0.5,
+        "rrf": 0.03279,
+        "n_extractors_fired": 1
+      }
+    },
+    "traced_candidates": {
+      "SocialMin_OldAgeAll_2013_00_Policy_v1.pdf": {
+        "matched_doc_id": "SocialMin_OldAgeAll_2013_00_Policy_v1.pdf",
+        "expected_labels": [
+          "SocialMin_OldAgeAll_2013_00_Policy_v1"
+        ],
+        "stage1_best_rank_1based": 5,
+        "stage1_best_rrf": 0.02781,
+        "stage1_clauses_hit": 19,
+        "ranked_doc_rank_1based": 4,
+        "ranked_doc_score": 0.02449,
+        "raw_doc_type": "নীতিমালা (Implementation Manual, Revised)",
+        "canonical_doc_type": "Policy",
+        "applied_weight": 1.0,
+        "doctype_rank_1based": 4,
+        "doctype_score": 0.02449,
+        "coverage_count": 1,
+        "coverage_combined": 1.57947,
+        "in_top_docs": true,
+        "top_docs_rank_1based": 4,
+        "stage2_best_clause": {
+          "clause_id": "SocialMin_OldAgeAll_2013_00_Policy_v1.pdf_C0006",
+          "score": 1.3,
+          "components": {
+            "max_extractor_conf": 0.95,
+            "semantic": 1.0,
+            "overlap": 0.25,
+            "rrf": 0.0265,
+            "n_extractors_fired": 1
+          }
+        },
+        "final_rank_1based": 2
+      }
+    }
+  },
+  "2": {
+    "question_bn": "আমি ভূমিহীন বয়স্ক কৃষক বয়স্ক ভাতা পাব কি?",
+    "ministry": null,
+    "intents": [
+      "age"
+    ],
+    "expected_docs": [
+      "Agri_NationalSocialSecurityStrategy_2015_07_Strategy_v1",
+      "Agri_SocialWelfareCitizensCharter_0000_00_Charter_v1"
+    ],
+    "weight_enabled": true,
+    "route": "normal",
+    "top_returned": {
+      "clause_id": "SocialMin_OldAgeAll_2013_00_Policy_v1.pdf_C0006",
+      "doc_id": "SocialMin_OldAgeAll_2013_00_Policy_v1.pdf",
+      "score": 1.3071,
+      "confidence_tier": "high",
+      "components": {
+        "max_extractor_conf": 0.95,
+        "semantic": 1.0,
+        "overlap": 0.2857,
+        "rrf": 0.02457,
+        "n_extractors_fired": 1
+      }
+    },
+    "traced_candidates": {
+      "সামাজিক নিরাপত্তা": {
+        "matched_doc_id": "সামাজিক নিরাপত্তা",
+        "expected_labels": [
+          "সামাজিক নিরাপত্তা"
+        ],
+        "stage1_best_rank_1based": 2,
+        "stage1_best_rrf": 0.02957,
+        "stage1_clauses_hit": 14,
+        "ranked_doc_rank_1based": 3,
+        "ranked_doc_score": 0.02583,
+        "raw_doc_type": "Strategy (কৌশল/কৌশলপত্র)",
+        "canonical_doc_type": "Strategy",
+        "applied_weight": 0.85,
+        "doctype_rank_1based": 7,
+        "doctype_score": 0.02196,
+        "coverage_count": 1,
+        "coverage_combined": 1.47826,
+        "in_top_docs": true,
+        "top_docs_rank_1based": 6,
+        "stage2_best_clause": {
+          "clause_id": "সামাজিক নিরাপত্তা_C0115",
+          "score": 0.9571,
+          "components": {
+            "max_extractor_conf": 0.6,
+            "semantic": 1.0,
+            "overlap": 0.2857,
+            "rrf": 0.02566,
+            "n_extractors_fired": 1
+          }
+        },
+        "final_rank_1based": null
+      }
+    }
+  },
+  "3": {
+    "question_bn": "প্রতিবন্ধী ভাতা পেলে কৃষি প্রণোদনা নেওয়া যাবে কি?",
+    "ministry": null,
+    "intents": [],
+    "expected_docs": [
+      "Agri_NationalSocialSecurityStrategy_2015_07_Strategy_v1",
+      "Agri_SocialWelfareCitizensCharter",
+      "Agri_RabiCropsIncentive_2025_09_Order_v1",
+      "Agri_BoroHybridRiceIncentive_2025_10_Order_v1"
+    ],
+    "weight_enabled": true,
+    "route": "no_intent",
+    "top_returned": {
+      "clause_id": "SW_DA_2013_00_Policy_v1_C0016",
+      "doc_id": "SW_DA_2013_00_Policy_v1",
+      "score": 0.0295,
+      "confidence_tier": "low",
+      "components": {
+        "max_extractor_conf": 0.0,
+        "semantic": 1.0,
+        "overlap": 0.25,
+        "rrf": 0.02946,
+        "n_extractors_fired": 0
+      }
+    },
+    "traced_candidates": {
+      "সামাজিক নিরাপত্তা": {
+        "matched_doc_id": "সামাজিক নিরাপত্তা",
+        "expected_labels": [
+          "সামাজিক নিরাপত্তা"
+        ],
+        "stage1_best_rank_1based": 3,
+        "stage1_best_rrf": 0.02802,
+        "stage1_clauses_hit": 8,
+        "ranked_doc_rank_1based": 8,
+        "ranked_doc_score": 0.02362,
+        "raw_doc_type": "Strategy (কৌশল/কৌশলপত্র)",
+        "canonical_doc_type": "Strategy",
+        "applied_weight": 0.85,
+        "doctype_rank_1based": 9,
+        "doctype_score": 0.02008,
+        "coverage_count": null,
+        "coverage_combined": null,
+        "in_top_docs": false,
+        "top_docs_rank_1based": null,
+        "stage2_best_clause": null,
+        "final_rank_1based": 3
+      },
+      "রবি মৌসুমে গম, সরিষা, সূর্যমুখী, চিনাবাদাম, সয়াবিন, শীতকালীন পেঁয়াজ, মুগ, মসুর": {
+        "matched_doc_id": "রবি মৌসুমে গম, সরিষা, সূর্যমুখী, চিনাবাদাম, সয়াবিন, শীতকালীন পেঁয়াজ, মুগ, মসুর",
+        "expected_labels": [
+          "রবি মৌসুমে গম, সরিষা, সূর্যমুখী, চিনাবাদাম, সয়াবিন, শীতকালীন পেঁয়াজ, মুগ, মসুর,"
+        ],
+        "stage1_best_rank_1based": 24,
+        "stage1_best_rrf": 0.01449,
+        "stage1_clauses_hit": 2,
+        "ranked_doc_rank_1based": 17,
+        "ranked_doc_score": 0.01437,
+        "raw_doc_type": "(MISSING)",
+        "canonical_doc_type": "(unmapped)",
+        "applied_weight": 1.0,
+        "doctype_rank_1based": 17,
+        "doctype_score": 0.01437,
+        "coverage_count": null,
+        "coverage_combined": null,
+        "in_top_docs": false,
+        "top_docs_rank_1based": null,
+        "stage2_best_clause": null,
+        "final_rank_1based": null
+      },
+      "রবি মৌসুমে বোরো (হাইব্রিড) ধান উৎপাদন বৃদ্ধির জন্য প্রণোদনা কর্মসূচি": {
+        "matched_doc_id": "রবি মৌসুমে বোরো (হাইব্রিড) ধান উৎপাদন বৃদ্ধির জন্য প্রণোদনা কর্মসূচি",
+        "expected_labels": [
+          "রবি মৌসুমে বোরো (হাইব্রিড) ধান উৎপাদন বৃদ্ধির জন্য প্রণোদনা কর্মসূচি"
+        ],
+        "stage1_best_rank_1based": 44,
+        "stage1_best_rrf": 0.0122,
+        "stage1_clauses_hit": 1,
+        "ranked_doc_rank_1based": 4,
+        "ranked_doc_score": 0.0322,
+        "raw_doc_type": "আদেশ (Order / জি.ও)",
+        "canonical_doc_type": "Order",
+        "applied_weight": 1.0,
+        "doctype_rank_1based": 4,
+        "doctype_score": 0.0322,
+        "coverage_count": null,
+        "coverage_combined": null,
+        "in_top_docs": false,
+        "top_docs_rank_1based": null,
+        "stage2_best_clause": null,
+        "final_rank_1based": null
+      }
+    }
+  },
+  "4": {
+    "question_bn": "কৃষক কার্ড ও দারিদ্র্য ডেটাবেসে তথ্য ভিন্ন হলে কোনটি প্রযোজ্য?",
+    "ministry": null,
+    "intents": [],
+    "expected_docs": [
+      "Agri_FarmerCardIncentive_2026_03_Order_v1",
+      "Agri_NationalSocialSecurityStrategy_2015_07_Strategy_v1"
+    ],
+    "weight_enabled": true,
+    "route": "no_intent",
+    "top_returned": {
+      "clause_id": "কৃষক কার্ড প্রদানের প্রি-পাইলটিং কার্যক্রম বাস্তবায়নের লক্ষ্যে প্রণোদনা কর্মসূচ_C0005",
+      "doc_id": "কৃষক কার্ড প্রদানের প্রি-পাইলটিং কার্যক্রম বাস্তবায়নের লক্ষ্যে প্রণোদনা কর্মসূচ",
+      "score": 0.0328,
+      "confidence_tier": "low",
+      "components": {
+        "max_extractor_conf": 0.0,
+        "semantic": 1.0,
+        "overlap": 0.3,
+        "rrf": 0.03279,
+        "n_extractors_fired": 0
+      }
+    },
+    "traced_candidates": {
+      "কৃষক কার্ড প্রদানের প্রি-পাইলটিং কার্যক্রম বাস্তবায়নের লক্ষ্যে প্রণোদনা কর্মসূচ": {
+        "matched_doc_id": "কৃষক কার্ড প্রদানের প্রি-পাইলটিং কার্যক্রম বাস্তবায়নের লক্ষ্যে প্রণোদনা কর্মসূচ",
+        "expected_labels": [
+          "কৃষক কার্ড প্রদানের প্রি-পাইলটিং কার্যক্রম বাস্তবায়নের লক্ষ্যে প্রণোদনা কর্মসূচি"
+        ],
+        "stage1_best_rank_1based": 1,
+        "stage1_best_rrf": 0.03279,
+        "stage1_clauses_hit": 6,
+        "ranked_doc_rank_1based": 1,
+        "ranked_doc_score": 0.06843,
+        "raw_doc_type": "(MISSING)",
+        "canonical_doc_type": "(unmapped)",
+        "applied_weight": 1.0,
+        "doctype_rank_1based": 1,
+        "doctype_score": 0.06843,
+        "coverage_count": null,
+        "coverage_combined": null,
+        "in_top_docs": false,
+        "top_docs_rank_1based": null,
+        "stage2_best_clause": null,
+        "final_rank_1based": 1
+      },
+      "সামাজিক নিরাপত্তা": {
+        "matched_doc_id": "সামাজিক নিরাপত্তা",
+        "expected_labels": [
+          "সামাজিক নিরাপত্তা"
+        ],
+        "stage1_best_rank_1based": 9,
+        "stage1_best_rrf": 0.01613,
+        "stage1_clauses_hit": 2,
+        "ranked_doc_rank_1based": 7,
+        "ranked_doc_score": 0.01574,
+        "raw_doc_type": "Strategy (কৌশল/কৌশলপত্র)",
+        "canonical_doc_type": "Strategy",
+        "applied_weight": 0.85,
+        "doctype_rank_1based": 17,
+        "doctype_score": 0.01338,
+        "coverage_count": null,
+        "coverage_combined": null,
+        "in_top_docs": false,
+        "top_docs_rank_1based": null,
+        "stage2_best_clause": null,
+        "final_rank_1based": null
+      }
+    }
+  },
+  "5": {
+    "question_bn": "ভূমিহীন কৃষি শ্রমিক হিসেবে দুটি কল্যাণ ভাতা একসাথে নেওয়া যাবে কি?",
+    "ministry": null,
+    "intents": [],
+    "expected_docs": [
+      "Agri_AgriculturalFarmWorkerRecruitmentControlPolicy_2017_06_Policy_v1",
+      "Agri_NationalSocialSecurityStrategy_2015_07_Strategy_v1"
+    ],
+    "weight_enabled": true,
+    "route": "no_intent",
+    "top_returned": {
+      "clause_id": "SW_DEPR_Bede, Dalit, AND Harijan_2013_00_Policy_v3_C0029",
+      "doc_id": "SW_DEPR_Bede, Dalit, AND Harijan_2013_00_Policy_v3",
+      "score": 0.0307,
+      "confidence_tier": "low",
+      "components": {
+        "max_extractor_conf": 0.0,
+        "semantic": 1.0,
+        "overlap": 0.0909,
+        "rrf": 0.03068,
+        "n_extractors_fired": 0
+      }
+    },
+    "traced_candidates": {
+      "কৃষি ফার্ম শ্রমিক নিয়োগ ও নিয়ন্ত্রণ নীতিমালা ২০১৭": {
+        "matched_doc_id": "কৃষি ফার্ম শ্রমিক নিয়োগ ও নিয়ন্ত্রণ নীতিমালা ২০১৭",
+        "expected_labels": [
+          "কৃষি ফার্ম শ্রমিক নিয়োগ ও নিয়ন্ত্রণ নীতিমালা ২০১৭"
+        ],
+        "stage1_best_rank_1based": 12,
+        "stage1_best_rrf": 0.02053,
+        "stage1_clauses_hit": 3,
+        "ranked_doc_rank_1based": 1,
+        "ranked_doc_score": 0.0592,
+        "raw_doc_type": "Policy",
+        "canonical_doc_type": "Policy",
+        "applied_weight": 1.0,
+        "doctype_rank_1based": 1,
+        "doctype_score": 0.0592,
+        "coverage_count": null,
+        "coverage_combined": null,
+        "in_top_docs": false,
+        "top_docs_rank_1based": null,
+        "stage2_best_clause": null,
+        "final_rank_1based": null
+      },
+      "সামাজিক নিরাপত্তা": {
+        "matched_doc_id": "সামাজিক নিরাপত্তা",
+        "expected_labels": [
+          "সামাজিক নিরাপত্তা"
+        ],
+        "stage1_best_rank_1based": 22,
+        "stage1_best_rrf": 0.01429,
+        "stage1_clauses_hit": 10,
+        "ranked_doc_rank_1based": 19,
+        "ranked_doc_score": 0.0138,
+        "raw_doc_type": "Strategy (কৌশল/কৌশলপত্র)",
+        "canonical_doc_type": "Strategy",
+        "applied_weight": 0.85,
+        "doctype_rank_1based": 25,
+        "doctype_score": 0.01173,
+        "coverage_count": null,
+        "coverage_combined": null,
+        "in_top_docs": false,
+        "top_docs_rank_1based": null,
+        "stage2_best_clause": null,
+        "final_rank_1based": null
+      }
+    }
+  },
+  "6": {
+    "question_bn": "VGD কার্ড থাকলে সার ডিলার লাইসেন্স নেওয়া যাবে কি?",
+    "ministry": null,
+    "intents": [],
+    "expected_docs": [
+      "Agri_FertilizerDealerPolicy_2025_11_Policy_v1",
+      "Agri_FertilizerDealerPolicy_2009_08_Policy_v1",
+      "Agri_FertilizerControlOrder_1999_12_Order_v1"
+    ],
+    "weight_enabled": true,
+    "route": "no_intent",
+    "top_returned": {
+      "clause_id": "সার ডিলার নিয়োগ ও সার বিতরণ সংক্রান্ত সমন্বিত নীতিমালা-২০০৯_C0045",
+      "doc_id": "সার ডিলার নিয়োগ ও সার বিতরণ সংক্রান্ত সমন্বিত নীতিমালা-২০০৯",
+      "score": 0.0305,
+      "confidence_tier": "low",
+      "components": {
+        "max_extractor_conf": 0.0,
+        "semantic": 1.0,
+        "overlap": 0.3333,
+        "rrf": 0.03048,
+        "n_extractors_fired": 0
+      }
+    },
+    "traced_candidates": {
+      "সার ডিলার নিয়োগ ও সার বিতরণ সংক্রান্ত সমন্বিত নীতিমালা-২০০৯": {
+        "matched_doc_id": "সার ডিলার নিয়োগ ও সার বিতরণ সংক্রান্ত সমন্বিত নীতিমালা-২০০৯",
+        "expected_labels": [
+          "সার ডিলার নিয়োগ ও সার বিতরণ সংক্রান্ত সমন্বিত নীতিমালা-২০০৯"
+        ],
+        "stage1_best_rank_1based": 1,
+        "stage1_best_rrf": 0.03048,
+        "stage1_clauses_hit": 9,
+        "ranked_doc_rank_1based": 2,
+        "ranked_doc_score": 0.06749,
+        "raw_doc_type": "নীতিমালা (Policy)",
+        "canonical_doc_type": "Policy",
+        "applied_weight": 1.0,
+        "doctype_rank_1based": 2,
+        "doctype_score": 0.06749,
+        "coverage_count": null,
+        "coverage_combined": null,
+        "in_top_docs": false,
+        "top_docs_rank_1based": null,
+        "stage2_best_clause": null,
+        "final_rank_1based": 1
+      },
+      "সার ডিলার নিয়োগ ও সার বিতরণ সংক্রান্ত সমন্বিত নীতিমালা-২০২৫": {
+        "matched_doc_id": "সার ডিলার নিয়োগ ও সার বিতরণ সংক্রান্ত সমন্বিত নীতিমালা-২০২৫",
+        "expected_labels": [
+          "সার ডিলার নিয়োগ ও সার বিতরণ সংক্রান্ত সমন্বিত নীতিমালা-২০২৫"
+        ],
+        "stage1_best_rank_1based": 2,
+        "stage1_best_rrf": 0.03009,
+        "stage1_clauses_hit": 13,
+        "ranked_doc_rank_1based": 1,
+        "ranked_doc_score": 0.06751,
+        "raw_doc_type": "Policy (নীতিমালা)",
+        "canonical_doc_type": "Policy",
+        "applied_weight": 1.0,
+        "doctype_rank_1based": 1,
+        "doctype_score": 0.06751,
+        "coverage_count": null,
+        "coverage_combined": null,
+        "in_top_docs": false,
+        "top_docs_rank_1based": null,
+        "stage2_best_clause": null,
+        "final_rank_1based": 2
+      },
+      "সার ডিলার নিয়োগ ও সার বিতরণ সংক্রান্ত": {
+        "matched_doc_id": "সার ডিলার নিয়োগ ও সার বিতরণ সংক্রান্ত",
+        "expected_labels": [
+          "সার ডিলার নিয়োগ ও সার বিতরণ সংক্রান্ত সমন্বিত নীতিমালা-২০২৫",
+          "সার ডিলার নিয়োগ ও সার বিতরণ সংক্রান্ত সমন্বিত নীতিমালা-২০০৯"
+        ],
+        "stage1_best_rank_1based": 5,
+        "stage1_best_rrf": 0.02964,
+        "stage1_clauses_hit": 12,
+        "ranked_doc_rank_1based": 3,
+        "ranked_doc_score": 0.06742,
+        "raw_doc_type": "নীতিমালা (Policy)",
+        "canonical_doc_type": "Policy",
+        "applied_weight": 1.0,
+        "doctype_rank_1based": 3,
+        "doctype_score": 0.06742,
+        "coverage_count": null,
+        "coverage_combined": null,
+        "in_top_docs": false,
+        "top_docs_rank_1based": null,
+        "stage2_best_clause": null,
+        "final_rank_1based": 5
+      },
+      "সার ডিলার নিয়োগ ও সার বিতরণ সংক্রান্ত সমন্বিত নীতিমালা-২০০৯ এর সংশোধন": {
+        "matched_doc_id": "সার ডিলার নিয়োগ ও সার বিতরণ সংক্রান্ত সমন্বিত নীতিমালা-২০০৯ এর সংশোধন",
+        "expected_labels": [
+          "সার ডিলার নিয়োগ ও সার বিতরণ সংক্রান্ত সমন্বিত নীতিমালা-২০০৯"
+        ],
+        "stage1_best_rank_1based": 16,
+        "stage1_best_rrf": 0.02535,
+        "stage1_clauses_hit": 1,
+        "ranked_doc_rank_1based": 4,
+        "ranked_doc_score": 0.06535,
+        "raw_doc_type": "Order (আদেশ/মেমো)",
+        "canonical_doc_type": "Order",
+        "applied_weight": 1.0,
+        "doctype_rank_1based": 4,
+        "doctype_score": 0.06535,
+        "coverage_count": null,
+        "coverage_combined": null,
+        "in_top_docs": false,
+        "top_docs_rank_1based": null,
+        "stage2_best_clause": null,
+        "final_rank_1based": null
+      }
+    }
+  },
+  "7": {
+    "question_bn": "কৃষি অফিসের বিরুদ্ধে বৈষম্যের অভিযোগ কোথায় করব?",
+    "ministry": null,
+    "intents": [],
+    "expected_docs": [
+      "Agri_GrievanceRedressSystem_2018_12_Guideline_v1",
+      "Agri_GRSComplaintRedressActionPlan_2024_00_ActionPlan_v1"
+    ],
+    "weight_enabled": true,
+    "route": "no_intent",
+    "top_returned": {
+      "clause_id": "অভিযোগ প্রতিকার ব্যবস্থা সংক্রান্ত নির্দেশিকা, ২০১৫ (পরিমার্জিত ২০১৮)_C0014",
+      "doc_id": "অভিযোগ প্রতিকার ব্যবস্থা সংক্রান্ত নির্দেশিকা, ২০১৫ (পরিমার্জিত ২০১৮)",
+      "score": 0.0255,
+      "confidence_tier": "low",
+      "components": {
+        "max_extractor_conf": 0.0,
+        "semantic": 1.0,
+        "overlap": 0.2857,
+        "rrf": 0.02553,
+        "n_extractors_fired": 0
+      }
+    },
+    "traced_candidates": {
+      "অভিযোগ প্রতিকার ব্যবস্থা সংক্রান্ত নির্দেশিকা, ২০১৫ (পরিমার্জিত ২০১৮)": {
+        "matched_doc_id": "অভিযোগ প্রতিকার ব্যবস্থা সংক্রান্ত নির্দেশিকা, ২০১৫ (পরিমার্জিত ২০১৮)",
+        "expected_labels": [
+          "অভিযোগ প্রতিকার ব্যবস্থা সংক্রান্ত নির্দেশিকা, ২০১৫ (পরিমার্জিত ২০১৮)"
+        ],
+        "stage1_best_rank_1based": 1,
+        "stage1_best_rrf": 0.02553,
+        "stage1_clauses_hit": 8,
+        "ranked_doc_rank_1based": 1,
+        "ranked_doc_score": 0.04239,
+        "raw_doc_type": "নির্দেশিকা (Guideline)",
+        "canonical_doc_type": "Guideline",
+        "applied_weight": 0.95,
+        "doctype_rank_1based": 1,
+        "doctype_score": 0.04027,
+        "coverage_count": null,
+        "coverage_combined": null,
+        "in_top_docs": false,
+        "top_docs_rank_1based": null,
+        "stage2_best_clause": null,
+        "final_rank_1based": 1
+      },
+      "অভিযোগ প্রতিকার ব্যবস্থা সংক্রান্ত কর্মপরিকল্পনা, ২০২৩-২৪": {
+        "matched_doc_id": "অভিযোগ প্রতিকার ব্যবস্থা সংক্রান্ত কর্মপরিকল্পনা, ২০২৩-২৪",
+        "expected_labels": [
+          "অভিযোগ প্রতিকার ব্যবস্থা সংক্রান্ত কর্মপরিকল্পনা, ২০২৩-২৪"
+        ],
+        "stage1_best_rank_1based": 3,
+        "stage1_best_rrf": 0.01639,
+        "stage1_clauses_hit": 7,
+        "ranked_doc_rank_1based": 3,
+        "ranked_doc_score": 0.03563,
+        "raw_doc_type": "Action Plan (কর্মপরিকল্পনা) and Guideline (নির্দেশিকা)",
+        "canonical_doc_type": "(unmapped)",
+        "applied_weight": 1.0,
+        "doctype_rank_1based": 3,
+        "doctype_score": 0.03563,
+        "coverage_count": null,
+        "coverage_combined": null,
+        "in_top_docs": false,
+        "top_docs_rank_1based": null,
+        "stage2_best_clause": null,
+        "final_rank_1based": 3
+      }
+    }
+  },
+  "8": {
+    "question_bn": "প্রান্তিক কৃষকের সামাজিক নিরাপত্তার অর্থ কোন মন্ত্রণালয় দেয়?",
+    "ministry": null,
+    "intents": [
+      "office_authority"
+    ],
+    "expected_docs": [
+      "Agri_NationalSocialSecurityStrategy_2015_07_Strategy_v1",
+      "Agri_SDGMinistryMapping_2016_09_Handbook_v1"
+    ],
+    "weight_enabled": true,
+    "route": "normal",
+    "top_returned": {
+      "clause_id": "সামাজিক নিরাপত্তা_C0039",
+      "doc_id": "সামাজিক নিরাপত্তা",
+      "score": 1.3,
+      "confidence_tier": "high",
+      "components": {
+        "max_extractor_conf": 0.9,
+        "semantic": 1.0,
+        "overlap": 0.5,
+        "rrf": 0.02197,
+        "n_extractors_fired": 1
+      }
+    },
+    "traced_candidates": {
+      "সামাজিক নিরাপত্তা": {
+        "matched_doc_id": "সামাজিক নিরাপত্তা",
+        "expected_labels": [
+          "সামাজিক নিরাপত্তা"
+        ],
+        "stage1_best_rank_1based": 1,
+        "stage1_best_rrf": 0.03037,
+        "stage1_clauses_hit": 33,
+        "ranked_doc_rank_1based": 1,
+        "ranked_doc_score": 0.04549,
+        "raw_doc_type": "Strategy (কৌশল/কৌশলপত্র)",
+        "canonical_doc_type": "Strategy",
+        "applied_weight": 0.85,
+        "doctype_rank_1based": 1,
+        "doctype_score": 0.03866,
+        "coverage_count": 1,
+        "coverage_combined": 2.14655,
+        "in_top_docs": true,
+        "top_docs_rank_1based": 1,
+        "stage2_best_clause": {
+          "clause_id": "সামাজিক নিরাপত্তা_C0039",
+          "score": 1.3,
+          "components": {
+            "max_extractor_conf": 0.9,
+            "semantic": 1.0,
+            "overlap": 0.5,
+            "rrf": 0.02197,
+            "n_extractors_fired": 1
+          }
+        },
+        "final_rank_1based": 1
+      }
+    }
+  },
+  "9": {
+    "question_bn": "দরিদ্র কৃষক পরিবারের সামাজিক সুরক্ষার দায়িত্ব কার?",
+    "ministry": null,
+    "intents": [
+      "office_authority"
+    ],
+    "expected_docs": [
+      "Agri_NationalSocialSecurityStrategy_2015_07_Strategy_v1",
+      "Agri_SDGMinistryMapping_2016_09_Handbook_v1"
+    ],
+    "weight_enabled": true,
+    "route": "normal",
+    "top_returned": {
+      "clause_id": "SM_Family_Card_Policies_03_03_2026_v1_C0003",
+      "doc_id": "SM_Family_Card_Policies_03_03_2026_v1",
+      "score": 1.3143,
+      "confidence_tier": "high",
+      "components": {
+        "max_extractor_conf": 0.9,
+        "semantic": 1.0,
+        "overlap": 0.5714,
+        "rrf": 0.02608,
+        "n_extractors_fired": 1
+      }
+    },
+    "traced_candidates": {
+      "সামাজিক নিরাপত্তা": {
+        "matched_doc_id": "সামাজিক নিরাপত্তা",
+        "expected_labels": [
+          "সামাজিক নিরাপত্তা"
+        ],
+        "stage1_best_rank_1based": 4,
+        "stage1_best_rrf": 0.02142,
+        "stage1_clauses_hit": 20,
+        "ranked_doc_rank_1based": 1,
+        "ranked_doc_score": 0.03864,
+        "raw_doc_type": "Strategy (কৌশল/কৌশলপত্র)",
+        "canonical_doc_type": "Strategy",
+        "applied_weight": 0.85,
+        "doctype_rank_1based": 2,
+        "doctype_score": 0.03285,
+        "coverage_count": 1,
+        "coverage_combined": 1.91385,
+        "in_top_docs": true,
+        "top_docs_rank_1based": 2,
+        "stage2_best_clause": {
+          "clause_id": "সামাজিক নিরাপত্তা_C0023",
+          "score": 1.2857,
+          "components": {
+            "max_extractor_conf": 0.9,
+            "semantic": 1.0,
+            "overlap": 0.4286,
+            "rrf": 0.02142,
+            "n_extractors_fired": 1
+          }
+        },
+        "final_rank_1based": 2
+      }
+    }
+  },
+  "10": {
+    "question_bn": "কৃষি মন্ত্রণালয়ের প্রতিবন্ধী কোটায় কোন মানদণ্ড প্রযোজ্য?",
+    "ministry": null,
+    "intents": [],
+    "expected_docs": [
+      "Agri_DAERecruitment_1985_02_Rules_v1",
+      "Agri_BARIServiceRegulation_2011_07_Regulation_v1"
+    ],
+    "weight_enabled": true,
+    "route": "no_intent",
+    "top_returned": {
+      "clause_id": "সামাজিক নিরাপত্তা_C0097",
+      "doc_id": "সামাজিক নিরাপত্তা",
+      "score": 0.0308,
+      "confidence_tier": "low",
+      "components": {
+        "max_extractor_conf": 0.0,
+        "semantic": 1.0,
+        "overlap": 0.5714,
+        "rrf": 0.03083,
+        "n_extractors_fired": 0
+      }
+    },
+    "traced_candidates": {
+      "202-224": {
+        "matched_doc_id": "202-224",
+        "expected_labels": [
+          "202-224"
+        ],
+        "stage1_best_rank_1based": 76,
+        "stage1_best_rrf": 0.00971,
+        "stage1_clauses_hit": 1,
+        "ranked_doc_rank_1based": 30,
+        "ranked_doc_score": 0.00971,
+        "raw_doc_type": "প্রবিধানমালা (Regulation)",
+        "canonical_doc_type": "Regulation",
+        "applied_weight": 1.0,
+        "doctype_rank_1based": 29,
+        "doctype_score": 0.00971,
+        "coverage_count": null,
+        "coverage_combined": null,
+        "in_top_docs": false,
+        "top_docs_rank_1based": null,
+        "stage2_best_clause": null,
+        "final_rank_1based": null
+      }
+    }
+  },
+  "11": {
+    "question_bn": "প্রান্তিক কৃষকদের সামাজিক সুরক্ষা বাস্তবায়নের নেতৃত্ব কার?",
+    "ministry": null,
+    "intents": [
+      "office_authority"
+    ],
+    "expected_docs": [
+      "Agri_NationalSocialSecurityStrategy_2015_07_Strategy_v1"
+    ],
+    "weight_enabled": true,
+    "route": "normal",
+    "top_returned": {
+      "clause_id": "8th Five Year Plan Bangla Full Book_C0612",
+      "doc_id": "8th Five Year Plan Bangla Full Book",
+      "score": 1.2317,
+      "confidence_tier": "high",
+      "components": {
+        "max_extractor_conf": 0.9,
+        "semantic": 0.7246,
+        "overlap": 0.5714,
+        "rrf": 0.01449,
+        "n_extractors_fired": 1
+      }
+    },
+    "traced_candidates": {
+      "সামাজিক নিরাপত্তা": {
+        "matched_doc_id": "সামাজিক নিরাপত্তা",
+        "expected_labels": [
+          "সামাজিক নিরাপত্তা"
+        ],
+        "stage1_best_rank_1based": 5,
+        "stage1_best_rrf": 0.02259,
+        "stage1_clauses_hit": 11,
+        "ranked_doc_rank_1based": 1,
+        "ranked_doc_score": 0.03978,
+        "raw_doc_type": "Strategy (কৌশল/কৌশলপত্র)",
+        "canonical_doc_type": "Strategy",
+        "applied_weight": 0.85,
+        "doctype_rank_1based": 1,
+        "doctype_score": 0.03381,
+        "coverage_count": 1,
+        "coverage_combined": 1.95246,
+        "in_top_docs": true,
+        "top_docs_rank_1based": 1,
+        "stage2_best_clause": {
+          "clause_id": "সামাজিক নিরাপত্তা_C0052",
+          "score": 1.1844,
+          "components": {
+            "max_extractor_conf": 0.9,
+            "semantic": 0.7576,
+            "overlap": 0.2857,
+            "rrf": 0.01515,
+            "n_extractors_fired": 1
+          }
+        },
+        "final_rank_1based": null
+      }
+    }
+  },
+  "12": {
+    "question_bn": "বন্যায় বোরো চারা নষ্ট হলে কৃষি প্রণোদনা ও ক্ষতিপূরণ দুটোই পাওয়া যাবে কি?",
+    "ministry": null,
+    "intents": [],
+    "expected_docs": [
+      "Agri_BoroHybridRiceIncentive_2025_10_Order_v1",
+      "Agri_BoroUfshiIncentive_2025_10_Order_v1"
+    ],
+    "weight_enabled": true,
+    "route": "no_intent",
+    "top_returned": {
+      "clause_id": "হাওরে বন্যা মোকাবেলায় করণীয় সম্পর্কে সহায়িকা- ২০১৮_C0005",
+      "doc_id": "হাওরে বন্যা মোকাবেলায় করণীয় সম্পর্কে সহায়িকা- ২০১৮",
+      "score": 0.032,
+      "confidence_tier": "low",
+      "components": {
+        "max_extractor_conf": 0.0,
+        "semantic": 1.0,
+        "overlap": 0.3077,
+        "rrf": 0.03202,
+        "n_extractors_fired": 0
+      }
+    },
+    "traced_candidates": {
+      "রবি মৌসুমে বোরো (হাইব্রিড) ধান উৎপাদন বৃদ্ধির জন্য প্রণোদনা কর্মসূচি": {
+        "matched_doc_id": "রবি মৌসুমে বোরো (হাইব্রিড) ধান উৎপাদন বৃদ্ধির জন্য প্রণোদনা কর্মসূচি",
+        "expected_labels": [
+          "রবি মৌসুমে বোরো (হাইব্রিড) ধান উৎপাদন বৃদ্ধির জন্য প্রণোদনা কর্মসূচি"
+        ],
+        "stage1_best_rank_1based": 25,
+        "stage1_best_rrf": 0.01449,
+        "stage1_clauses_hit": 4,
+        "ranked_doc_rank_1based": 3,
+        "ranked_doc_score": 0.05372,
+        "raw_doc_type": "আদেশ (Order / জি.ও)",
+        "canonical_doc_type": "Order",
+        "applied_weight": 1.0,
+        "doctype_rank_1based": 3,
+        "doctype_score": 0.05372,
+        "coverage_count": null,
+        "coverage_combined": null,
+        "in_top_docs": false,
+        "top_docs_rank_1based": null,
+        "stage2_best_clause": null,
+        "final_rank_1based": null
+      }
+    }
+  },
+  "13": {
+    "question_bn": "ঘূর্ণিঝড়ে ভর্তুকির সার নষ্ট হলে ক্ষতিপূরণ কোথা থেকে পাব?",
+    "ministry": null,
+    "intents": [],
+    "expected_docs": [
+      "Agri_FertilizerManagementActAndNonUreaSubsidy_2006_02_Act_v1"
+    ],
+    "weight_enabled": true,
+    "route": "no_intent",
+    "top_returned": {
+      "clause_id": "নন ইউরিয়া সার আমদানি, বিক্রয় এবং ভর্তুকি বিতরণ_C0009",
+      "doc_id": "নন ইউরিয়া সার আমদানি, বিক্রয় এবং ভর্তুকি বিতরণ",
+      "score": 0.0325,
+      "confidence_tier": "low",
+      "components": {
+        "max_extractor_conf": 0.0,
+        "semantic": 1.0,
+        "overlap": 0.4444,
+        "rrf": 0.03252,
+        "n_extractors_fired": 0
+      }
+    },
+    "traced_candidates": {
+      "013-057": {
+        "matched_doc_id": "013-057",
+        "expected_labels": [
+          "013-057"
+        ],
+        "stage1_best_rank_1based": 2,
+        "stage1_best_rrf": 0.03126,
+        "stage1_clauses_hit": 19,
+        "ranked_doc_rank_1based": 8,
+        "ranked_doc_score": 0.02624,
+        "raw_doc_type": "Act (আইন) and Procedure/Policy (পদ্ধতি)",
+        "canonical_doc_type": "(unmapped)",
+        "applied_weight": 1.0,
+        "doctype_rank_1based": 8,
+        "doctype_score": 0.02624,
+        "coverage_count": null,
+        "coverage_combined": null,
+        "in_top_docs": false,
+        "top_docs_rank_1based": null,
+        "stage2_best_clause": null,
+        "final_rank_1based": 2
+      }
+    }
+  },
+  "14": {
+    "question_bn": "বন্যায় গভীর নলকূপ নষ্ট হলে পুনর্নির্মাণের জন্য কোথায় আবেদন করব?",
+    "ministry": null,
+    "intents": [
+      "application_procedure",
+      "office_authority"
+    ],
+    "expected_docs": [
+      "Agri_GroundwaterManagementForAgriculture_2019_05_Regulation_v1",
+      "Agri_GroundwaterManagementAct_2018_01_Act_v1"
+    ],
+    "weight_enabled": true,
+    "route": "normal",
+    "top_returned": {
+      "clause_id": "দুর্যোগ ব্যবস্থাপনা স্থায়ী আদেশাবলী-২০১৯ (বাংলা ভার্সন-চুড়ান্ত)_C0245",
+      "doc_id": "দুর্যোগ ব্যবস্থাপনা স্থায়ী আদেশাবলী-২০১৯ (বাংলা ভার্সন-চুড়ান্ত)",
+      "score": 1.24,
+      "confidence_tier": "high",
+      "components": {
+        "max_extractor_conf": 0.9,
+        "semantic": 1.0,
+        "overlap": 0.2,
+        "rrf": 0.02411,
+        "n_extractors_fired": 1
+      }
+    },
+    "traced_candidates": {
+      "কৃষি কাজে ভূগর্ভস্থ পানি ব্যবস্থাপনা আইন-২০১৮": {
+        "matched_doc_id": "কৃষি কাজে ভূগর্ভস্থ পানি ব্যবস্থাপনা আইন-২০১৮",
+        "expected_labels": [
+          "কৃষি কাজে ভূগর্ভস্থ পানি ব্যবস্থাপনা আইন-২০১৮"
+        ],
+        "stage1_best_rank_1based": 7,
+        "stage1_best_rrf": 0.01613,
+        "stage1_clauses_hit": 2,
+        "ranked_doc_rank_1based": 4,
+        "ranked_doc_score": 0.01598,
+        "raw_doc_type": "Act (আইন)",
+        "canonical_doc_type": "Act",
+        "applied_weight": 1.0,
+        "doctype_rank_1based": 3,
+        "doctype_score": 0.01598,
+        "coverage_count": 1,
+        "coverage_combined": 1.2393,
+        "in_top_docs": true,
+        "top_docs_rank_1based": 3,
+        "stage2_best_clause": {
+          "clause_id": "কৃষি কাজে ভূগর্ভস্থ পানি ব্যবস্থাপনা আইন-২০১৮_C0001",
+          "score": 0.92,
+          "components": {
+            "max_extractor_conf": 0.9,
+            "semantic": 0.0,
+            "overlap": 0.1,
+            "rrf": 0.0,
+            "n_extractors_fired": 1
+          }
+        },
+        "final_rank_1based": null
+      },
+      "কৃষি কাজে ভূগর্ভস্থ পানি ব্যবস্থাপনা বিধিমালা ২০১৯": {
+        "matched_doc_id": "কৃষি কাজে ভূগর্ভস্থ পানি ব্যবস্থাপনা বিধিমালা ২০১৯",
+        "expected_labels": [
+          "কৃষি কাজে ভূগর্ভস্থ পানি ব্যবস্থাপনা বিধিমালা ২০১৯"
+        ],
+        "stage1_best_rank_1based": 27,
+        "stage1_best_rrf": 0.0137,
+        "stage1_clauses_hit": 3,
+        "ranked_doc_rank_1based": 16,
+        "ranked_doc_score": 0.01306,
+        "raw_doc_type": "বিধিমালা (Regulation/Rules)",
+        "canonical_doc_type": "Rules",
+        "applied_weight": 1.0,
+        "doctype_rank_1based": 15,
+        "doctype_score": 0.01306,
+        "coverage_count": 1,
+        "coverage_combined": 1.12227,
+        "in_top_docs": false,
+        "top_docs_rank_1based": null,
+        "stage2_best_clause": null,
+        "final_rank_1based": null
+      }
+    }
+  },
+  "15": {
+    "question_bn": "দুর্যোগ-সহনশীল ফসলের জাত বাস্তবায়নের দায়িত্ব কার?",
+    "ministry": null,
+    "intents": [
+      "office_authority"
+    ],
+    "expected_docs": [
+      "Agri_EarlyShortDurationCropVarietyTechnologyPolicy_2021_08_Policy_v1",
+      "Agri_NationalAgriculturalPolicy_2018_08_Policy_v1"
+    ],
+    "weight_enabled": true,
+    "route": "normal",
+    "top_returned": {
+      "clause_id": "দুর্যোগ ব্যবস্থাপনা স্থায়ী আদেশাবলী-২০১৯ (বাংলা ভার্সন-চুড়ান্ত)_C0203",
+      "doc_id": "দুর্যোগ ব্যবস্থাপনা স্থায়ী আদেশাবলী-২০১৯ (বাংলা ভার্সন-চুড়ান্ত)",
+      "score": 1.3,
+      "confidence_tier": "high",
+      "components": {
+        "max_extractor_conf": 0.9,
+        "semantic": 1.0,
+        "overlap": 0.5,
+        "rrf": 0.02326,
+        "n_extractors_fired": 1
+      }
+    },
+    "traced_candidates": {
+      "আগাম ও স্বল্পমেয়াদী ফসলের জাত ও প্রযুক্তি উদ্ভাবন বিষয়ক নীতিমালা": {
+        "matched_doc_id": "আগাম ও স্বল্পমেয়াদী ফসলের জাত ও প্রযুক্তি উদ্ভাবন বিষয়ক নীতিমালা",
+        "expected_labels": [
+          "আগাম ও স্বল্পমেয়াদী ফসলের জাত ও প্রযুক্তি উদ্ভাবন বিষয়ক নীতিমালা"
+        ],
+        "stage1_best_rank_1based": 2,
+        "stage1_best_rrf": 0.02826,
+        "stage1_clauses_hit": 3,
+        "ranked_doc_rank_1based": 1,
+        "ranked_doc_score": 0.06572,
+        "raw_doc_type": "নীতিমালা (Policy)",
+        "canonical_doc_type": "Policy",
+        "applied_weight": 1.0,
+        "doctype_rank_1based": 1,
+        "doctype_score": 0.06572,
+        "coverage_count": 0,
+        "coverage_combined": 2.62894,
+        "in_top_docs": false,
+        "top_docs_rank_1based": null,
+        "stage2_best_clause": null,
+        "final_rank_1based": null
+      },
+      "জাতীয় কৃষি নীতি ২০১৮": {
+        "matched_doc_id": "জাতীয় কৃষি নীতি ২০১৮",
+        "expected_labels": [
+          "জাতীয় কৃষি নীতি ২০১৮"
+        ],
+        "stage1_best_rank_1based": 40,
+        "stage1_best_rrf": 0.01235,
+        "stage1_clauses_hit": 3,
+        "ranked_doc_rank_1based": 3,
+        "ranked_doc_score": 0.03184,
+        "raw_doc_type": "Policy (নীতিমালা)",
+        "canonical_doc_type": "Policy",
+        "applied_weight": 1.0,
+        "doctype_rank_1based": 3,
+        "doctype_score": 0.03184,
+        "coverage_count": 1,
+        "coverage_combined": 1.87353,
+        "in_top_docs": true,
+        "top_docs_rank_1based": 2,
+        "stage2_best_clause": {
+          "clause_id": "জাতীয় কৃষি নীতি ২০১৮_C0003",
+          "score": 0.9667,
+          "components": {
+            "max_extractor_conf": 0.9,
+            "semantic": 0.0,
+            "overlap": 0.3333,
+            "rrf": 0.0,
+            "n_extractors_fired": 1
+          }
+        },
+        "final_rank_1based": null
+      }
+    }
+  },
+  "16": {
+    "question_bn": "নদীভাঙনে জমি হারালে পুনর্বাসনের জন্য কোথায় আবেদন করব?",
+    "ministry": null,
+    "intents": [
+      "application_procedure",
+      "office_authority"
+    ],
+    "expected_docs": [
+      "Agri_FarmerCardIncentive_2026_03_Order_v1"
+    ],
+    "weight_enabled": true,
+    "route": "normal",
+    "top_returned": {
+      "clause_id": "বাস্তুচ্যুুতি ব্যবস্থাপনা বিষয়ক জাতীয় কৌশলপত্র বাস্তবায়নে জাতীয় কর্মপরিকল্পনা ২০_C0085",
+      "doc_id": "বাস্তুচ্যুুতি ব্যবস্থাপনা বিষয়ক জাতীয় কৌশলপত্র বাস্তবায়নে জাতীয় কর্মপরিকল্পনা ২০",
+      "score": 1.275,
+      "confidence_tier": "high",
+      "components": {
+        "max_extractor_conf": 0.9,
+        "semantic": 1.0,
+        "overlap": 0.375,
+        "rrf": 0.03089,
+        "n_extractors_fired": 1
+      }
+    },
+    "traced_candidates": {}
+  },
+  "17": {
+    "question_bn": "কৃষি পুনর্বাসন অনুদান পেতে দেরি হলে কোন দপ্তরে যোগাযোগ করব?",
+    "ministry": null,
+    "intents": [],
+    "expected_docs": [
+      "Agri_GrievanceRedressSystem_2018_12_Guideline_v1"
+    ],
+    "weight_enabled": true,
+    "route": "no_intent",
+    "top_returned": {
+      "clause_id": "রবি মৌসুমে গম, সরিষা, সূর্যমুখী, চিনাবাদাম, সয়াবিন, শীতকালীন পেঁয়াজ, মুগ, মসুর_C0004",
+      "doc_id": "রবি মৌসুমে গম, সরিষা, সূর্যমুখী, চিনাবাদাম, সয়াবিন, শীতকালীন পেঁয়াজ, মুগ, মসুর",
+      "score": 0.0215,
+      "confidence_tier": "low",
+      "components": {
+        "max_extractor_conf": 0.0,
+        "semantic": 1.0,
+        "overlap": 0.5,
+        "rrf": 0.02151,
+        "n_extractors_fired": 0
+      }
+    },
+    "traced_candidates": {
+      "অভিযোগ প্রতিকার ব্যবস্থা সংক্রান্ত নির্দেশিকা, ২০১৫ (পরিমার্জিত ২০১৮)": {
+        "matched_doc_id": "অভিযোগ প্রতিকার ব্যবস্থা সংক্রান্ত নির্দেশিকা, ২০১৫ (পরিমার্জিত ২০১৮)",
+        "expected_labels": [
+          "অভিযোগ প্রতিকার ব্যবস্থা সংক্রান্ত নির্দেশিকা, ২০১৫ (পরিমার্জিত ২০১৮)"
+        ],
+        "stage1_best_rank_1based": 13,
+        "stage1_best_rrf": 0.01515,
+        "stage1_clauses_hit": 2,
+        "ranked_doc_rank_1based": 20,
+        "ranked_doc_score": 0.01441,
+        "raw_doc_type": "নির্দেশিকা (Guideline)",
+        "canonical_doc_type": "Guideline",
+        "applied_weight": 0.95,
+        "doctype_rank_1based": 24,
+        "doctype_score": 0.01369,
+        "coverage_count": null,
+        "coverage_combined": null,
+        "in_top_docs": false,
+        "top_docs_rank_1based": null,
+        "stage2_best_clause": null,
+        "final_rank_1based": null
+      }
+    }
+  },
+  "18": {
+    "question_bn": "বন্যার পর বীজ বিতরণে দুর্নীতির অভিযোগ কোথায় করব?",
+    "ministry": null,
+    "intents": [],
+    "expected_docs": [
+      "Agri_GrievanceRedressSystem_2018_12_Guideline_v1",
+      "Agri_NationalIntegrityStrategyActionPlan_2023_11_ActionPlan_v1"
+    ],
+    "weight_enabled": true,
+    "route": "no_intent",
+    "top_returned": {
+      "clause_id": "বীজ বিধিমালা-২০২০_C0007",
+      "doc_id": "বীজ বিধিমালা-২০২০",
+      "score": 0.0245,
+      "confidence_tier": "low",
+      "components": {
+        "max_extractor_conf": 0.0,
+        "semantic": 1.0,
+        "overlap": 0.375,
+        "rrf": 0.02454,
+        "n_extractors_fired": 0
+      }
+    },
+    "traced_candidates": {
+      "অভিযোগ প্রতিকার ব্যবস্থা সংক্রান্ত নির্দেশিকা, ২০১৫ (পরিমার্জিত ২০১৮)": {
+        "matched_doc_id": "অভিযোগ প্রতিকার ব্যবস্থা সংক্রান্ত নির্দেশিকা, ২০১৫ (পরিমার্জিত ২০১৮)",
+        "expected_labels": [
+          "অভিযোগ প্রতিকার ব্যবস্থা সংক্রান্ত নির্দেশিকা, ২০১৫ (পরিমার্জিত ২০১৮)"
+        ],
+        "stage1_best_rank_1based": 11,
+        "stage1_best_rrf": 0.01538,
+        "stage1_clauses_hit": 5,
+        "ranked_doc_rank_1based": 3,
+        "ranked_doc_score": 0.03463,
+        "raw_doc_type": "নির্দেশিকা (Guideline)",
+        "canonical_doc_type": "Guideline",
+        "applied_weight": 0.95,
+        "doctype_rank_1based": 4,
+        "doctype_score": 0.03289,
+        "coverage_count": null,
+        "coverage_combined": null,
+        "in_top_docs": false,
+        "top_docs_rank_1based": null,
+        "stage2_best_clause": null,
+        "final_rank_1based": null
+      }
+    }
+  },
+  "19": {
+    "question_bn": "জলবায়ু-সহনশীল কৃষি বাস্তবায়নের দায়িত্ব কার?",
+    "ministry": null,
+    "intents": [
+      "office_authority"
+    ],
+    "expected_docs": [
+      "Agri_NationalAgriculturalPolicy_2018_08_Policy_v1",
+      "Agri_NationalAgriExtensionPolicy_2020_00_Policy_v1"
+    ],
+    "weight_enabled": true,
+    "route": "normal",
+    "top_returned": {
+      "clause_id": "কৃষি মন্ত্রণালয়ের বার্ষিক প্রতিবেদন ২০২১-২২_C0223",
+      "doc_id": "কৃষি মন্ত্রণালয়ের বার্ষিক প্রতিবেদন ২০২১-২২",
+      "score": 1.28,
+      "confidence_tier": "high",
+      "components": {
+        "max_extractor_conf": 0.9,
+        "semantic": 1.0,
+        "overlap": 0.4,
+        "rrf": 0.02082,
+        "n_extractors_fired": 1
+      }
+    },
+    "traced_candidates": {
+      "জাতীয় কৃষি সম্প্রসারণ নীতি ২০২০": {
+        "matched_doc_id": "জাতীয় কৃষি সম্প্রসারণ নীতি ২০২০",
+        "expected_labels": [
+          "জাতীয় কৃষি সম্প্রসারণ নীতি ২০২০"
+        ],
+        "stage1_best_rank_1based": 3,
+        "stage1_best_rrf": 0.02535,
+        "stage1_clauses_hit": 4,
+        "ranked_doc_rank_1based": 4,
+        "ranked_doc_score": 0.0422,
+        "raw_doc_type": "Policy (নীতিমালা)",
+        "canonical_doc_type": "Policy",
+        "applied_weight": 1.0,
+        "doctype_rank_1based": 1,
+        "doctype_score": 0.0422,
+        "coverage_count": 1,
+        "coverage_combined": 2.28799,
+        "in_top_docs": true,
+        "top_docs_rank_1based": 1,
+        "stage2_best_clause": {
+          "clause_id": "জাতীয় কৃষি সম্প্রসারণ নীতি ২০২০_C0004",
+          "score": 1.0764,
+          "components": {
+            "max_extractor_conf": 0.9,
+            "semantic": 0.4545,
+            "overlap": 0.2,
+            "rrf": 0.00909,
+            "n_extractors_fired": 1
+          }
+        },
+        "final_rank_1based": null
+      },
+      "জাতীয় কৃষি নীতি ২০১৮": {
+        "matched_doc_id": "জাতীয় কৃষি নীতি ২০১৮",
+        "expected_labels": [
+          "জাতীয় কৃষি নীতি ২০১৮"
+        ],
+        "stage1_best_rank_1based": 18,
+        "stage1_best_rrf": 0.01515,
+        "stage1_clauses_hit": 5,
+        "ranked_doc_rank_1based": 9,
+        "ranked_doc_score": 0.03437,
+        "raw_doc_type": "Policy (নীতিমালা)",
+        "canonical_doc_type": "Policy",
+        "applied_weight": 1.0,
+        "doctype_rank_1based": 3,
+        "doctype_score": 0.03437,
+        "coverage_count": 1,
+        "coverage_combined": 1.9748,
+        "in_top_docs": true,
+        "top_docs_rank_1based": 3,
+        "stage2_best_clause": {
+          "clause_id": "জাতীয় কৃষি নীতি ২০১৮_C0003",
+          "score": 1.2073,
+          "components": {
+            "max_extractor_conf": 0.9,
+            "semantic": 0.7576,
+            "overlap": 0.4,
+            "rrf": 0.01515,
+            "n_extractors_fired": 1
+          }
+        },
+        "final_rank_1based": 5
+      }
+    }
+  },
+  "20": {
+    "question_bn": "বন্যার পর জরুরি বালাইনাশক সরবরাহ করবে কোন দপ্তর?",
+    "ministry": null,
+    "intents": [],
+    "expected_docs": [
+      "Agri_PesticidesAct_2018_07_Act_v1",
+      "Agri_IPMPolicy_2002_01_Policy_v1"
+    ],
+    "weight_enabled": true,
+    "route": "oos",
+    "top_returned": null,
+    "traced_candidates": {
+      "বালাইনাশক (পেস্টিসাইডস) আইন, ২০১৮": {
+        "matched_doc_id": "বালাইনাশক (পেস্টিসাইডস) আইন, ২০১৮",
+        "expected_labels": [
+          "বালাইনাশক (পেস্টিসাইডস) আইন, ২০১৮"
+        ],
+        "stage1_best_rank_1based": 45,
+        "stage1_best_rrf": 0.0122,
+        "stage1_clauses_hit": 2,
+        "ranked_doc_rank_1based": null,
+        "ranked_doc_score": null,
+        "raw_doc_type": null,
+        "canonical_doc_type": null,
+        "applied_weight": null,
+        "doctype_rank_1based": null,
+        "doctype_score": null,
+        "coverage_count": null,
+        "coverage_combined": null,
+        "in_top_docs": false,
+        "top_docs_rank_1based": null,
+        "stage2_best_clause": null,
+        "final_rank_1based": null
+      }
+    }
+  },
+  "21": {
+    "question_bn": "দুর্যোগ-পরবর্তী কৃষি পুনর্বাসন তহবিল বণ্টনের দায়িত্ব কার?",
+    "ministry": null,
+    "intents": [
+      "office_authority"
+    ],
+    "expected_docs": [
+      "Agri_RabiCropsIncentiveFundRelease_2025_09_Order_v1",
+      "Agri_MinistryOfAgricultureAnnualReport_2021_10_Report_v1"
+    ],
+    "weight_enabled": true,
+    "route": "normal",
+    "top_returned": {
+      "clause_id": "শীতকালীন পেঁয়াজ বীজ উৎপাদনের জন্য বিনামূল্যে পেঁয়াজ বীজ (কন্দ)_C0005",
+      "doc_id": "শীতকালীন পেঁয়াজ বীজ উৎপাদনের জন্য বিনামূল্যে পেঁয়াজ বীজ (কন্দ)",
+      "score": 1.2571,
+      "confidence_tier": "high",
+      "components": {
+        "max_extractor_conf": 0.9,
+        "semantic": 1.0,
+        "overlap": 0.2857,
+        "rrf": 0.02684,
+        "n_extractors_fired": 1
+      }
+    },
+    "traced_candidates": {
+      "রবি মৌসুমে গম, সরিষা, সূর্যমুখী, চিনাবাদাম, সয়াবিন, শীতকালীন পেঁয়াজ, মুগ, মসুর": {
+        "matched_doc_id": "রবি মৌসুমে গম, সরিষা, সূর্যমুখী, চিনাবাদাম, সয়াবিন, শীতকালীন পেঁয়াজ, মুগ, মসুর",
+        "expected_labels": [
+          "রবি মৌসুমে গম, সরিষা, সূর্যমুখী, চিনাবাদাম, সয়াবিন, শীতকালীন পেঁয়াজ, মুগ"
+        ],
+        "stage1_best_rank_1based": 6,
+        "stage1_best_rrf": 0.01639,
+        "stage1_clauses_hit": 2,
+        "ranked_doc_rank_1based": 8,
+        "ranked_doc_score": 0.01593,
+        "raw_doc_type": "(MISSING)",
+        "canonical_doc_type": "(unmapped)",
+        "applied_weight": 1.0,
+        "doctype_rank_1based": 8,
+        "doctype_score": 0.01593,
+        "coverage_count": 1,
+        "coverage_combined": 1.23738,
+        "in_top_docs": true,
+        "top_docs_rank_1based": 8,
+        "stage2_best_clause": {
+          "clause_id": "রবি মৌসুমে গম, সরিষা, সূর্যমুখী, চিনাবাদাম, সয়াবিন, শীতকালীন পেঁয়াজ, মুগ, মসুর_C0004",
+          "score": 1.203,
+          "components": {
+            "max_extractor_conf": 0.9,
+            "semantic": 0.8197,
+            "overlap": 0.2857,
+            "rrf": 0.01639,
+            "n_extractors_fired": 1
+          }
+        },
+        "final_rank_1based": null
+      }
+    }
+  },
+  "23": {
+    "question_bn": "বেদে, দলিত ও হরিজন সম্প্রদায়ের ভাতার জন্য প্রার্থীর বার্ষিক আয়সীমা কত?",
+    "ministry": "Social Welfare",
+    "intents": [
+      "income_limit"
+    ],
+    "expected_docs": [
+      "SW_DEPR_Bede, Dalit, AND Harijan_2013_00_Policy_v3"
+    ],
+    "weight_enabled": true,
+    "route": "normal",
+    "top_returned": {
+      "clause_id": "SW_DEPR_Bede, Dalit, AND Harijan_2013_00_Policy_v3_C0033",
+      "doc_id": "SW_DEPR_Bede, Dalit, AND Harijan_2013_00_Policy_v3",
+      "score": 1.1364,
+      "confidence_tier": "high",
+      "components": {
+        "max_extractor_conf": 0.8,
+        "semantic": 1.0,
+        "overlap": 0.1818,
+        "rrf": 0.02142,
+        "n_extractors_fired": 1
+      }
+    },
+    "traced_candidates": {
+      "SW_DEPR_Bede, Dalit, AND Harijan_2013_00_Policy_v3": {
+        "matched_doc_id": "SW_DEPR_Bede, Dalit, AND Harijan_2013_00_Policy_v3",
+        "expected_labels": [
+          "SW_DEPR_Bede, Dalit, AND Harijan_2013_00_Policy_v3"
+        ],
+        "stage1_best_rank_1based": 1,
+        "stage1_best_rrf": 0.03175,
+        "stage1_clauses_hit": 32,
+        "ranked_doc_rank_1based": 1,
+        "ranked_doc_score": 0.0287,
+        "raw_doc_type": "(MISSING)",
+        "canonical_doc_type": "(unmapped)",
+        "applied_weight": 1.0,
+        "doctype_rank_1based": 1,
+        "doctype_score": 0.0287,
+        "coverage_count": 1,
+        "coverage_combined": 1.74797,
+        "in_top_docs": true,
+        "top_docs_rank_1based": 1,
+        "stage2_best_clause": {
+          "clause_id": "SW_DEPR_Bede, Dalit, AND Harijan_2013_00_Policy_v3_C0033",
+          "score": 1.1364,
+          "components": {
+            "max_extractor_conf": 0.8,
+            "semantic": 1.0,
+            "overlap": 0.1818,
+            "rrf": 0.02142,
+            "n_extractors_fired": 1
+          }
+        },
+        "final_rank_1based": 1
+      }
+    }
+  },
+  "24": {
+    "question_bn": "ফ্যামিলি কার্ড কর্মসূচিতে প্রতিটি পরিবার মাসিক কত টাকা নগদ সহায়তা পাবে?",
+    "ministry": "Social Welfare",
+    "intents": [
+      "benefit_amount"
+    ],
+    "expected_docs": [
+      "SM_Family_Card_Policies_03_03_2026_v1"
+    ],
+    "weight_enabled": true,
+    "route": "normal",
+    "top_returned": {
+      "clause_id": "SM_Family_Card_Policies_03_03_2026_v1_C0003",
+      "doc_id": "SM_Family_Card_Policies_03_03_2026_v1",
+      "score": 1.1955,
+      "confidence_tier": "high",
+      "components": {
+        "max_extractor_conf": 0.75,
+        "semantic": 1.0,
+        "overlap": 0.7273,
+        "rrf": 0.032,
+        "n_extractors_fired": 1
+      }
+    },
+    "traced_candidates": {
+      "SM_Family_Card_Policies_03_03_2026_v1": {
+        "matched_doc_id": "SM_Family_Card_Policies_03_03_2026_v1",
+        "expected_labels": [
+          "SM_Family_Card_Policies_03_03_2026_v1"
+        ],
+        "stage1_best_rank_1based": 1,
+        "stage1_best_rrf": 0.03279,
+        "stage1_clauses_hit": 36,
+        "ranked_doc_rank_1based": 1,
+        "ranked_doc_score": 0.02896,
+        "raw_doc_type": "Policy",
+        "canonical_doc_type": "Policy",
+        "applied_weight": 1.0,
+        "doctype_rank_1based": 1,
+        "doctype_score": 0.02896,
+        "coverage_count": 1,
+        "coverage_combined": 1.75834,
+        "in_top_docs": true,
+        "top_docs_rank_1based": 1,
+        "stage2_best_clause": {
+          "clause_id": "SM_Family_Card_Policies_03_03_2026_v1_C0003",
+          "score": 1.1955,
+          "components": {
+            "max_extractor_conf": 0.75,
+            "semantic": 1.0,
+            "overlap": 0.7273,
+            "rrf": 0.032,
+            "n_extractors_fired": 1
+          }
+        },
+        "final_rank_1based": 1
+      }
+    }
+  },
+  "25": {
+    "question_bn": "ফ্যামিলি কার্ড কর্মসূচি থেকে কোন পরিবারগুলো বাদ পড়বে?",
+    "ministry": "Social Welfare",
+    "intents": [],
+    "expected_docs": [
+      "SM_Family_Card_Policies_03_03_2026_v1"
+    ],
+    "weight_enabled": true,
+    "route": "oos",
+    "top_returned": null,
+    "traced_candidates": {
+      "SM_Family_Card_Policies_03_03_2026_v1": {
+        "matched_doc_id": "SM_Family_Card_Policies_03_03_2026_v1",
+        "expected_labels": [
+          "SM_Family_Card_Policies_03_03_2026_v1"
+        ],
+        "stage1_best_rank_1based": 1,
+        "stage1_best_rrf": 0.03279,
+        "stage1_clauses_hit": 39,
+        "ranked_doc_rank_1based": null,
+        "ranked_doc_score": null,
+        "raw_doc_type": null,
+        "canonical_doc_type": null,
+        "applied_weight": null,
+        "doctype_rank_1based": null,
+        "doctype_score": null,
+        "coverage_count": null,
+        "coverage_combined": null,
+        "in_top_docs": false,
+        "top_docs_rank_1based": null,
+        "stage2_best_clause": null,
+        "final_rank_1based": null
+      }
+    }
+  },
+  "30": {
+    "question_bn": "জলবায়ু পরিবর্তনের জন্য সরকার কত টাকা খরচ করছে?",
+    "ministry": "Disaster Management",
+    "intents": [
+      "benefit_amount"
+    ],
+    "expected_docs": [
+      "National Strategy for Disaster Risk Financing"
+    ],
+    "weight_enabled": true,
+    "route": "normal",
+    "top_returned": {
+      "clause_id": "দুর্যোগ ব্যবস্থাপনা গবেষণা নির্দেশিকা-২০২০_V1_C0010",
+      "doc_id": "দুর্যোগ ব্যবস্থাপনা গবেষণা নির্দেশিকা-২০২০_V1",
+      "score": 1.0344,
+      "confidence_tier": "high",
+      "components": {
+        "max_extractor_conf": 0.75,
+        "semantic": 0.7812,
+        "overlap": 0.25,
+        "rrf": 0.01562,
+        "n_extractors_fired": 1
+      }
+    },
+    "traced_candidates": {
+      "National Strategy for Disaster Risk Financing": {
+        "matched_doc_id": "National Strategy for Disaster Risk Financing",
+        "expected_labels": [
+          "National Strategy for Disaster Risk Financing"
+        ],
+        "stage1_best_rank_1based": 4,
+        "stage1_best_rrf": 0.01639,
+        "stage1_clauses_hit": 2,
+        "ranked_doc_rank_1based": 7,
+        "ranked_doc_score": 0.01541,
+        "raw_doc_type": "(MISSING)",
+        "canonical_doc_type": "(unmapped)",
+        "applied_weight": 1.0,
+        "doctype_rank_1based": 7,
+        "doctype_score": 0.01541,
+        "coverage_count": 0,
+        "coverage_combined": 0.6162,
+        "in_top_docs": false,
+        "top_docs_rank_1based": null,
+        "stage2_best_clause": null,
+        "final_rank_1based": null
+      }
+    }
+  },
+  "31": {
+    "question_bn": "জলবায়ু পরিবর্তন থেকে মানুষকে রক্ষা করতে সরকার কী করছে?",
+    "ministry": "Disaster Management",
+    "intents": [],
+    "expected_docs": [
+      "National Strategy for Disaster Risk Financing"
+    ],
+    "weight_enabled": true,
+    "route": "oos",
+    "top_returned": null,
+    "traced_candidates": {
+      "National Strategy for Disaster Risk Financing": {
+        "matched_doc_id": "National Strategy for Disaster Risk Financing",
+        "expected_labels": [
+          "National Strategy for Disaster Risk Financing"
+        ],
+        "stage1_best_rank_1based": 72,
+        "stage1_best_rrf": 0.0098,
+        "stage1_clauses_hit": 1,
+        "ranked_doc_rank_1based": null,
+        "ranked_doc_score": null,
+        "raw_doc_type": null,
+        "canonical_doc_type": null,
+        "applied_weight": null,
+        "doctype_rank_1based": null,
+        "doctype_score": null,
+        "coverage_count": null,
+        "coverage_combined": null,
+        "in_top_docs": false,
+        "top_docs_rank_1based": null,
+        "stage2_best_clause": null,
+        "final_rank_1based": null
+      }
+    }
+  },
+  "32": {
+    "question_bn": "টাকা ছাড়ের আগে কি প্রকল্প বাস্তবায়ন কমিটি গঠন করতে হবে?",
+    "ministry": "Disaster Management",
+    "intents": [],
+    "expected_docs": [
+      "গ্রামীণ অবকাঠামো রক্ষণাবেক্ষণ"
+    ],
+    "weight_enabled": true,
+    "route": "no_intent",
+    "top_returned": {
+      "clause_id": "EGPP বাস্তবায়ন নির্দেশিকা_C0020",
+      "doc_id": "EGPP বাস্তবায়ন নির্দেশিকা",
+      "score": 0.0303,
+      "confidence_tier": "low",
+      "components": {
+        "max_extractor_conf": 0.0,
+        "semantic": 1.0,
+        "overlap": 0.4,
+        "rrf": 0.03031,
+        "n_extractors_fired": 0
+      }
+    },
+    "traced_candidates": {
+      "গ্রামীণ অবকাঠামো রক্ষণাবেক্ষণ (টিআর-খাদ্যশস্য - নগদ টাকা) কর্মসূচি বাস্তবায়ন নির": {
+        "matched_doc_id": "গ্রামীণ অবকাঠামো রক্ষণাবেক্ষণ (টিআর-খাদ্যশস্য - নগদ টাকা) কর্মসূচি বাস্তবায়ন নির",
+        "expected_labels": [
+          "গ্রামীণ অবকাঠামো রক্ষণাবেক্ষণ"
+        ],
+        "stage1_best_rank_1based": 6,
+        "stage1_best_rrf": 0.02904,
+        "stage1_clauses_hit": 7,
+        "ranked_doc_rank_1based": 3,
+        "ranked_doc_score": 0.04535,
+        "raw_doc_type": "(MISSING)",
+        "canonical_doc_type": "(unmapped)",
+        "applied_weight": 1.0,
+        "doctype_rank_1based": 3,
+        "doctype_score": 0.04535,
+        "coverage_count": null,
+        "coverage_combined": null,
+        "in_top_docs": false,
+        "top_docs_rank_1based": null,
+        "stage2_best_clause": null,
+        "final_rank_1based": null
+      },
+      "গ্রামীণ অবকাঠামো রক্ষণাবেক্ষণ (টিআর-খাদ্যশস্য-নগদ টাকা) কর্মসূচি বাস্তবায়ন নির্দ": {
+        "matched_doc_id": "গ্রামীণ অবকাঠামো রক্ষণাবেক্ষণ (টিআর-খাদ্যশস্য-নগদ টাকা) কর্মসূচি বাস্তবায়ন নির্দ",
+        "expected_labels": [
+          "গ্রামীণ অবকাঠামো রক্ষণাবেক্ষণ"
+        ],
+        "stage1_best_rank_1based": 8,
+        "stage1_best_rrf": 0.02862,
+        "stage1_clauses_hit": 7,
+        "ranked_doc_rank_1based": 4,
+        "ranked_doc_score": 0.04499,
+        "raw_doc_type": "(MISSING)",
+        "canonical_doc_type": "(unmapped)",
+        "applied_weight": 1.0,
+        "doctype_rank_1based": 4,
+        "doctype_score": 0.04499,
+        "coverage_count": null,
+        "coverage_combined": null,
+        "in_top_docs": false,
+        "top_docs_rank_1based": null,
+        "stage2_best_clause": null,
+        "final_rank_1based": null
+      }
+    }
+  }
+}

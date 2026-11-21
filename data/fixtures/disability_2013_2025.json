@@ -1,0 +1,46 @@
+{
+    "fixture_id": "DISABILITY_stipend_2013_vs_2025",
+    "kind": "reasoning_fixture",
+    "created": "2026-11-21",
+    "scenario": "A new stipend decision for an otherwise-eligible student who already receives the disability allowance, where the applicable stipend exceeds the allowance.",
+    "side_old": {
+        "doc_id": "SW_DA_edu_2013_00_Policy_v1",
+        "clause_id": "SW_DA_edu_2013_00_Policy_v1_C0030",
+        "section": "§12(3)",
+        "indexed": true,
+        "rule": "A disabled student who receives another government-provided allowance (or an education stipend from the directorate) is disqualified from the disability stipend.",
+        "bn_anchor": "...সরকার কর্তৃক প্রদত্ত অন্য কোন ভাতা... উপবৃত্তি প্রাপ্তির ক্ষেত্রে অযোগ্যতা হিসেবে বিবেচিত হবে",
+        "source_pdf": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-msw/2024/12/12a54af7399040efb9d7c18835eafd34.pdf#page=9"
+    },
+    "side_new": {
+        "doc_id": "SOCIALMin_DisaAllow_2025_01_Policy_v1",
+        "clause_id": null,
+        "section": "§5",
+        "indexed": false,
+        "coverage_gap": "2025 §5 absent from frozen v3 index (scanned/CamScanner PDF; §3–§8 did not survive OCR/chunking). Record as a corpus coverage gap, not a ranking failure.",
+        "rule": "An eligible student already receiving the disability allowance may receive an amount equal to the DIFFERENCE between the stipend and the allowance (ব্যবধানের সমপরিমাণ অর্থ).",
+        "bn_text": "TRANSCRIBE from PDF p.8 — not fabricated here",
+        "source_pdf": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-msw/2024/12/15b164f57d0b4e369869a9b76d01159b.pdf#page=8"
+    },
+    "supersession": {
+        "repeal_clause_id": "SOCIALMin_DisaAllow_2025_01_Policy_v1_C0029",
+        "repeal_section": "§30",
+        "targets": [
+            "SW_DA_2013_00_Policy_v1",
+            "SW_DA_edu_2013_00_Policy_v1"
+        ],
+        "saving_clause": "measures already taken under the old policy remain in force (গৃহীত ব্যবস্থা বলবৎ থাকবে)",
+        "operative_date_discrepancy": "official memo 25 Jun 2025 vs indexed metadata 28/01/25 — UNRESOLVED"
+    },
+    "pt_nli_gold": {
+        "s_result": "true",
+        "s_rationale": "2013 disqualifies such a student; 2025 lets them take the difference — a direct semantic conflict for this scenario.",
+        "t_result": "unknown",
+        "u_result": "unknown",
+        "decision": "unknown",
+        "decision_reason": "S=true, but T and U unverified: applicability window and the operative-date/scope (incl. saving clause) must be confirmed before live_contradiction can be anything but unknown."
+    },
+    "evaluation": {
+        "retrieval": "missing_index_anchor on side_new — exclude from recall@k over verified-indexed targets; track separately as a coverage gap so a missing passage is never scored as a low-ranked one."
+    }
+}
