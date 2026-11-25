@@ -33,8 +33,9 @@ except ImportError:
         _normalize_record,
     )
 
-CHROMA_PATH = r"C:\unmochon_cache\chromedb_v3"
-COLLECTION = "unmochon_clauses"
+import sys as _sys; _sys.path.insert(0, str(Path(__file__).resolve().parent)); import _paths  # noqa: E402
+CHROMA_PATH = _paths.CHROMA_PATH
+COLLECTION = _paths.COLLECTION
 PIPELINE_VERSION = "candgen_full_v1"
 
 
@@ -94,10 +95,18 @@ def main():
     t = time.time()
     log("opening chroma + fetching needed clause text/metadata...")
     col = chromadb.PersistentClient(path=CHROMA_PATH).get_collection(COLLECTION)
-    got = col.get(ids=sorted(needed), include=["documents", "metadatas"])
-    text_by = dict(zip(got["ids"], got["documents"]))
-    meta_by = {cid: (m or {}) for cid, m in zip(got["ids"], got["metadatas"])}
-    doc_by = {cid: meta_by[cid].get("doc_id") for cid in got["ids"]}
+    # Batched: one get() for ~15k ids has hung/crashed on this hardware before.
+    text_by, meta_by = {}, {}
+    ids_needed = sorted(needed)
+    for i in range(0, len(ids_needed), 2000):
+        got = col.get(ids=ids_needed[i : i + 2000], include=["documents", "metadatas"])
+        text_by.update(zip(got["ids"], got["documents"]))
+        meta_by.update({cid: (m or {}) for cid, m in zip(got["ids"], got["metadatas"])})
+        log(f"  fetched {len(text_by)}/{len(ids_needed)}  ({time.time()-t:.1f}s)")
+    missing = [cid for cid in ids_needed if cid not in text_by]
+    if missing:
+        log(f"  WARN {len(missing)} referenced clauses not in collection, e.g. {missing[:3]}")
+    doc_by = {cid: meta_by[cid].get("doc_id") for cid in text_by}
     log(f"  fetched {len(text_by)} clauses  ({time.time()-t:.1f}s)")
 
     # 3) write consolidated records
@@ -109,6 +118,8 @@ def main():
         for i, ((a, b), provs) in enumerate(prov.items()):
             if i and i % 5000 == 0:
                 log(f"  wrote {i}/{len(prov)}  ({time.time()-t:.1f}s)")
+            if a not in text_by or b not in text_by:
+                continue
             if doc_by.get(a) == doc_by.get(b):
                 continue
             rec = ComparisonRecord(

@@ -1,0 +1,548 @@
+{
+  "SocialMin_OldAgeAll_2013_00_Policy_v1": {
+    "display_name": "Old Age Allowance (নীতিমালা (Implementation Manual, Revised), 2013-14)",
+    "source_url": "https://dss.gov.bd/pages/static-pages/6922dcb2933eb65569e11974",
+    "program": "Old Age Allowance",
+    "date_sortable": "20130101",
+    "date_display": "2013"
+  },
+  "SocialMin_OldAgeAll_2025_11_Webpage_v1": {
+    "display_name": "Old Age Allowance (Programme overview (current state reference), 2025-26)",
+    "source_url": "https://dss.gov.bd/pages/static-pages/6922dcb2933eb65569e11974",
+    "program": "Old Age Allowance",
+    "date_sortable": "20260401",
+    "date_display": "2026"
+  },
+  "SocialMin_OldAgeAll2025_10_Circular_v1": {
+    "display_name": "Old Age Allowance (Circular (পরিপত্র), 2025-26)",
+    "source_url": "https://dss.gov.bd/pages/notices/২০২৫-২০২৬-অর্থবছরে-বয়স্ক-ভাতা-বিধবা-ও-স্বামী-নিগৃহীতা-ভাতা-",
+    "program": "Old Age Allowance",
+    "date_sortable": "20251001",
+    "date_display": "2025"
+  },
+  "SW_MULTI_2024_04_Circular_v1": {
+    "display_name": "All social safety programs (incl. OldAge) (পরিপত্র (Finance Division), 2023-24)",
+    "source_url": null,
+    "program": "All social safety programs (incl. OldAge)",
+    "date_sortable": "20240104",
+    "date_display": "2024"
+  },
+  "SW_MULTI_2025_10_Circular_v1": {
+    "display_name": "All social safety programs (incl. OldAge) (পরিপত্র (Finance Division), 2025-26)",
+    "source_url": null,
+    "program": "All social safety programs (incl. OldAge)",
+    "date_sortable": "20250510",
+    "date_display": "2025"
+  },
+  "SW_old_widow_2024_11_Circular_v1": {
+    "display_name": "OAA + Widow Allowance (পরিপত্র (Slot allocation), 2024-25)",
+    "source_url": "https://dss.gov.bd/pages/notices/6922e7f8dbfbab28ce0a2bb6",
+    "program": "OAA + Widow Allowance",
+    "date_sortable": "20240101",
+    "date_display": "2024"
+  },
+  "SW_MULTI_2023_08_Circular_v1": {
+    "display_name": "OAA + Widow + Disability (পরিপত্র, 2023-24)",
+    "source_url": null,
+    "program": "OAA + Widow + Disability",
+    "date_sortable": "20231008",
+    "date_display": "2023"
+  },
+  "SW_MULTI_2025_06_Policy_v1": {
+    "display_name": "Tea Workers + Hijra + Bede + Underprivileged (নীতিমালা (Integrated Policy), 2024-25)",
+    "source_url": "https://dss.gov.bd/pages/policies/69d36ae4f94cbc83926e669f",
+    "program": "Tea Workers + Hijra + Bede + Underprivileged",
+    "date_sortable": "20250101",
+    "date_display": "2025"
+  },
+  "SW_MULTI_2025_00_Report_v1": {
+    "display_name": "Combo (Report, 2025-26)",
+    "source_url": "https://dss.gov.bd/pages/static-pages/6922db9b933eb65569e0b3fd",
+    "program": "Combo",
+    "date_sortable": "20260101",
+    "date_display": "2026"
+  },
+  "SW_MULTI_2023_00_Report_v1": {
+    "display_name": "Combo (Report, 2023-24)",
+    "source_url": "https://dss.gov.bd/pages/static-pages/6922db9b933eb65569e0b3fd",
+    "program": "Combo",
+    "date_sortable": "20260101",
+    "date_display": "2026"
+  },
+  "SW_OAA_2025_05_Webpage_v2": {
+    "display_name": "Old Age Allowance (Webpage, 2024-25)",
+    "source_url": "https://msw.gov.bd/pages/static-pages/6940329935ce18e1c055f26d",
+    "program": "Old Age Allowance",
+    "date_sortable": "20250105",
+    "date_display": "2025"
+  },
+  "SW_MULTI_2024_06_Report_v1 (completed)": {
+    "display_name": "MULTI (Report, 2023-24)",
+    "source_url": "https://msw.gov.bd/pages/static-pages/694032b135ce18e1c0560a55",
+    "program": "MULTI",
+    "date_sortable": "20250105",
+    "date_display": "2025"
+  },
+  "SW_MULTI_2025_00_Report_v2 (ongoing)": {
+    "display_name": "MULTI (Report, 2024-25)",
+    "source_url": "https://msw.gov.bd/pages/static-pages/694032b135ce18e1c0560a55",
+    "program": "MULTI",
+    "date_sortable": "20250105",
+    "date_display": "2025"
+  },
+  "SW_MULTI_2025_00_Report_v3 বৈদেশিক": {
+    "display_name": "MULTI (Report, 2024-25)",
+    "source_url": "https://msw.gov.bd/pages/static-pages/694032b135ce18e1c0560a55",
+    "program": "MULTI",
+    "date_sortable": "20250105",
+    "date_display": "2025"
+  },
+  "SW_MULTI_2026_04_Notice_v1": {
+    "display_name": "MULTI (Notice, 2025-26)",
+    "source_url": null,
+    "program": "MULTI",
+    "date_sortable": "20260101",
+    "date_display": "2026"
+  },
+  "SocialMin_Widow_2013_00_Policy_v1": {
+    "display_name": "বিধবা ও স্বামী নিগৃহীতা ভাতা (Policy, 2013-14)",
+    "source_url": "https://dss.habiganjsadar.habiganj.gov.bd/pages/static-pages/696ca21ec4774958d7b9348d",
+    "program": "বিধবা ও স্বামী নিগৃহীতা ভাতা",
+    "date_sortable": "20130101",
+    "date_display": "2013"
+  },
+  "SociaMin_Widow_2025_09_25_webpage_v1": {
+    "display_name": "বিধবা ও স্বামী নিগৃহীতা ভাতা (Webpage, 2025-26)",
+    "source_url": "https://dss.gov.bd/pages/static-pages/6922de9e933eb65569e1c133",
+    "program": "বিধবা ও স্বামী নিগৃহীতা ভাতা",
+    "date_sortable": "20250929",
+    "date_display": "2025"
+  },
+  "SociaMin_Widow_2025_05_02_webpage_v2": {
+    "display_name": "বিধবা ও স্বামী নিগৃহীতা ভাতা (Webpage, 2025-26)",
+    "source_url": "https://msw.gov.bd/pages/static-pages/694032b635ce18e1c056101a",
+    "program": "বিধবা ও স্বামী নিগৃহীতা ভাতা",
+    "date_sortable": "20250502",
+    "date_display": "2025"
+  },
+  "SociaMin_Widow_2025_09_25_Gazette_v1": {
+    "display_name": "বিধবা ও স্বামী নিগৃহীতা ভাতা (Gazette, 2024-25)",
+    "source_url": "https://dss.gov.bd/pages/static-pages/6922de9e933eb65569e1c133",
+    "program": "বিধবা ও স্বামী নিগৃহীতা ভাতা",
+    "date_sortable": "20240716",
+    "date_display": "2024"
+  },
+  "SW_Widow_application_form": {
+    "display_name": "বিধবা ও স্বামী নিগৃহীতা ভাতা (Form, -----)",
+    "source_url": "https://dss.gov.bd/pages/forms/6922da1e933eb65569e02923",
+    "program": "বিধবা ও স্বামী নিগৃহীতা ভাতা",
+    "date_sortable": "20200909",
+    "date_display": "2020"
+  },
+  "SocialMin_Widow_2024_02_Circular_v1": {
+    "display_name": "বিধবা ও স্বামী নিগৃহীতা ভাতা (Circular (পরিপত্র), 2023-24)",
+    "source_url": "https://dss.gov.bd/pages/notices/6922e70bdbfbab28ce09a828",
+    "program": "বিধবা ও স্বামী নিগৃহীতা ভাতা",
+    "date_sortable": "20240205",
+    "date_display": "2024"
+  },
+  "Finance Ministry_Public Financial Management Act_2009_07_v1": {
+    "display_name": "Framework / Cross-Ministry Ministry of Finance (Act / Gazette, -----)",
+    "source_url": null,
+    "program": "Framework / Cross-Ministry Ministry of Finance",
+    "date_sortable": "20090709",
+    "date_display": "2009"
+  },
+  "SW_WA_2026_02_Circular_v1": {
+    "display_name": "বিধবা ও স্বামী নিগৃহীতা ভাতা (Circular (পরিপত্র), 2025-26)",
+    "source_url": null,
+    "program": "বিধবা ও স্বামী নিগৃহীতা ভাতা",
+    "date_sortable": "20260226",
+    "date_display": "2026"
+  },
+  "SW_MULTI_2026_04_Circular_v1": {
+    "display_name": "Multi (OAA, WA, Disability) (Circular (পরিপত্র), 2025-26)",
+    "source_url": null,
+    "program": "Multi (OAA, WA, Disability)",
+    "date_sortable": "20260402",
+    "date_display": "2026"
+  },
+  "SW_MULTI_2025_10_Circular_v2": {
+    "display_name": "Multi (OAA, WA, Disability, Hijra, Bede, Tea Workers) (Circular (পরিপত্র), 2025-26)",
+    "source_url": null,
+    "program": "Multi (OAA, WA, Disability, Hijra, Bede, Tea Workers)",
+    "date_sortable": "20251022",
+    "date_display": "2025"
+  },
+  "SM_Family_Card_Policies_03_03_2026_v1": {
+    "display_name": "Family Card (Policy, 2025-26)",
+    "source_url": "https://msw.gov.bd/pages/policies/?page=1&page_size=10",
+    "program": "Family Card",
+    "date_sortable": "20260224",
+    "date_display": "2026"
+  },
+  "Web link": {
+    "display_name": "Family Card (Every Details)",
+    "source_url": "https://familycard.gov.bd/family-card-guidelin/",
+    "program": "Family Card",
+    "date_sortable": null,
+    "date_display": null
+  },
+  "SW_INST_2025_09_Law_v1": {
+    "display_name": "Institutional Social Welfare (Context/Law)",
+    "source_url": "https://dss.gov.bd/pages/policies?page=1&page_size=10&searches=%7B%22title%22%3A%22%22%7D",
+    "program": "Institutional Social Welfare",
+    "date_sortable": "20250101",
+    "date_display": "2025"
+  },
+  "SW_INST_2002_09_Policy_v1": {
+    "display_name": "Institutional Social Welfare (Policy, 2002-03-01 00:00:00)",
+    "source_url": "https://dss.gov.bd/pages/static-pages/6922dbda933eb65569e0d015",
+    "program": "Institutional Social Welfare",
+    "date_sortable": "20021022",
+    "date_display": "2002"
+  },
+  "SW_INST_2025_12_Webpage_v1": {
+    "display_name": "Institutional Social Welfare (Webpage, 2025-26)",
+    "source_url": "https://dss.gov.bd/pages/static-pages/6922dbda933eb65569e0d015",
+    "program": "Institutional Social Welfare",
+    "date_sortable": "20251223",
+    "date_display": "2025"
+  },
+  "SW_INST_2013_00_Law_v1 (Children Act)WEBPAGE": {
+    "display_name": "Institutional Social Welfare (Law)",
+    "source_url": "http://bdlaws.minlaw.gov.bd/act-details-1119.html",
+    "program": "Institutional Social Welfare",
+    "date_sortable": "20130602",
+    "date_display": "2013"
+  },
+  "SW_INST_2020_07_Circular_v1": {
+    "display_name": "Institutional Social Welfare (Circular (পরিপত্র), 2020-21)",
+    "source_url": "https://dss.gov.bd/pages/static-pages/6922dbda933eb65569e0d015",
+    "program": "Institutional Social Welfare",
+    "date_sortable": "20200716",
+    "date_display": "2020"
+  },
+  "SW_INST_2015_00_Policy_v1": {
+    "display_name": "Institutional Social Welfare (Policy)",
+    "source_url": "https://dss.gov.bd/pages/policies/6922d911dbfbab28ce0483be",
+    "program": "Institutional Social Welfare",
+    "date_sortable": null,
+    "date_display": null
+  },
+  "SW_INST_2023_09_Policy_v1": {
+    "display_name": "Institutional Social Welfare (Policy (SOP), 2023-24)",
+    "source_url": "https://dss.gov.bd/pages/policies/6922d911dbfbab28ce0483be",
+    "program": "Institutional Social Welfare",
+    "date_sortable": "20230919",
+    "date_display": "2023"
+  },
+  "SW_INST_2003_03_Policy_v1": {
+    "display_name": "Institutional Social Welfare (Policy, 2002-03-01 00:00:00)",
+    "source_url": "https://dss.gov.bd/pages/policies/?page=4&page_size=10",
+    "program": "Institutional Social Welfare",
+    "date_sortable": "20030301",
+    "date_display": "2003"
+  },
+  "SocialMin_DisAllow_2013_00_Law_v1": {
+    "display_name": "Disability Allowance (Context/Law, 2013-14)",
+    "source_url": null,
+    "program": "Disability Allowance",
+    "date_sortable": "20130101",
+    "date_display": "2013"
+  },
+  "SOCIALMin_DisaAllow_2025_01_Policy_v1": {
+    "display_name": "Disability Allowance (Policy, 2024-25)",
+    "source_url": "https://dss.gov.bd/pages/static-pages/6922e03c933eb65569e261fc",
+    "program": "Disability Allowance",
+    "date_sortable": "20240101",
+    "date_display": "2024"
+  },
+  "SOCIALMin_DisaAllow_2025_01_Policy_webpage": {
+    "display_name": "Disability Allowance (Webpage, ২০২৫-২০২৬)",
+    "source_url": "https://dss.gov.bd/pages/static-pages/6922e03c933eb65569e261fc",
+    "program": "Disability Allowance",
+    "date_sortable": "20250809",
+    "date_display": "2025"
+  },
+  "DA circular allocation": {
+    "display_name": "Disability Allowance (Circular (পরিপত্র), ২০২৫-২০২৬)",
+    "source_url": "https://dss.gov.bd/pages/notices/69a3f64d3f04ce6e02424566",
+    "program": "Disability Allowance",
+    "date_sortable": "20260101",
+    "date_display": "2026"
+  },
+  "SW_DEPR_2025_05_Policy_v1": {
+    "display_name": "অনগ্রসর জনগোষ্ঠীসমূহের জীবনমান উন্নয়ন (Policy, 2024-25)",
+    "source_url": "https://dss.gov.bd/pages/static-pages/6922dfc4933eb65569e23e08",
+    "program": "অনগ্রসর জনগোষ্ঠীসমূহের জীবনমান উন্নয়ন",
+    "date_sortable": "20250528",
+    "date_display": "2025"
+  },
+  "SW_DEPR_2025_09_Webpage_v1": {
+    "display_name": "অনগ্রসর জনগোষ্ঠীসমূহের জীবনমান উন্নয়ন (Webpage, 2025-26)",
+    "source_url": "https://dss.gov.bd/pages/static-pages/6922dfc4933eb65569e23e08",
+    "program": "অনগ্রসর জনগোষ্ঠীসমূহের জীবনমান উন্নয়ন",
+    "date_sortable": "20250101",
+    "date_display": "2025"
+  },
+  "SW_Tea Workers_2013_00_Policy_v1": {
+    "display_name": "অনগ্রসর জনগোষ্ঠীসমূহের জীবনমান উন্নয়ন (Policy, 2013-14)",
+    "source_url": "https://dss.gov.bd/pages/static-pages/6922dcd4933eb65569e12472",
+    "program": "অনগ্রসর জনগোষ্ঠীসমূহের জীবনমান উন্নয়ন",
+    "date_sortable": "20130101",
+    "date_display": "2013"
+  },
+  "SW_Tea Workers_2013_00_Policy_webpage": {
+    "display_name": "অনগ্রসর জনগোষ্ঠীসমূহের জীবনমান উন্নয়ন (Webpage, 2025-26)",
+    "source_url": "https://dss.gov.bd/pages/static-pages/6922dcd4933eb65569e12472",
+    "program": "অনগ্রসর জনগোষ্ঠীসমূহের জীবনমান উন্নয়ন",
+    "date_sortable": "20250101",
+    "date_display": "2025"
+  },
+  "অনগ্রসর জনগোষ্ঠীর জীবনমান উন্নয়ন কর্মসূচি বরাদ্দসমূহ": {
+    "display_name": "অনগ্রসর জনগোষ্ঠীসমূহের জীবনমান উন্নয়ন (Budget Folder, 2023-2024 & 24-25)",
+    "source_url": "https://dss.gov.bd/pages/static-pages/6922df81933eb65569e226ea",
+    "program": "অনগ্রসর জনগোষ্ঠীসমূহের জীবনমান উন্নয়ন",
+    "date_sortable": "20230101",
+    "date_display": "2023"
+  },
+  "SW_teaWorker_2025_06_Report_v1": {
+    "display_name": "অনগ্রসর জনগোষ্ঠীসমূহের জীবনমান উন্নয়ন-চা-শ্রমিকদের জীবনমান উন্নয়ন কর্মসূচি (Report, 2024-25)",
+    "source_url": null,
+    "program": "অনগ্রসর জনগোষ্ঠীসমূহের জীবনমান উন্নয়ন-চা-শ্রমিকদের জীবনমান উন্নয়ন কর্মসূচি",
+    "date_sortable": "20250101",
+    "date_display": "2025"
+  },
+  "SW_DEPR_Hijra_2026_05_Webpage_v2": {
+    "display_name": "অনগ্রসর জনগোষ্ঠীসমূহের জীবনমান উন্নয়ন (Webpage, 2025-26)",
+    "source_url": "https://dss.gov.bd/pages/static-pages/6922df92933eb65569e22d81",
+    "program": "অনগ্রসর জনগোষ্ঠীসমূহের জীবনমান উন্নয়ন",
+    "date_sortable": "20260531",
+    "date_display": "2026"
+  },
+  "SW_DEPR_hijra_2013_00_Policy_v2": {
+    "display_name": "অনগ্রসর জনগোষ্ঠীসমূহের জীবনমান উন্নয়ন (Policy, 2013-14)",
+    "source_url": "https://dss.sirajdikhan.munshiganj.gov.bd/pages/law-policy/6995641135ce18e1c075a945",
+    "program": "অনগ্রসর জনগোষ্ঠীসমূহের জীবনমান উন্নয়ন",
+    "date_sortable": "20130101",
+    "date_display": "2013"
+  },
+  "SW_DEPR_Bede, Dalit, AND Harijan_2013_00_Policy_v3": {
+    "display_name": "অনগ্রসর জনগোষ্ঠীসমূহের জীবনমান উন্নয়ন (Policies, 2013-14)",
+    "source_url": "https://dss.gov.bd/pages/policies/%E0%A6%A6%E0%A6%B2%E0%A6%BF%E0%A6%A4-%E0%A6%B9%E0%A6%B0%E0%A6%BF%E0%A6%9C%E0%A6%A8-%E0%A6%93-%E0%A6%AC%E0%A7%87%E0%A6%A6%E0%A7%87-%E0%A6%9C%E0%A6%A8%E0%A6%97%E0%A7%8B%E0%A6%B7%E0%A7%8D%E0%A6%A0%E0%A7%80%E0%A6%B0-%E0%A6%9C%E0%A7%80%E0%A6%AC%E0%A6%A8%E0%A6%AE%E0%A6%BE%E0%A6%A8-%E0%A6%89%E0%A6%A8%E0%A7%8D%E0%A6%A8%E0%A7%9F%E0%A6%A8-%E0%A6%95%E0%A6%B0%E0%A7%8D%E0%A6%AE%E0%A6%B8%E0%A7%82%E0%A6%9A%E0%A6%BF-%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A7%8D%E0%A6%A4%E0%A6%AC%E0%A6%BE%E0%A7%9F%E0%A6%A8-%E0%A6%A8%E0%A7%80%E0%A6%A4%E0%A6%BF%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%BE-%E0%A7%A8%E0%A7%A6%E0%A7%A7%E0%A7%A9-x7zqz9-69d72c768e1b33330b303f8f",
+    "program": "অনগ্রসর জনগোষ্ঠীসমূহের জীবনমান উন্নয়ন",
+    "date_sortable": "20130101",
+    "date_display": "2013"
+  },
+  "SW_MED_2019_10_Gazette_v1": {
+    "display_name": "ক্যান্সার/কিডনি/লিভার সিরোসিস/স্ট্রোক/থ্যালাসেমিয়া (Gazette, 2019-20)",
+    "source_url": "https://dss.gov.bd/pages/static-pages/6922dc97933eb65569e1122e",
+    "program": "ক্যান্সার/কিডনি/লিভার সিরোসিস/স্ট্রোক/থ্যালাসেমিয়া",
+    "date_sortable": "20191029",
+    "date_display": "2019"
+  },
+  "SW_MED_2026_04_Webpage_v1": {
+    "display_name": "ক্যান্সার/কিডনি/লিভার সিরোসিস/স্ট্রোক/থ্যালাসেমিয়া (Webpage, ------)",
+    "source_url": "https://dss.gov.bd/pages/static-pages/6922dc97933eb65569e1122e",
+    "program": "ক্যান্সার/কিডনি/লিভার সিরোসিস/স্ট্রোক/থ্যালাসেমিয়া",
+    "date_sortable": "20260101",
+    "date_display": "2026"
+  },
+  "SW_HSS_2025_05_Webpage_v1": {
+    "display_name": "হাসপাতাল সমাজসেবা কার্যক্রম (Webpage)",
+    "source_url": "https://msw.gov.bd/pages/static-pages/694032ab35ce18e1c0560417",
+    "program": "হাসপাতাল সমাজসেবা কার্যক্রম",
+    "date_sortable": "20250105",
+    "date_display": "2025"
+  },
+  "SW_HSS_2020_00_Policy_v1": {
+    "display_name": "হাসপাতাল সমাজসেবা কার্যক্রম (Policy, -----)",
+    "source_url": "https://hsso.manikganj.gov.bd/pages/static-pages/6995beca35ce18e1c079ef9d",
+    "program": "হাসপাতাল সমাজসেবা কার্যক্রম",
+    "date_sortable": "20200101",
+    "date_display": "2020"
+  },
+  "SW_RSS_2026_04_Webpage_v1": {
+    "display_name": "পল্লী সমাজসেবা কার্যক্রম (Webpage, -----)",
+    "source_url": "https://dss.gov.bd/pages/static-pages/6922e10e933eb65569e29e9a",
+    "program": "পল্লী সমাজসেবা কার্যক্রম",
+    "date_sortable": "20260604",
+    "date_display": "2026"
+  },
+  "SW_INST_2024_07_Gazette_v1": {
+    "display_name": "Institutional Social Welfare (Gazette, FY 2024-25)",
+    "source_url": "https://dss.gov.bd/pages/policies/%E0%A6%95%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%AA%E0%A6%BF%E0%A6%9F%E0%A7%87%E0%A6%B6%E0%A6%A8-%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%9F-%E0%A6%AC%E0%A6%B0%E0%A6%BE%E0%A6%A6%E0%A7%8D%E0%A6%A6-%E0%A6%93-%E0%A6%AC%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%A8-%E0%A6%A8%E0%A7%80%E0%A6%A4%E0%A6%BF%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%BE-%E0%A7%A8%E0%A7%A6%E0%A7%A8%E0%A7%AA-i2l7af-69d36b57498486db30c97172",
+    "program": "Institutional Social Welfare",
+    "date_sortable": "20240101",
+    "date_display": "2024"
+  },
+  "SW_UCD_2019_00_Policy_v1": {
+    "display_name": "Urban Community Development (Policy, FY 2019-20)",
+    "source_url": "https://dss.gov.bd/pages/policies/%E0%A6%B6%E0%A6%B9%E0%A6%B0-%E0%A6%B8%E0%A6%AE%E0%A6%BE%E0%A6%9C-%E0%A6%89%E0%A6%A8%E0%A7%8D%E0%A6%A8%E0%A7%9F%E0%A6%A8-%E0%A6%95%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%95%E0%A7%8D%E0%A6%B0%E0%A6%AE-%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A7%8D%E0%A6%A4%E0%A6%AC%E0%A6%BE%E0%A7%9F%E0%A6%A8-%E0%A6%A8%E0%A7%80%E0%A6%A4%E0%A6%BF%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%BE-%E0%A7%A8%E0%A7%A6%E0%A7%A7%E0%A7%AF-vec2h7-69d5fdae2ddf64102bc5d5dd",
+    "program": "Urban Community Development",
+    "date_sortable": "20190101",
+    "date_display": "2019"
+  },
+  "SW_PM_2017_00_Policy_v1": {
+    "display_name": "Parental Maintenance (Policy, FY 2017-18)",
+    "source_url": "https://dss.gov.bd/pages/policies/%E0%A6%AA%E0%A6%BF%E0%A6%A4%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%A4%E0%A6%BE%E0%A6%B0-%E0%A6%AD%E0%A6%B0%E0%A6%A3-%E0%A6%AA%E0%A7%87%E0%A6%BE%E0%A6%B7%E0%A6%A3-%E0%A6%AC%E0%A6%BF%E0%A6%A7%E0%A6%BF%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%BE-%E0%A7%A8%E0%A7%A6%E0%A7%A7%E0%A7%AD-%E0%A6%8F%E0%A6%B0-%E0%A6%96%E0%A6%B8%E0%A7%9C%E0%A6%BE-%E0%A6%95%E0%A6%AA%E0%A6%BF-un2myj-69d5fecf868baf31c6298ddc",
+    "program": "Parental Maintenance",
+    "date_sortable": "20170101",
+    "date_display": "2017"
+  },
+  "SW_BURN_2025_00_Policy_v1": {
+    "display_name": "দক্ষ, আহত ও প্রতিবন্ধী ব্যক্তিদের পুনর্বাসন কার্যক্রম (Policy, 2024-25)",
+    "source_url": "https://dss.gov.bd/pages/policies/%E0%A6%A6%E0%A6%97%E0%A7%8D%E0%A6%A7-%E0%A6%86%E0%A6%B9%E0%A6%A4-%E0%A6%93-%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%A4%E0%A6%BF%E0%A6%AC%E0%A6%A8%E0%A7%8D%E0%A6%A7%E0%A7%80-%E0%A6%AC%E0%A7%8D%E0%A6%AF%E0%A6%95%E0%A7%8D%E0%A6%A4%E0%A6%BF%E0%A6%A6%E0%A7%87%E0%A6%B0-%E0%A6%AA%E0%A7%81%E0%A6%A8%E0%A6%B0%E0%A7%8D%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%A8-%E0%A6%95%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%95%E0%A7%8D%E0%A6%B0%E0%A6%AE-%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A7%8D%E0%A6%A4%E0%A6%AC%E0%A6%BE%E0%A7%9F%E0%A6%A8-%E0%A6%A8%E0%A7%80%E0%A6%A4%E0%A6%BF%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%BE-%E0%A7%A8%E0%A7%A6%E0%A7%A8%E0%A7%AB-5dmlum-69d369be6f69908fa2e29f1a",
+    "program": "দক্ষ, আহত ও প্রতিবন্ধী ব্যক্তিদের পুনর্বাসন কার্যক্রম",
+    "date_sortable": "20240101",
+    "date_display": "2024"
+  },
+  "SW_INST_Edu_2010_00_Law_v1": {
+    "display_name": "Institutional Social Welfare (Context/Law, 2010-11-01 00:00:00)",
+    "source_url": "https://dss.gov.bd/pages/policies/%E0%A6%9C%E0%A6%BE%E0%A6%A4%E0%A7%80%E0%A7%9F-%E0%A6%B6%E0%A6%BF%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A6%BE-%E0%A6%A8%E0%A7%80%E0%A6%A4%E0%A6%BF-%E0%A7%A8%E0%A7%A6%E0%A7%A7%E0%A7%A6-2fd7fd-6922d919dbfbab28ce048924",
+    "program": "Institutional Social Welfare",
+    "date_sortable": "20100101",
+    "date_display": "2010"
+  },
+  "SW_women dev_2011_00_Law_v1": {
+    "display_name": "Women development (Context/Law, 2010-11-01 00:00:00)",
+    "source_url": "https://dss.gov.bd/pages/policies/%E0%A6%9C%E0%A6%BE%E0%A6%A4%E0%A7%80%E0%A7%9F-%E0%A6%A8%E0%A6%BE%E0%A6%B0%E0%A7%80-%E0%A6%89%E0%A6%A8%E0%A7%8D%E0%A6%A8%E0%A7%9F%E0%A6%A8-%E0%A6%A8%E0%A7%80%E0%A6%A4%E0%A6%BF-%E0%A7%A8%E0%A7%A6%E0%A7%A7%E0%A7%A7-d41622-6922d8ffdbfbab28ce047521",
+    "program": "Women development",
+    "date_sortable": "20100101",
+    "date_display": "2010"
+  },
+  "SW_MED_2018_08_Policy_v1": {
+    "display_name": "Cochlear Implant (MED) (Policy, 2018-19)",
+    "source_url": "https://dss.gov.bd/pages/policies/%E0%A6%95%E0%A6%95%E0%A7%8D%E0%A6%B2%E0%A6%BF%E0%A7%9F%E0%A6%BE%E0%A6%B0-%E0%A6%87%E0%A6%AE%E0%A6%AA%E0%A7%8D%E0%A6%B2%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%9F-%E0%A6%95%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%95%E0%A7%8D%E0%A6%B0%E0%A6%AE-%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A7%8D%E0%A6%A4%E0%A6%AC%E0%A6%BE%E0%A7%9F%E0%A6%A8-%E0%A6%A8%E0%A7%80%E0%A6%A4%E0%A6%BF%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%BE-%E0%A7%A8%E0%A7%A6%E0%A7%A7%E0%A7%AE-s9vkh4-69d5fe359c9519bf360e50ee",
+    "program": "Cochlear Implant (MED)",
+    "date_sortable": "20180101",
+    "date_display": "2018"
+  },
+  "SW_DA_2021_08_Gazette_v1": {
+    "display_name": "Disability Allowance (Gazette, 2021-22)",
+    "source_url": "https://dss.gov.bd/pages/policies/%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%A4%E0%A6%BF%E0%A6%AC%E0%A6%A8%E0%A7%8D%E0%A6%A7%E0%A7%80-%E0%A6%AC%E0%A7%8D%E0%A6%AF%E0%A6%95%E0%A7%8D%E0%A6%A4%E0%A6%BF%E0%A6%B0-%E0%A6%A4%E0%A6%A5%E0%A7%8D%E0%A6%AF-%E0%A6%89%E0%A6%AA%E0%A6%BE%E0%A6%A4%E0%A7%8D%E0%A6%A4-%E0%A6%AC%E0%A7%8D%E0%A6%AF%E0%A6%AC%E0%A6%B9%E0%A6%BE%E0%A6%B0-%E0%A6%A8%E0%A7%80%E0%A6%A4%E0%A6%BF%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%BE-%E0%A7%A8%E0%A7%A6%E0%A7%A8%E0%A7%A7-6z8o7t-69d36ba436fb3c24ff778387",
+    "program": "Disability Allowance",
+    "date_sortable": "20210208",
+    "date_display": "2021"
+  },
+  "SW_humBenefit_2022_09_Gazette_v1": {
+    "display_name": "MoSW administrative Human Benefit (Gazette, 2022-23)",
+    "source_url": "https://dss.gov.bd/pages/policies/%E0%A6%9C%E0%A6%BE%E0%A6%A4%E0%A7%80%E0%A7%9F-%E0%A6%AE%E0%A6%BE%E0%A6%A8%E0%A6%AC%E0%A6%95%E0%A6%B2%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A3-%E0%A6%AA%E0%A6%A6%E0%A6%95-%E0%A6%A8%E0%A7%80%E0%A6%A4%E0%A6%BF%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%BE-%E0%A7%A8%E0%A7%A6%E0%A7%A8%E0%A7%A8-a27de7-6922d900dbfbab28ce04762f",
+    "program": "MoSW administrative Human Benefit",
+    "date_sortable": "20220101",
+    "date_display": "2022"
+  },
+  "SW_INST_2011_06_Policy_v1": {
+    "display_name": "Institutional Social Welfare (Policy, 2011-12-01 00:00:00)",
+    "source_url": "https://dss.gov.bd/pages/policies/%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B6-%E0%A6%9C%E0%A6%BE%E0%A6%A4%E0%A7%80%E0%A7%9F-%E0%A6%B8%E0%A6%AE%E0%A6%BE%E0%A6%9C%E0%A6%95%E0%A6%B2%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A3-%E0%A6%AA%E0%A6%B0%E0%A6%BF%E0%A6%B7%E0%A6%A6-%E0%A6%85%E0%A6%A8%E0%A7%81%E0%A6%A6%E0%A6%BE%E0%A6%A8-%E0%A6%AC%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%A8-%E0%A6%A8%E0%A7%80%E0%A6%A4%E0%A6%BF%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%BE-%E0%A7%A8%E0%A7%A6%E0%A7%A7%E0%A7%A7-c2vpi7-69d729ed83b3473cbf048400",
+    "program": "Institutional Social Welfare",
+    "date_sortable": "20110106",
+    "date_display": "2011"
+  },
+  "SW_DA_2013_00_Policy_v1": {
+    "display_name": "Disability Allowance (অসচ্ছল প্রতিবন্ধী ভাতা) (Policy, 2013-14)",
+    "source_url": "https://dss.gov.bd/pages/policies/%E0%A6%85%E0%A6%B8%E0%A6%9A%E0%A7%8D%E0%A6%9B%E0%A6%B2-%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%A4%E0%A6%BF%E0%A6%AC%E0%A6%A8%E0%A7%8D%E0%A6%A7%E0%A7%80-%E0%A6%AD%E0%A6%BE%E0%A6%A4%E0%A6%BE-%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A7%8D%E0%A6%A4%E0%A6%AC%E0%A6%BE%E0%A7%9F%E0%A6%A8-%E0%A6%A8%E0%A7%80%E0%A6%A4%E0%A6%BF%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%BE-%E0%A7%A8%E0%A7%A6%E0%A7%A7%E0%A7%A9-hf7j54-69d72cf69d736d71f1a520c8",
+    "program": "Disability Allowance (অসচ্ছল প্রতিবন্ধী ভাতা)",
+    "date_sortable": "20130101",
+    "date_display": "2013"
+  },
+  "SW_INST_orphange_2009_00_Policy_v1": {
+    "display_name": "Institutional Social Welfare — Private Orphanage Capitation Grant (Policy, 2009-10-01 00:00:00)",
+    "source_url": "https://dss.gov.bd/pages/policies/%E0%A6%AC%E0%A7%87%E0%A6%B8%E0%A6%B0%E0%A6%95%E0%A6%BE%E0%A6%B0%E0%A6%BF-%E0%A6%8F%E0%A6%A4%E0%A6%BF%E0%A6%AE%E0%A6%96%E0%A6%BE%E0%A6%A8%E0%A6%BE%E0%A7%9F-%E0%A6%95%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%AA%E0%A6%BF%E0%A6%9F%E0%A7%87%E0%A6%B6%E0%A6%A8-%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%9F-%E0%A6%AC%E0%A6%B0%E0%A6%BE%E0%A6%A6%E0%A7%8D%E0%A6%A6-%E0%A6%93-%E0%A6%AC%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%A8-%E0%A6%A8%E0%A7%80%E0%A6%A4%E0%A6%BF%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%BE-%E0%A7%A8%E0%A7%A6%E0%A7%A6%E0%A7%AF-sjxaaf-69d5ff6966ae2ee7d4b62f91",
+    "program": "Institutional Social Welfare — Private Orphanage Capitation Grant",
+    "date_sortable": "20090101",
+    "date_display": "2009"
+  },
+  "ICT_MULTI_2009_07_Policy_v1": {
+    "display_name": "ICT sector (Policy, 2009-10-01 00:00:00)",
+    "source_url": "https://dss.gov.bd/pages/policies/%E0%A6%9C%E0%A6%BE%E0%A6%A4%E0%A7%80%E0%A7%9F-%E0%A6%86%E0%A6%87%E0%A6%B8%E0%A6%BF%E0%A6%9F%E0%A6%BF-%E0%A6%A8%E0%A7%80%E0%A6%A4%E0%A6%BF%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%BE-%E0%A7%A8%E0%A7%A6%E0%A7%A6%E0%A7%AF-20d90d-6922d90bdbfbab28ce047f40",
+    "program": "ICT sector",
+    "date_sortable": "20090101",
+    "date_display": "2009"
+  },
+  "SW_DA_1995_12_Policy_v1": {
+    "display_name": "Disability Allowance (Policy, 1995-96)",
+    "source_url": "https://dss.gov.bd/pages/policies/%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%A4%E0%A6%BF%E0%A6%AC%E0%A6%A8%E0%A7%8D%E0%A6%A7%E0%A7%80-%E0%A6%AC%E0%A6%BF%E0%A6%B7%E0%A7%9F%E0%A6%95-%E0%A6%9C%E0%A6%BE%E0%A6%A4%E0%A7%80%E0%A7%9F-%E0%A6%A8%E0%A7%80%E0%A6%A4%E0%A6%BF%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%BE-%E0%A7%A7%E0%A7%AF%E0%A7%AF%E0%A7%AB-b4a3bc-6922d915dbfbab28ce048621",
+    "program": "Disability Allowance",
+    "date_sortable": "19950101",
+    "date_display": "1995"
+  },
+  "SW_LOAN_2005_00_Policy_v1": {
+    "display_name": "প্রতিবন্ধী ব্যক্তিদের উন্নয়নে ঋণ সহায়তা কার্যক্রম (JPUF Loan Assistance) (Policy, 2005-06-01 00:00:00)",
+    "source_url": "https://dss.gov.bd/pages/policies/%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%A4%E0%A6%BF%E0%A6%AC%E0%A6%A8%E0%A7%8D%E0%A6%A7%E0%A7%80-%E0%A6%AC%E0%A7%8D%E0%A6%AF%E0%A6%95%E0%A7%8D%E0%A6%A4%E0%A6%BF%E0%A6%A6%E0%A7%87%E0%A6%B0-%E0%A6%89%E0%A6%A8%E0%A7%8D%E0%A6%A8%E0%A7%9F%E0%A6%A8%E0%A7%87-%E0%A6%8B%E0%A6%A3-%E0%A6%B8%E0%A6%B9%E0%A6%BE%E0%A7%9F%E0%A6%A4%E0%A6%BE-%E0%A6%95%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%95%E0%A7%8D%E0%A6%B0%E0%A6%AE-%E0%A6%A8%E0%A7%80%E0%A6%A4%E0%A6%BF%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%BE-c6tnjr-69d728a09d736d71f1a51dca",
+    "program": "প্রতিবন্ধী ব্যক্তিদের উন্নয়নে ঋণ সহায়তা কার্যক্রম (JPUF Loan Assistance)",
+    "date_sortable": "20050101",
+    "date_display": "2005"
+  },
+  "SW_MULTI_2005_12_Policy_v1": {
+    "display_name": "National Social Welfare Policy (জাতীয় সমাজকল্যাণ নীতি) (Policy, 2005-06-01 00:00:00)",
+    "source_url": "https://dss.gov.bd/pages/policies/%E0%A6%9C%E0%A6%BE%E0%A6%A4%E0%A7%80%E0%A7%9F-%E0%A6%B8%E0%A6%AE%E0%A6%BE%E0%A6%9C%E0%A6%95%E0%A6%B2%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A3-%E0%A6%A8%E0%A7%80%E0%A6%A4%E0%A6%BF-%E0%A7%A8%E0%A7%A6%E0%A7%A6%E0%A7%AB-2131be-6922d90cdbfbab28ce047f79",
+    "program": "National Social Welfare Policy (জাতীয় সমাজকল্যাণ নীতি)",
+    "date_sortable": "20050101",
+    "date_display": "2005"
+  },
+  "SW_OAA_2014_02_Gazette_v1": {
+    "display_name": "Old Age Allowance / প্রবীণ কল্যাণ (Gazette, 2013-14)",
+    "source_url": "https://dss.gov.bd/pages/policies/%E0%A6%9C%E0%A6%BE%E0%A6%A4%E0%A7%80%E0%A7%9F-%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%AC%E0%A7%80%E0%A6%A3-%E0%A6%A8%E0%A7%80%E0%A6%A4%E0%A6%BF%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%BE-%E0%A7%A8%E0%A7%A6%E0%A7%A7%E0%A7%A9-9d4280-6922d905dbfbab28ce047a2b",
+    "program": "Old Age Allowance / প্রবীণ কল্যাণ",
+    "date_sortable": "20141102",
+    "date_display": "2014"
+  },
+  "SW_INST_2019_10_Policy_v1": {
+    "display_name": "Institutional Social Welfare (Policy, 2019-20)",
+    "source_url": "https://dss.gov.bd/pages/policies/%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%A4%E0%A6%BF%E0%A6%AC%E0%A6%A8%E0%A7%8D%E0%A6%A7%E0%A6%BF%E0%A6%A4%E0%A6%BE-%E0%A6%B8%E0%A6%AE%E0%A7%8D%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%95%E0%A6%BF%E0%A6%A4-%E0%A6%B8%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%AC%E0%A6%BF%E0%A6%A4-%E0%A6%AC%E0%A6%BF%E0%A6%B6%E0%A7%87%E0%A6%B7-%E0%A6%B6%E0%A6%BF%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A6%BE-%E0%A6%A8%E0%A7%80%E0%A6%A4%E0%A6%BF%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%BE-%E0%A7%A8%E0%A7%A6%E0%A7%A7%E0%A7%AF-nfi1vx-69d5fd3ef94cbc83926f3290",
+    "program": "Institutional Social Welfare",
+    "date_sortable": "20191009",
+    "date_display": "2019"
+  },
+  "SW_INST_2009_00_Policy_v1": {
+    "display_name": "Institutional Social Welfare (Policy)",
+    "source_url": "https://dss.gov.bd/pages/policies/%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%A4%E0%A6%BF%E0%A6%AC%E0%A6%A8%E0%A7%8D%E0%A6%A7%E0%A6%BF%E0%A6%A4%E0%A6%BE-%E0%A6%B8%E0%A6%AE%E0%A7%8D%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%95%E0%A7%80%E0%A6%A4-%E0%A6%B8%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%AC%E0%A6%BF%E0%A6%A4-%E0%A6%AC%E0%A6%BF%E0%A6%B6%E0%A7%87%E0%A6%B7-%E0%A6%B6%E0%A6%BF%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A6%BE-%E0%A6%A8%E0%A7%80%E0%A6%A4%E0%A6%BF%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%BE-%E0%A7%A8%E0%A7%A6%E0%A7%A6%E0%A7%AF-9kfiaq-69d72998f94cbc83926f6653",
+    "program": "Institutional Social Welfare",
+    "date_sortable": null,
+    "date_display": null
+  },
+  "SW_INST_2011_02_Policy_v1": {
+    "display_name": "Institutional Social Welfare (Policy, 2010-11-01 00:00:00)",
+    "source_url": "https://dss.gov.bd/pages/policies/%E0%A6%9C%E0%A6%BE%E0%A6%A4%E0%A7%80%E0%A7%9F-%E0%A6%B6%E0%A6%BF%E0%A6%B6%E0%A7%81-%E0%A6%A8%E0%A7%80%E0%A6%A4%E0%A6%BF-%E0%A7%A8%E0%A7%A6%E0%A7%A7%E0%A7%A7-c758f2-6922d916dbfbab28ce048711",
+    "program": "Institutional Social Welfare",
+    "date_sortable": "20100101",
+    "date_display": "2010"
+  },
+  "SW_BEG_2018_11_Policy_v1": {
+    "display_name": "ভিক্ষুক পুনর্বাসন ও বিকল্প কর্মসংস্থান (Policy)",
+    "source_url": "https://dss.gov.bd/pages/policies/%E0%A6%AD%E0%A6%BF%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A7%81%E0%A6%95-%E0%A6%AA%E0%A7%81%E0%A6%A8%E0%A6%B0%E0%A7%8D%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A6%A8-%E0%A6%93-%E0%A6%AC%E0%A6%BF%E0%A6%95%E0%A6%B2%E0%A7%8D%E0%A6%AA-%E0%A6%95%E0%A6%B0%E0%A7%8D%E0%A6%AE%E0%A6%B8%E0%A6%82%E0%A6%B8%E0%A7%8D%E0%A6%A5%E0%A6%BE%E0%A6%A8-%E0%A6%A8%E0%A7%80%E0%A6%A4%E0%A6%BF%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%BE-%E0%A7%A8%E0%A7%A6%E0%A7%A7%E0%A7%AE-znmizs-69d5fdf736fb3c24ff784c47",
+    "program": "ভিক্ষুক পুনর্বাসন ও বিকল্প কর্মসংস্থান",
+    "date_sortable": null,
+    "date_display": null
+  },
+  "SW_LOAN_2013_12_Policy_v1": {
+    "display_name": "DSS Staff Motorcycle Loan (Policy, 2013-14)",
+    "source_url": "https://dss.gov.bd/pages/policies/%E0%A6%AA%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A7%80-%E0%A6%B8%E0%A6%AE%E0%A6%BE%E0%A6%9C%E0%A6%B8%E0%A7%87%E0%A6%AC%E0%A6%BE-%E0%A6%95%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%95%E0%A7%8D%E0%A6%B0%E0%A6%AE-%E0%A6%AE%E0%A7%8B%E0%A6%9F%E0%A6%B0-%E0%A6%B8%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%87%E0%A6%B2-%E0%A6%95%E0%A7%8D%E0%A6%B0%E0%A7%9F%E0%A7%87%E0%A6%B0-%E0%A6%9C%E0%A6%A8%E0%A7%8D%E0%A6%AF-%E0%A6%AC%E0%A6%BF%E0%A6%B6%E0%A7%87%E0%A6%B7-%E0%A6%8B%E0%A6%A3-%E0%A6%B8%E0%A7%81%E0%A6%AC%E0%A6%BF%E0%A6%A7%E0%A6%BE-%E0%A6%A8%E0%A7%80%E0%A6%A4%E0%A6%BF%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%BE-%E0%A7%A8%E0%A7%A6%E0%A7%A7%E0%A7%A9-yzmxtg-69f30099b9bd2524a11dca42",
+    "program": "DSS Staff Motorcycle Loan",
+    "date_sortable": "20130101",
+    "date_display": "2013"
+  },
+  "SW_RSS_2011_12_Policy_v1": {
+    "display_name": "পল্লী সমাজসেবা (RSS) (Policy, 2011-12-01 00:00:00)",
+    "source_url": "https://dss.gov.bd/pages/policies/%E0%A6%AA%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A7%80-%E0%A6%B8%E0%A6%AE%E0%A6%BE%E0%A6%9C%E0%A6%B8%E0%A7%87%E0%A6%AC%E0%A6%BE-%E0%A6%95%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%95%E0%A7%8D%E0%A6%B0%E0%A6%AE-%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A7%8D%E0%A6%A4%E0%A6%AC%E0%A6%BE%E0%A7%9F%E0%A6%A8-%E0%A6%A8%E0%A7%80%E0%A6%A4%E0%A6%BF%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%BE-%E0%A7%A8%E0%A7%A6%E0%A7%A7%E0%A7%A7-ic1zgs-69d72cb9498486db30ca6f63",
+    "program": "পল্লী সমাজসেবা (RSS)",
+    "date_sortable": "20111201",
+    "date_display": "2011"
+  },
+  "SW_RSS_2025_08_Circular_v1": {
+    "display_name": "পল্লী সমাজসেবা (RSS) (Circular (পরিপত্র), 2025-26)",
+    "source_url": null,
+    "program": "পল্লী সমাজসেবা (RSS)",
+    "date_sortable": "20250804",
+    "date_display": "2025"
+  },
+  "SW_DEPR_hijra_2026_05_Webpage_v1": {
+    "display_name": "হিজড়া জনগোষ্ঠীর জীবনমান উন্নয়ন (Webpage)",
+    "source_url": null,
+    "program": "হিজড়া জনগোষ্ঠীর জীবনমান উন্নয়ন",
+    "date_sortable": null,
+    "date_display": null
+  }
+}

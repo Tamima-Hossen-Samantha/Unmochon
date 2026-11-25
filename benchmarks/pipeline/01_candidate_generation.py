@@ -1,155 +1,135 @@
-"""B1b — consolidate directional records into deduped pair-keyed ComparisonRecords.
-Reads directional first, fetches only referenced clauses, logs each stage + peak RSS.
-If a full run OOMs, external-sort the directional jsonl by sorted(pair), then stream-group.
+"""B1a — directional candidate generation (REBUILT 2026-11-21).
+
+The previous file in this slot was a duplicate of 02 (B1b consolidate); the
+original generator was lost. This rebuild emits the directional JSONL that
+02_candidate_consolidate.py reads: one line per (query clause -> candidate)
+hit, per lane. Logic lives in src/unmochon_live/pt_nli/candgen.py (unit-tested).
+
+Usage:
+  python benchmarks/pipeline/01_candidate_generation.py --out data/candidates/directional.jsonl
+  python benchmarks/pipeline/02_candidate_consolidate.py \
+      --directional data/candidates/directional.jsonl --out data/candidates/consolidated.jsonl
+
+Writes <out>.manifest.json with parameters and exact counts.
 """
-
 from __future__ import annotations
+
+import argparse
+import collections
+import hashlib
+import json
+import sys
+import time
 from pathlib import Path
-from collections import defaultdict
-from dataclasses import asdict
-import argparse, hashlib, json, sys, time
 
-import chromadb
+import numpy as np
 
-try:
-    import psutil
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _paths import CHROMA_PATH, COLLECTION, REPO_ROOT  # noqa: E402
 
-    _P = psutil.Process()
-
-    def rss_mb():
-        return _P.memory_info().rss / 1e6
-
-except Exception:
-
-    def rss_mb():
-        return -1.0
-
-
-REPO_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO_ROOT / "src"))
 sys.path.insert(0, str(REPO_ROOT))
-try:
-    from unmochon_live.pt_nli.contract import (
-        ComparisonRecord,
-        SideRecord,
-        SourceAnchor,
-        Applicability,
-        RetrievalProvenance,
-        now_iso,
-        _normalize_record,
-    )
-except ImportError:
-    from src.unmochon_live.pt_nli.contract import (
-        ComparisonRecord,
-        SideRecord,
-        SourceAnchor,
-        Applicability,
-        RetrievalProvenance,
-        now_iso,
-        _normalize_record,
-    )
+from unmochon_live.pt_nli import candgen  # noqa: E402
+from unmochon_live.retrieval.tokenize_bn import tokenize  # noqa: E402
 
-CHROMA_PATH = r"C:\unmochon_cache\chromedb_v3"
-COLLECTION = "unmochon_clauses"
-PIPELINE_VERSION = "candgen_full_v1"
+PIPELINE_VERSION = "candgen_b1a_v2"
 
 
-def make_side(meta, text, cid, doc_id):
-    # circular date stays in Chroma metadata (keyed by clause_id); B3 reads it there.
-    return SideRecord(
-        anchor=SourceAnchor(
-            doc_id=doc_id,
-            clause_id=cid,
-            page_pdf=meta.get("page_number") or None,
-            section=meta.get("section") or None,
-        ),
-        original_text=text,
-        applicability=Applicability(
-            program=meta.get("program_name"), effective_dates=None
-        ),
-    )
-
-
-def log(msg):
+def log(msg: str) -> None:
     print(msg, flush=True)
 
 
-def main():
+def load_corpus(page: int = 2000):
+    import chromadb
+    col = chromadb.PersistentClient(path=CHROMA_PATH).get_collection(COLLECTION)
+    total = col.count()
+    ids, texts, metas, embs = [], [], [], []
+    offset = 0
+    while offset < total:
+        got = col.get(limit=page, offset=offset,
+                      include=["documents", "metadatas", "embeddings"])
+        if not got["ids"]:
+            break
+        ids.extend(got["ids"])
+        texts.extend(d or "" for d in got["documents"])
+        metas.extend(m or {} for m in got["metadatas"])
+        embs.append(np.asarray(got["embeddings"], dtype=np.float32))
+        offset += page
+        log(f"  read {min(offset, total)}/{total}")
+    return ids, texts, metas, np.vstack(embs), total
+
+
+def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--directional", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--k-dense", type=int, default=10)
+    ap.add_argument("--k-bm25", type=int, default=10)
+    ap.add_argument("--min-chars", type=int, default=40,
+                    help="clauses shorter than this are neither queries nor candidates")
+    ap.add_argument("--limit", type=int, default=0,
+                    help="debug: only use the first N clauses")
     args = ap.parse_args()
 
-    # 1) directional first (local, cheap) — learn the pairs + which clauses we need
-    t = time.time()
-    log("reading directional file...")
-    prov = defaultdict(list)
-    needed = set()
-    n_lines = 0
-    with open(args.directional, encoding="utf-8") as f:
-        for line in f:
-            if not line.strip():
-                continue
-            r = json.loads(line)
-            n_lines += 1
-            needed.add(r["q"])
-            needed.add(r["c"])
-            key = tuple(sorted((r["q"], r["c"])))
-            prov[key].append(
-                RetrievalProvenance(
-                    lane=r["lane"],
-                    rank=r["rank"],
-                    score=r["score"],
-                    query_clause_id=r["q"],
-                )
-            )
-    log(
-        f"  {n_lines} lines -> {len(prov)} unique pairs, {len(needed)} clauses needed  "
-        f"({time.time()-t:.1f}s)  rss={rss_mb():.0f}MB"
-    )
+    t0 = time.time()
+    log(f"opening {CHROMA_PATH} [{COLLECTION}]")
+    ids, texts, metas, emb, total = load_corpus()
+    if args.limit:
+        ids, texts, metas, emb = ids[:args.limit], texts[:args.limit], metas[:args.limit], emb[:args.limit]
+    doc_ids = [m.get("doc_id") for m in metas]
+    log(f"loaded {len(ids)} clauses, emb {emb.shape} ({time.time()-t0:.1f}s)")
 
-    # 2) fetch text+metadata ONLY for referenced clauses
-    t = time.time()
-    log("opening chroma + fetching needed clause text/metadata...")
-    col = chromadb.PersistentClient(path=CHROMA_PATH).get_collection(COLLECTION)
-    got = col.get(ids=sorted(needed), include=["documents", "metadatas"])
-    text_by = dict(zip(got["ids"], got["documents"]))
-    meta_by = {cid: (m or {}) for cid, m in zip(got["ids"], got["metadatas"])}
-    doc_by = {cid: meta_by[cid].get("doc_id") for cid in got["ids"]}
-    log(
-        f"  fetched {len(text_by)} clauses  ({time.time()-t:.1f}s)  rss={rss_mb():.0f}MB"
-    )
+    doc_codes = candgen.encode_docs(doc_ids)
+    eligible = candgen.eligibility(texts, args.min_chars)
+    log(f"eligible clauses: {int(eligible.sum())}/{len(ids)} (min_chars={args.min_chars}); "
+        f"no doc_id: {sum(1 for d in doc_ids if not d)}")
 
-    # 3) write consolidated records
-    t = time.time()
-    peak = rss_mb()
-    outp = Path(args.out)
-    outp.parent.mkdir(parents=True, exist_ok=True)
-    n = 0
-    with open(outp, "w", encoding="utf-8") as w:
-        for i, ((a, b), provs) in enumerate(prov.items()):
-            if i and i % 5000 == 0:
-                peak = max(peak, rss_mb())
-                log(
-                    f"  wrote {i}/{len(prov)}  ({time.time()-t:.1f}s)  rss={rss_mb():.0f}MB peak={peak:.0f}MB"
-                )
-            if doc_by.get(a) == doc_by.get(b):
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    lane_lines = collections.Counter()
+    pairs, pair_scope = set(), collections.Counter()
+    prog = {cid: (m.get("program_name") or None) for cid, m in zip(ids, metas)}
+    mins = {cid: (m.get("ministry") or None) for cid, m in zip(ids, metas)}
+    sha = hashlib.sha256()
+
+    with open(out, "w", encoding="utf-8") as w:
+        lanes = [("dense", args.k_dense,
+                  lambda: candgen.dense_topk(emb, doc_codes, eligible, args.k_dense)),
+                 ("bm25", args.k_bm25,
+                  lambda: candgen.bm25_topk([tokenize(t) for t in texts],
+                                            doc_codes, eligible, args.k_bm25))]
+        for lane, k, make in lanes:
+            if k <= 0:
                 continue
-            rec = ComparisonRecord(
-                record_id=f"CAND_{hashlib.sha256(f'{a}|{b}'.encode()).hexdigest()[:16]}",
-                pipeline_version=PIPELINE_VERSION,
-                created=now_iso(),
-                side_a=make_side(meta_by[a], text_by[a] or "", a, doc_by[a]),
-                side_b=make_side(meta_by[b], text_by[b] or "", b, doc_by[b]),
-                retrieval_provenance=provs,
-            )
-            w.write(
-                json.dumps(asdict(_normalize_record(rec)), ensure_ascii=False) + "\n"
-            )
-            n += 1
-    peak = max(peak, rss_mb())
-    log(
-        f"wrote {n} deduped pairs -> {outp}  ({time.time()-t:.1f}s)  peak_rss={peak:.0f}MB"
-    )
+            t = time.time()
+            log(f"lane {lane}: k={k} ...")
+            for rec in candgen.directional_records(ids, lane, make(), k):
+                line = json.dumps(rec, ensure_ascii=False) + "\n"
+                w.write(line)
+                sha.update(line.encode("utf-8"))
+                lane_lines[lane] += 1
+                key = tuple(sorted((rec["q"], rec["c"])))
+                if key not in pairs:
+                    pairs.add(key)
+                    a, b = key
+                    if prog[a] and prog[a] == prog[b]:
+                        pair_scope["same_program"] += 1
+                    elif mins[a] and mins[a] == mins[b]:
+                        pair_scope["same_ministry_other_program"] += 1
+                    else:
+                        pair_scope["cross_ministry_or_unknown"] += 1
+            log(f"  {lane}: {lane_lines[lane]} lines ({time.time()-t:.1f}s)")
+
+    manifest = {
+        "pipeline_version": PIPELINE_VERSION,
+        "chroma_path": CHROMA_PATH, "collection": COLLECTION,
+        "collection_count": total, "clauses_used": len(ids),
+        "eligible": int(eligible.sum()), "params": vars(args),
+        "lines_per_lane": dict(lane_lines), "unique_pairs": len(pairs),
+        "pair_scope": dict(pair_scope), "sha256": sha.hexdigest(),
+        "seconds": round(time.time() - t0, 1),
+    }
+    Path(str(out) + ".manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    log(json.dumps(manifest, indent=2))
 
 
 if __name__ == "__main__":

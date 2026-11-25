@@ -1,0 +1,24 @@
+{
+  "status": "SINGLE_FOLDER_PASS",
+  "files_to_copy": 100,
+  "bytes_to_copy": 4439982427,
+  "active_generation": "research_54b30ad9aa_fb54835012",
+  "sources_deleted": 0,
+  "index_rebuilt": false,
+  "copies": [
+    {
+      "source": "G:\\Capston\\Unmochon_Stage6_Controlled_Index_Update\\stage6_candidate_local",
+      "destination": "G:\\Capston\\Unmochon\\data\\stage6_workspace"
+    },
+    {
+      "source": "G:\\Capston\\Unmochon_Stage1_Data_Prep\\model_cache\\models--sentence-transformers--paraphrase-multilingual-MiniLM-L12-v2\\snapshots\\b8ef00830037f9868450f778081ea683e900fe39",
+      "destination": "G:\\Capston\\Unmochon\\model_cache\\embedding"
+    },
+    {
+      "source": "C:\\Users\\twbd\\.cache\\huggingface\\hub\\models--facebook--nllb-200-distilled-600M\\snapshots\\f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+      "destination": "G:\\Capston\\Unmochon\\model_cache\\translation"
+    }
+  ],
+  "backup": "G:\\Capston\\Unmochon\\data\\single_folder_backups\\20261019_195321_739531",
+  "runtime_paths_local": true
+}

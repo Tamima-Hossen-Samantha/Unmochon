@@ -1,0 +1,23 @@
+{
+  "total_clauses": 14906,
+  "updated_clauses": 8628,
+  "unknown_ministries_fixed": 299,
+  "coverage": {
+    "social_welfare": {
+      "matched": 1269,
+      "missed": 2040,
+      "rate": 0.383
+    },
+    "agriculture": {
+      "matched": 7351,
+      "missed": 88,
+      "rate": 0.988
+    },
+    "disaster_management": {
+      "matched": 8,
+      "missed": 4150,
+      "rate": 0.002,
+      "unique_docs_memo_matched": 3
+    }
+  }
+}

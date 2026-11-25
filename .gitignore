@@ -39,3 +39,10 @@ Thumbs.db
 .DS_Store
 data/research_runs/
 reference_pipelines/
+
+# generated / large
+docs/project_dump.md
+data/tts_cache/docs/project_dump.md
+data/tts_cache/
+/*.txt
+data/pt_nli/*.key.jsonl
