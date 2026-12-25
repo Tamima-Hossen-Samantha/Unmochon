@@ -45,3 +45,63 @@ def test_probe_reports_each_case():
     assert ok and len(rows) == 4
     bad, _ = s_check.probe_ok(lambda p, h: [0.1] * 4)
     assert not bad
+
+
+# ---------------- v2
+def fake_scorer3(prem, hyp):
+    return [(c, 0.01 if c > 0.5 else 0.9) for c in fake_scorer(prem, hyp)]
+
+
+def test_v2_finds_same_subject_conflict():
+    r = s_check.score_pair_v2(A, B, fake_scorer3, k=4)
+    assert r.s_result == "true" and r.score > 0.9 and r.n_same_subject >= 1
+    assert "যোগ্য নয়" in r.best[0] + r.best[1]
+
+
+def test_v2_different_subject_is_no_conflict():
+    other = "সার ডিলার নিয়োগের জন্য উপজেলা কৃষি অফিসার আবেদন যাচাই করবেন।"
+    r = s_check.score_pair_v2(A, other, lambda p, h: [(0.99, 0.0)] * len(p), k=4)
+    assert r.s_result == "unknown" and r.reason == "no aligned sentence pair"
+
+
+def test_v2_one_direction_only_is_not_conflict():
+    calls = {"n": 0}
+
+    def asym(p, h):  # contradiction only in the first (forward) call
+        calls["n"] += 1
+        return [(0.99, 0.0) if calls["n"] == 1 else (0.02, 0.9) for _ in p]
+    r = s_check.score_pair_v2(A, B, asym, k=4)
+    # strong contradiction one way, entailment the other: not a conflict, but not proof of
+    # compatibility either -> unknown
+    assert r.s_result == "unknown" and r.score == 0.0
+
+
+def test_overlap_measure():
+    assert s_check.overlap(A, B) > 0.15
+    assert s_check.overlap("সার ডিলার নিয়োগ", "প্রতিবন্ধী ভাতা উপবৃত্তি") == 0.0
+
+
+def test_v2_false_requires_positive_compatibility():
+    compat = s_check.score_pair_v2(A, B, lambda p, h: [(0.02, 0.95)] * len(p), k=4)
+    assert compat.s_result == "false" and compat.reason.startswith("aligned: compatible (entailment)")
+    neutral = s_check.score_pair_v2(A, B, lambda p, h: [(0.03, 0.10)] * len(p), k=4)
+    assert neutral.s_result == "unknown" and "indeterminate" in neutral.reason
+
+
+def test_v2_false_blocked_by_one_way_contradiction_elsewhere():
+    # pair 0 agrees strongly; another aligned pair contradicts strongly in ONE direction only
+    calls = {"n": 0}
+
+    def mixed(p, h):
+        calls["n"] += 1
+        first = calls["n"] == 1
+        return [(0.02, 0.95) if i == 0 else ((0.95, 0.01) if first else (0.05, 0.3)) for i in range(len(p))]
+    r = s_check.score_pair_v2(A, B, mixed, k=4, min_overlap=0.0)
+    assert r.s_result == "unknown" and "contradiction signal" in r.reason
+
+
+def test_v2_false_blocked_when_rules_left_uncompared():
+    a = A + " ভাতার পরিমাণ মাসিক ৫০০ টাকা নির্ধারণ করা হবে এবং প্রতি বছর পর্যালোচনা হবে।"
+    b = B + " ঋণ গ্রহীতা দশ কিস্তিতে সার্ভিস চার্জসহ ফেরত দিবেন এবং সঞ্চয় করবেন।"
+    r = s_check.score_pair_v2(a, b, lambda p, h: [(0.02, 0.95)] * len(p), k=4, min_overlap=0.15)
+    assert r.s_result == "unknown" and "uncompared" in r.reason

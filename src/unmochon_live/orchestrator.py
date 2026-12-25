@@ -1,3 +1,4 @@
+import asyncio
 import logging
 import time
 import uuid
@@ -20,18 +21,34 @@ class Orchestrator:
 
     async def ask(self,query:Query):
         start=time.monotonic();req=str(uuid.uuid4());trace=["RECEIVED"]
-        services=self.registry.match(query.question)
+        # Banglish ("jomir khatian kivabe pabo") is rewritten in Bangla script once, up front.
+        from .text import banglish_to_bangla
+        question=await asyncio.to_thread(banglish_to_bangla,query.question)
+        if question!=query.question:
+            trace.append("BANGLISH_TO_BANGLA:"+question[:200])
+        services=self.registry.match(question)
         if len(services)>1:
             return self._response(query,req,start,"CLARIFY","CLARIFICATION_REQUIRED",
                 "একবারে একটি service বেছে প্রশ্ন করুন: "+", ".join(s.id for s in services),[],[],trace,"router")
         service=services[0] if services else None
         if service and self.settings.rag_backend != 'stage6':
             trace.append("KNOWN_SERVICE_OUTSIDE_POLICY_CORPUS")
-            evidence,warnings,events,status=await self.live.retrieve(query.question,service)
+            if not query.allow_web:
+                # stored documents first; the website only if they do not answer it
+                stored=await self.rag.search(question,query.top_k)
+                # A service question (NID, passport, land, ...) is answered from the policy corpus only
+                # if it is also about one of the indexed ministries; otherwise a clause that merely
+                # mentions the service (e.g. "NID required") is not an answer.
+                if stored.sufficient and stored.ministry:
+                    return self._response(query,req,start,"RAG","EVIDENCE_FOUND",
+                        self._format(stored.evidence,"EVIDENCE_FOUND",query.question),stored.evidence,
+                        stored.warnings,trace+["RAG_SUFFICIENT"],stored.backend,result=stored)
+                return self._ask_web(query,req,start,trace,[],service.id)
+            evidence,warnings,events,status=await self.live.retrieve(question,service)
             return self._response(query,req,start,"LIVE_SERVICE",status,self._format(evidence,status,query.question),
                 evidence,warnings,trace+events,"official_web",service.id)
         trace.append("RAG_SEARCH")
-        result=await self.rag.search(query.question,query.top_k)
+        result=await self.rag.search(question,query.top_k)
         trace.append("RAG_SUFFICIENT" if result.sufficient else "RAG_INSUFFICIENT")
         if self.settings.rag_backend == "stage6":
             if not result.sufficient and result.generation and result.action not in {
@@ -66,16 +83,25 @@ class Orchestrator:
                 result.warnings,trace,result.backend,service.id if service else None,result=result)
         if result.sufficient and not freshness_requested(query.question):
             return self._response(query,req,start,"RAG","EVIDENCE_FOUND",self._format(result.evidence,"EVIDENCE_FOUND",query.question),
-                result.evidence,result.warnings,trace,result.backend)
+                result.evidence,result.warnings,trace,result.backend,result=result)
         trace.append("FRESHNESS_REQUEST" if freshness_requested(query.question) else "CORPUS_GAP")
+        if not query.allow_web:
+            return self._ask_web(query,req,start,trace,result.evidence,None,result)
         seeds=[e.source_url for e in result.evidence if e.source_url]
-        evidence,warnings,events,status=await self.live.retrieve(query.question,extra_seeds=seeds)
+        evidence,warnings,events,status=await self.live.retrieve(question,extra_seeds=seeds)
         if not evidence and result.evidence:
             # Show existing candidates separately, with not_checked freshness; don't upgrade failed live checks.
             warnings.append("Stored clauses are related candidates only; requested freshness/sufficiency was not established.")
             evidence=result.evidence
         return self._response(query,req,start,"LIVE_SERVICE",status,self._format(evidence,status,query.question),
             evidence,result.warnings+warnings,trace+events,result.backend+"+official_web")
+
+    def _ask_web(self,query,req,start,trace,evidence,service,result=None):
+        """The stored documents are not enough: ask before reading official websites."""
+        res=self._response(query,req,start,"LIVE_SERVICE" if service else "RAG","NEEDS_VERIFICATION",
+            "সংরক্ষিত নথিতে যথেষ্ট তথ্য পাওয়া যায়নি। সরকারি ওয়েবসাইটে খোঁজার অনুমতি প্রয়োজন।",
+            evidence,[],trace+["WEB_PERMISSION_REQUIRED"],"original_hybrid_two_stage",service,result=result)
+        return res.model_copy(update={"action":"REQUEST_WEB_PERMISSION"})
 
     def _format(self,evidence,status,question=""):
         lead={"EVIDENCE_FOUND":"প্রশ্নের সঙ্গে সম্পর্কিত উৎসের উদ্ধৃতি পাওয়া গেছে। মূল উৎস মিলিয়ে দেখুন।",
@@ -108,5 +134,5 @@ class Orchestrator:
                 'action','generation','resolution','source_versions','historical_reference_only',
                 'source_variants','retrieved_source_versions','research_trigger',
                 'teammate_annotations','automatic_winner_selected','current_policy_verified',
-                'translated','intents','ministry','original_results')}
+                'translated','intents','ministry','original_results','conflicts')}
                if result is not None else {}))

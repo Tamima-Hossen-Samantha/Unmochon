@@ -1,0 +1,20 @@
+{
+  "questions": 30,
+  "permission_asked_before_web": "30/30",
+  "questions_with_an_official_passage": "13/30",
+  "passage_from_the_right_authority": "13/13",
+  "questions_where_all_sites_were_unreachable": "10/30",
+  "non_government_sources_used": 0,
+  "median_seconds_with_web": 2.0,
+  "answers_question": "fill ANSWERS_QUESTION in web_eval_sheet.csv, then count Y and P",
+  "by_service": {
+    "nid": "0/4",
+    "passport": "2/4",
+    "birth_registration": "3/4",
+    "driving_license": "3/4",
+    "land": "5/5",
+    "police": "0/3",
+    "trade_license": "0/3",
+    "tin": "0/3"
+  }
+}

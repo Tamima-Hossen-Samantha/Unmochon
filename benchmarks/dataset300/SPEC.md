@@ -68,6 +68,6 @@ Everything per ministry and per split.
 | 5 human review | Excel, fill RELEVANT/QUESTION_OK/ANSWER/REVIEWER | team |
 | 6 gold | review_to_gold.py | anywhere |
 | 7 freeze, export blinded queries, score | score.py freeze / queries / score | anywhere |
-| baselines | predict_baselines.py | GPU PC |
+| retrieval evaluation (4 systems) | eval_known_item.py | GPU PC |
 
 Never regenerate a committed clause sample: drafts index into it by row number.

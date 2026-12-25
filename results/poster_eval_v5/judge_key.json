@@ -1,0 +1,1749 @@
+{
+ "k": 3,
+ "systems": [
+  "Unmochon v2",
+  "Dense (bge-m3)"
+ ],
+ "items": {
+  "J0001": {
+   "query_id": "SW_A_021",
+   "clause_id": "SW_old_widow_2024_11_Circular_v1_C0092",
+   "ranks": {
+    "Dense (bge-m3)": 3
+   }
+  },
+  "J0002": {
+   "query_id": "SW_A_021",
+   "clause_id": "SocialmMin_Widow_2013_00_Policy_v1_C0014",
+   "ranks": {
+    "Unmochon v2": 1,
+    "Dense (bge-m3)": 2
+   }
+  },
+  "J0003": {
+   "query_id": "SW_A_021",
+   "clause_id": "SociaMin_Widow_2025_09_25_webpage_v1_C0023",
+   "ranks": {
+    "Dense (bge-m3)": 1
+   }
+  },
+  "J0004": {
+   "query_id": "SW_A_021",
+   "clause_id": "SociaMin_Widow_2025_05_02_webpage_v2_C0012",
+   "ranks": {
+    "Unmochon v2": 2
+   }
+  },
+  "J0005": {
+   "query_id": "SW_A_021",
+   "clause_id": "SocialmMin_Widow_2013_00_Policy_v1_C0112",
+   "ranks": {
+    "Unmochon v2": 3
+   }
+  },
+  "J0006": {
+   "query_id": "SW_A_022",
+   "clause_id": "SociaMin_Widow_2025_09_25_Gazette_v1_C0015",
+   "ranks": {
+    "Unmochon v2": 2,
+    "Dense (bge-m3)": 2
+   }
+  },
+  "J0007": {
+   "query_id": "SW_A_022",
+   "clause_id": "SociaMin_Widow_2025_09_25_Gazette_v1_C0011",
+   "ranks": {
+    "Dense (bge-m3)": 3
+   }
+  },
+  "J0008": {
+   "query_id": "SW_A_022",
+   "clause_id": "SociaMin_Widow_2025_09_25_webpage_v1_C0013",
+   "ranks": {
+    "Unmochon v2": 3,
+    "Dense (bge-m3)": 1
+   }
+  },
+  "J0009": {
+   "query_id": "SW_A_022",
+   "clause_id": "SocialmMin_Widow_2013_00_Policy_v1_C0014",
+   "ranks": {
+    "Unmochon v2": 1
+   }
+  },
+  "J0010": {
+   "query_id": "SW_A_025",
+   "clause_id": "SociaMin_Widow_2025_09_25_Gazette_v1_C0032",
+   "ranks": {
+    "Unmochon v2": 2
+   }
+  },
+  "J0011": {
+   "query_id": "SW_A_025",
+   "clause_id": "SocialmMin_Widow_2013_00_Policy_v1_C0026",
+   "ranks": {
+    "Dense (bge-m3)": 2
+   }
+  },
+  "J0012": {
+   "query_id": "SW_A_025",
+   "clause_id": "SocialMin_OldAgeAll_2013_00_Policy_v1.pdf_C0022",
+   "ranks": {
+    "Dense (bge-m3)": 3
+   }
+  },
+  "J0013": {
+   "query_id": "SW_A_025",
+   "clause_id": "SociaMin_Widow_2025_09_25_Gazette_v1_C0031",
+   "ranks": {
+    "Unmochon v2": 1,
+    "Dense (bge-m3)": 1
+   }
+  },
+  "J0014": {
+   "query_id": "SW_A_025",
+   "clause_id": "SocialMin_OldAgeAll_2013_00_Policy_v1.pdf_C0029",
+   "ranks": {
+    "Unmochon v2": 3
+   }
+  },
+  "J0015": {
+   "query_id": "SW_A_028",
+   "clause_id": "SW_Tea Workers_2013_00_Policy_v1_C0007",
+   "ranks": {
+    "Unmochon v2": 2,
+    "Dense (bge-m3)": 3
+   }
+  },
+  "J0016": {
+   "query_id": "SW_A_028",
+   "clause_id": "SW_Tea Workers_2013_00_Policy_v1_C0050",
+   "ranks": {
+    "Unmochon v2": 3,
+    "Dense (bge-m3)": 2
+   }
+  },
+  "J0017": {
+   "query_id": "SW_A_028",
+   "clause_id": "SW_Tea Workers_2013_00_Policy_v1_C0012",
+   "ranks": {
+    "Unmochon v2": 1,
+    "Dense (bge-m3)": 1
+   }
+  },
+  "J0018": {
+   "query_id": "SW_A_029",
+   "clause_id": "SW_teaWorker_2025_06_Report_v1_C0069",
+   "ranks": {
+    "Unmochon v2": 2
+   }
+  },
+  "J0019": {
+   "query_id": "SW_A_029",
+   "clause_id": "SW_teaWorker_2025_06_Report_v1_C0095",
+   "ranks": {
+    "Unmochon v2": 3,
+    "Dense (bge-m3)": 2
+   }
+  },
+  "J0020": {
+   "query_id": "SW_A_029",
+   "clause_id": "SW_teaWorker_2025_06_Report_v1_C0065",
+   "ranks": {
+    "Unmochon v2": 1
+   }
+  },
+  "J0021": {
+   "query_id": "SW_A_029",
+   "clause_id": "SW_teaWorker_2025_06_Report_v1_C0083",
+   "ranks": {
+    "Dense (bge-m3)": 3
+   }
+  },
+  "J0022": {
+   "query_id": "SW_A_029",
+   "clause_id": "SW_teaWorker_2025_06_Report_v1_C0075",
+   "ranks": {
+    "Dense (bge-m3)": 1
+   }
+  },
+  "J0023": {
+   "query_id": "SW_A_033",
+   "clause_id": "SW_INST_orphange_2009_00_Policy_v1_C0022",
+   "ranks": {
+    "Unmochon v2": 2,
+    "Dense (bge-m3)": 1
+   }
+  },
+  "J0024": {
+   "query_id": "SW_A_033",
+   "clause_id": "SW_INST_2015_00_Policy_v1_C0012",
+   "ranks": {
+    "Unmochon v2": 3
+   }
+  },
+  "J0025": {
+   "query_id": "SW_A_033",
+   "clause_id": "SW_INST_2015_00_Policy_v1_C0007",
+   "ranks": {
+    "Dense (bge-m3)": 3
+   }
+  },
+  "J0026": {
+   "query_id": "SW_A_033",
+   "clause_id": "SW_INST_orphange_2009_00_Policy_v1_C0031",
+   "ranks": {
+    "Dense (bge-m3)": 2
+   }
+  },
+  "J0027": {
+   "query_id": "SW_A_033",
+   "clause_id": "SW_INST_orphange_2009_00_Policy_v1_C0018",
+   "ranks": {
+    "Unmochon v2": 1
+   }
+  },
+  "J0028": {
+   "query_id": "SW_A_034",
+   "clause_id": "SW_INST_orphange_2009_00_Policy_v1_C0017",
+   "ranks": {
+    "Dense (bge-m3)": 3
+   }
+  },
+  "J0029": {
+   "query_id": "SW_A_034",
+   "clause_id": "SW_INST_orphange_2009_00_Policy_v1_C0022",
+   "ranks": {
+    "Unmochon v2": 1,
+    "Dense (bge-m3)": 1
+   }
+  },
+  "J0030": {
+   "query_id": "SW_A_034",
+   "clause_id": "SW_INST_orphange_2009_00_Policy_v1_C0018",
+   "ranks": {
+    "Unmochon v2": 3
+   }
+  },
+  "J0031": {
+   "query_id": "SW_A_034",
+   "clause_id": "SW_INST_2015_00_Policy_v1_C0007",
+   "ranks": {
+    "Unmochon v2": 2,
+    "Dense (bge-m3)": 2
+   }
+  },
+  "J0032": {
+   "query_id": "SW_A_040",
+   "clause_id": "SW_DEPR_Bede, Dalit, AND Harijan_2013_00_Policy_v3_C0015",
+   "ranks": {
+    "Unmochon v2": 2
+   }
+  },
+  "J0033": {
+   "query_id": "SW_A_040",
+   "clause_id": "SW_DEPR_2025_05_Policy_v1_C0018",
+   "ranks": {
+    "Unmochon v2": 3
+   }
+  },
+  "J0034": {
+   "query_id": "SW_A_040",
+   "clause_id": "SW_DEPR_hijra_2013_00_Policy_v2_C0017",
+   "ranks": {
+    "Unmochon v2": 1,
+    "Dense (bge-m3)": 1
+   }
+  },
+  "J0035": {
+   "query_id": "SW_A_040",
+   "clause_id": "SW_DEPR_hijra_2013_00_Policy_v2_C0012",
+   "ranks": {
+    "Dense (bge-m3)": 2
+   }
+  },
+  "J0036": {
+   "query_id": "SW_A_040",
+   "clause_id": "SW_DEPR_hijra_2026_05_Webpage_v1_C0003",
+   "ranks": {
+    "Dense (bge-m3)": 3
+   }
+  },
+  "J0037": {
+   "query_id": "SW_A_041",
+   "clause_id": "SW_DEPR_Hijra_2026_05_Webpage_v2_C0012",
+   "ranks": {
+    "Unmochon v2": 2,
+    "Dense (bge-m3)": 1
+   }
+  },
+  "J0038": {
+   "query_id": "SW_A_041",
+   "clause_id": "SW_DEPR_hijra_2013_00_Policy_v2_C0017",
+   "ranks": {
+    "Unmochon v2": 3,
+    "Dense (bge-m3)": 3
+   }
+  },
+  "J0039": {
+   "query_id": "SW_A_041",
+   "clause_id": "SW_DEPR_hijra_2026_05_Webpage_v1_C0011",
+   "ranks": {
+    "Unmochon v2": 1,
+    "Dense (bge-m3)": 2
+   }
+  },
+  "J0040": {
+   "query_id": "SW_A_042",
+   "clause_id": "SW_DEPR_hijra_2026_05_Webpage_v1_C0011",
+   "ranks": {
+    "Unmochon v2": 1,
+    "Dense (bge-m3)": 2
+   }
+  },
+  "J0041": {
+   "query_id": "SW_A_042",
+   "clause_id": "SW_DEPR_hijra_2013_00_Policy_v2_C0017",
+   "ranks": {
+    "Unmochon v2": 3,
+    "Dense (bge-m3)": 3
+   }
+  },
+  "J0042": {
+   "query_id": "SW_A_042",
+   "clause_id": "SW_DEPR_Hijra_2026_05_Webpage_v2_C0012",
+   "ranks": {
+    "Unmochon v2": 2,
+    "Dense (bge-m3)": 1
+   }
+  },
+  "J0043": {
+   "query_id": "SW_A_053",
+   "clause_id": "SW_DA_edu_2013_00_Policy_v1_C0103",
+   "ranks": {
+    "Dense (bge-m3)": 2
+   }
+  },
+  "J0044": {
+   "query_id": "SW_A_053",
+   "clause_id": "SocialmMin_Widow_2013_00_Policy_v1_C0111",
+   "ranks": {
+    "Unmochon v2": 1,
+    "Dense (bge-m3)": 1
+   }
+  },
+  "J0045": {
+   "query_id": "SW_A_053",
+   "clause_id": "SW_DA_2013_00_Policy_v1_C0098",
+   "ranks": {
+    "Unmochon v2": 3,
+    "Dense (bge-m3)": 3
+   }
+  },
+  "J0046": {
+   "query_id": "SW_A_053",
+   "clause_id": "SocialMin_OldAgeAll_2013_00_Policy_v1.pdf_C0113",
+   "ranks": {
+    "Unmochon v2": 2
+   }
+  },
+  "J0047": {
+   "query_id": "SW_A_054",
+   "clause_id": "SW_BEG_2018_11_Policy_v1_C0013",
+   "ranks": {
+    "Unmochon v2": 2
+   }
+  },
+  "J0048": {
+   "query_id": "SW_A_054",
+   "clause_id": "SW_BEG_2018_11_Policy_v1_C0041",
+   "ranks": {
+    "Unmochon v2": 1,
+    "Dense (bge-m3)": 2
+   }
+  },
+  "J0049": {
+   "query_id": "SW_A_054",
+   "clause_id": "SW_BEG_2018_11_Policy_v1_C0048",
+   "ranks": {
+    "Dense (bge-m3)": 3
+   }
+  },
+  "J0050": {
+   "query_id": "SW_A_054",
+   "clause_id": "SW_BEG_2018_11_Policy_v1_C0014",
+   "ranks": {
+    "Unmochon v2": 3,
+    "Dense (bge-m3)": 1
+   }
+  },
+  "J0051": {
+   "query_id": "SW_A_060",
+   "clause_id": "SocialMin_OldAgeAll_2013_00_Policy_v1.pdf_C0020",
+   "ranks": {
+    "Unmochon v2": 3
+   }
+  },
+  "J0052": {
+   "query_id": "SW_A_060",
+   "clause_id": "SW_UCD_2019_00_Policy_v1_C0041",
+   "ranks": {
+    "Dense (bge-m3)": 3
+   }
+  },
+  "J0053": {
+   "query_id": "SW_A_060",
+   "clause_id": "SW_BURN_2025_00_Policy_v1_C0024",
+   "ranks": {
+    "Dense (bge-m3)": 1
+   }
+  },
+  "J0054": {
+   "query_id": "SW_A_060",
+   "clause_id": "SW_BURN_2025_00_Policy_v1_C0034",
+   "ranks": {
+    "Unmochon v2": 2
+   }
+  },
+  "J0055": {
+   "query_id": "SW_A_060",
+   "clause_id": "SW_UCD_2019_00_Policy_v1_C0039",
+   "ranks": {
+    "Dense (bge-m3)": 2
+   }
+  },
+  "J0056": {
+   "query_id": "SW_A_060",
+   "clause_id": "SocialmMin_Widow_2013_00_Policy_v1_C0024",
+   "ranks": {
+    "Unmochon v2": 1
+   }
+  },
+  "J0057": {
+   "query_id": "AG_A_004",
+   "clause_id": "সরকারের নির্বাচনী অঙ্গীকার বাস্তবায়নের লক্ষ্যে ২০২৫-২৬ অর্থবছরে_C0005",
+   "ranks": {
+    "Unmochon v2": 2,
+    "Dense (bge-m3)": 3
+   }
+  },
+  "J0058": {
+   "query_id": "AG_A_004",
+   "clause_id": "রবি মৌসুমে সূর্যমুখী (হাইব্রিড) ফসলের উৎপাদন বৃদ্ধির জন্য প্রণোদনা কর্মসূচি_C0007",
+   "ranks": {
+    "Unmochon v2": 1,
+    "Dense (bge-m3)": 1
+   }
+  },
+  "J0059": {
+   "query_id": "AG_A_004",
+   "clause_id": "উফশী রোপা আমন ধানের আবাদ_C0004",
+   "ranks": {
+    "Unmochon v2": 3,
+    "Dense (bge-m3)": 2
+   }
+  },
+  "J0060": {
+   "query_id": "AG_A_005",
+   "clause_id": "রবি মৌসুমে বোরো (হাইব্রিড) ধান ফসলের আবাদ বৃদ্ধির লক্ষ্যে প্রণোদনা কর্মসূচির_C0002",
+   "ranks": {
+    "Dense (bge-m3)": 3
+   }
+  },
+  "J0061": {
+   "query_id": "AG_A_005",
+   "clause_id": "আখ চাষ বৃদ্ধির মাধ্যমে তামাক চাষ নিরুৎসাহিত করার লক্ষ্যে প্রণোদনা কর্মসূচির_C0005",
+   "ranks": {
+    "Unmochon v2": 3
+   }
+  },
+  "J0062": {
+   "query_id": "AG_A_005",
+   "clause_id": "রবি মৌসুমে গমের উৎপাদন বৃদ্ধির লক্ষ্যে প্রণোদনা কর্মসূচির অর্থ_C0002",
+   "ranks": {
+    "Dense (bge-m3)": 1
+   }
+  },
+  "J0063": {
+   "query_id": "AG_A_005",
+   "clause_id": "উফশী রোপা আমন ধানের আবাদ_C0004",
+   "ranks": {
+    "Unmochon v2": 2
+   }
+  },
+  "J0064": {
+   "query_id": "AG_A_005",
+   "clause_id": "গুড় উৎপাদন বৃদ্ধির লক্ষ্যে প্রণোদনা কর্মসূচির অর্থ ছাড়করণ_C0005",
+   "ranks": {
+    "Unmochon v2": 1
+   }
+  },
+  "J0065": {
+   "query_id": "AG_A_005",
+   "clause_id": "রোপা আমন ধানের আবাদ এবং উৎপাদন বৃদ্ধির লক্ষ্যে বীজ ও সার বিতরণ প্রণোদনা_C0002",
+   "ranks": {
+    "Dense (bge-m3)": 2
+   }
+  },
+  "J0066": {
+   "query_id": "AG_A_006",
+   "clause_id": "মধু উৎপাদন বৃদ্ধির লক্ষ্যে প্রণোদনা কর্মসূচির অর্থ ছাড়করণ_C0002",
+   "ranks": {
+    "Unmochon v2": 1
+   }
+  },
+  "J0067": {
+   "query_id": "AG_A_006",
+   "clause_id": "রবি মৌসুমে সূর্যমুখী (হাইব্রিড) ফসলের উৎপাদন বৃদ্ধির জন্য প্রণোদনা কর্মসূচি_C0002",
+   "ranks": {
+    "Unmochon v2": 2
+   }
+  },
+  "J0068": {
+   "query_id": "AG_A_006",
+   "clause_id": "আখ চাষ বৃদ্ধির মাধ্যমে তামাক চাষ নিরুৎসাহিত করার লক্ষ্যে প্রণোদনা কর্মসূচির_C0002",
+   "ranks": {
+    "Dense (bge-m3)": 3
+   }
+  },
+  "J0069": {
+   "query_id": "AG_A_006",
+   "clause_id": "রবি সবজি উৎপাদন বৃদ্ধির জন্য প্রণোদনা কর্মসূচি বাবদ_C0002",
+   "ranks": {
+    "Dense (bge-m3)": 2
+   }
+  },
+  "J0070": {
+   "query_id": "AG_A_006",
+   "clause_id": "রবি মৌসুমে গম, সরিষা, সূর্যমুখী, চিনাবাদাম, সয়াবিন, শীতকালীন পেঁয়াজ, মুগ, মসুর_C0003",
+   "ranks": {
+    "Unmochon v2": 3,
+    "Dense (bge-m3)": 1
+   }
+  },
+  "J0071": {
+   "query_id": "AG_A_016",
+   "clause_id": "সমন্বিত ক্ষুদ্রসেচ নীতিমালা-২০১৭_C0007",
+   "ranks": {
+    "Dense (bge-m3)": 1
+   }
+  },
+  "J0072": {
+   "query_id": "AG_A_016",
+   "clause_id": "জাতীয় কৃষি যান্ত্রিকীকরণ নীতি ২০২০_C0002",
+   "ranks": {
+    "Dense (bge-m3)": 2
+   }
+  },
+  "J0073": {
+   "query_id": "AG_A_016",
+   "clause_id": "জাতীয় কৃষি যান্ত্রিকীকরণ নীতি ২০২০_C0010",
+   "ranks": {
+    "Unmochon v2": 1
+   }
+  },
+  "J0074": {
+   "query_id": "AG_A_016",
+   "clause_id": "জাতীয় কৃষি যান্ত্রিকীকরণ নীতি ২০২০_C0005",
+   "ranks": {
+    "Unmochon v2": 2
+   }
+  },
+  "J0075": {
+   "query_id": "AG_A_016",
+   "clause_id": "জাতীয় কৃষি যান্ত্রিকীকরণ নীতি ২০২০_C0003",
+   "ranks": {
+    "Dense (bge-m3)": 3
+   }
+  },
+  "J0076": {
+   "query_id": "AG_A_016",
+   "clause_id": "জাতীয় কৃষি নীতি ২০১৮_C0040",
+   "ranks": {
+    "Unmochon v2": 3
+   }
+  },
+  "J0077": {
+   "query_id": "AG_A_017",
+   "clause_id": "জাতীয় কৃষি যান্ত্রিকীকরণ নীতি ২০২০_C0006",
+   "ranks": {
+    "Dense (bge-m3)": 3
+   }
+  },
+  "J0078": {
+   "query_id": "AG_A_017",
+   "clause_id": "জাতীয় কৃষি যান্ত্রিকীকরণ নীতি ২০২০_C0012",
+   "ranks": {
+    "Unmochon v2": 2
+   }
+  },
+  "J0079": {
+   "query_id": "AG_A_017",
+   "clause_id": "জাতীয় কৃষি যান্ত্রিকীকরণ নীতি ২০২০_C0009",
+   "ranks": {
+    "Dense (bge-m3)": 1
+   }
+  },
+  "J0080": {
+   "query_id": "AG_A_017",
+   "clause_id": "জাতীয় কৃষি যান্ত্রিকীকরণ নীতি ২০২০_C0007",
+   "ranks": {
+    "Unmochon v2": 3
+   }
+  },
+  "J0081": {
+   "query_id": "AG_A_017",
+   "clause_id": "জাতীয় কৃষি যান্ত্রিকীকরণ নীতি ২০২০_C0010",
+   "ranks": {
+    "Unmochon v2": 1,
+    "Dense (bge-m3)": 2
+   }
+  },
+  "J0082": {
+   "query_id": "AG_A_018",
+   "clause_id": "কাজের বিনিময়ে খাদ্য বাস্তবায়ন নীতিমালা_C0049",
+   "ranks": {
+    "Dense (bge-m3)": 3
+   }
+  },
+  "J0083": {
+   "query_id": "AG_A_018",
+   "clause_id": "অভিযোগ প্রতিকার ব্যবস্থা সংক্রান্ত নির্দেশিকা, ২০১৫ (পরিমার্জিত ২০১৮)_C0013",
+   "ranks": {
+    "Unmochon v2": 1,
+    "Dense (bge-m3)": 1
+   }
+  },
+  "J0084": {
+   "query_id": "AG_A_018",
+   "clause_id": "অভিযোগ প্রতিকার ব্যবস্থা সংক্রান্ত কর্মপরিকল্পনা, ২০২৩-২৪_C0002",
+   "ranks": {
+    "Unmochon v2": 2
+   }
+  },
+  "J0085": {
+   "query_id": "AG_A_018",
+   "clause_id": "অভিযোগ প্রতিকার ব্যবস্থা সংক্রান্ত নির্দেশিকা, ২০১৫ (পরিমার্জিত ২০১৮)_C0024",
+   "ranks": {
+    "Dense (bge-m3)": 2
+   }
+  },
+  "J0086": {
+   "query_id": "AG_A_018",
+   "clause_id": "অভিযোগ প্রতিকার ব্যবস্থা সংক্রান্ত নির্দেশিকা, ২০১৫ (পরিমার্জিত ২০১৮)_C0017",
+   "ranks": {
+    "Unmochon v2": 3
+   }
+  },
+  "J0087": {
+   "query_id": "AG_A_019",
+   "clause_id": "জাতীয় কৃষি বিপণন নীতি ২০২৩_C0011",
+   "ranks": {
+    "Dense (bge-m3)": 3
+   }
+  },
+  "J0088": {
+   "query_id": "AG_A_019",
+   "clause_id": "জাতীয় কৃষি বিপণন নীতি ২০২৩_C0022",
+   "ranks": {
+    "Unmochon v2": 2,
+    "Dense (bge-m3)": 2
+   }
+  },
+  "J0089": {
+   "query_id": "AG_A_019",
+   "clause_id": "জাতীয় কৃষি বিপণন নীতি ২০২২ (খসড়া)_C0010",
+   "ranks": {
+    "Unmochon v2": 3
+   }
+  },
+  "J0090": {
+   "query_id": "AG_A_019",
+   "clause_id": "জাতীয় কৃষি বিপণন নীতি ২০২২ (খসড়া)_C0016",
+   "ranks": {
+    "Unmochon v2": 1,
+    "Dense (bge-m3)": 1
+   }
+  },
+  "J0091": {
+   "query_id": "AG_A_023",
+   "clause_id": "কৃষি বিপণন আইন, ২০১৮_C0008",
+   "ranks": {
+    "Unmochon v2": 3
+   }
+  },
+  "J0092": {
+   "query_id": "AG_A_023",
+   "clause_id": "কৃষি বিপণন আইন, ২০১৮_C0004",
+   "ranks": {
+    "Unmochon v2": 1,
+    "Dense (bge-m3)": 1
+   }
+  },
+  "J0093": {
+   "query_id": "AG_A_023",
+   "clause_id": "কৃষি বিপণন আইন, ২০১৮_C0006",
+   "ranks": {
+    "Dense (bge-m3)": 2
+   }
+  },
+  "J0094": {
+   "query_id": "AG_A_023",
+   "clause_id": "কৃষি বিপণন আইন, ২০১৮_C0003",
+   "ranks": {
+    "Unmochon v2": 2,
+    "Dense (bge-m3)": 3
+   }
+  },
+  "J0095": {
+   "query_id": "AG_A_024",
+   "clause_id": "কৃষি বিপণন আইন, ২০১৮_C0012",
+   "ranks": {
+    "Unmochon v2": 2
+   }
+  },
+  "J0096": {
+   "query_id": "AG_A_024",
+   "clause_id": "কৃষি বিপণন আইন, ২০১৮_C0001",
+   "ranks": {
+    "Dense (bge-m3)": 2
+   }
+  },
+  "J0097": {
+   "query_id": "AG_A_024",
+   "clause_id": "কৃষি বিপণন আইন, ২০১৮_C0011",
+   "ranks": {
+    "Unmochon v2": 3
+   }
+  },
+  "J0098": {
+   "query_id": "AG_A_024",
+   "clause_id": "কৃষি বিপণন আইন, ২০১৮_C0004",
+   "ranks": {
+    "Unmochon v2": 1
+   }
+  },
+  "J0099": {
+   "query_id": "AG_A_024",
+   "clause_id": "কৃষি মন্ত্রণালয়ের বার্ষিক প্রতিবেদন ২০২০-২১_C0136",
+   "ranks": {
+    "Dense (bge-m3)": 3
+   }
+  },
+  "J0100": {
+   "query_id": "AG_A_024",
+   "clause_id": "কৃষি বিপণন আইন, ২০১৮_C0026",
+   "ranks": {
+    "Dense (bge-m3)": 1
+   }
+  },
+  "J0101": {
+   "query_id": "AG_A_030",
+   "clause_id": "কৃষি কাজে ভূগর্ভস্থ পানি ব্যবস্থাপনা বিধিমালা ২০১৯_C0009",
+   "ranks": {
+    "Unmochon v2": 1,
+    "Dense (bge-m3)": 1
+   }
+  },
+  "J0102": {
+   "query_id": "AG_A_030",
+   "clause_id": "কৃষি কাজে ভূগর্ভস্থ পানি ব্যবস্থাপনা বিধিমালা ২০১৯_C0003",
+   "ranks": {
+    "Dense (bge-m3)": 3
+   }
+  },
+  "J0103": {
+   "query_id": "AG_A_030",
+   "clause_id": "049-057_C0006",
+   "ranks": {
+    "Unmochon v2": 2,
+    "Dense (bge-m3)": 2
+   }
+  },
+  "J0104": {
+   "query_id": "AG_A_030",
+   "clause_id": "সমন্বিত ক্ষুদ্রসেচ নীতিমালা-২০১৭_C0005",
+   "ranks": {
+    "Unmochon v2": 3
+   }
+  },
+  "J0105": {
+   "query_id": "AG_A_039",
+   "clause_id": "কৃষক কার্ড প্রদানের প্রি-পাইলটিং কার্যক্রম বাস্তবায়নের লক্ষ্যে প্রণোদনা কর্মসূচ_C0002",
+   "ranks": {
+    "Unmochon v2": 1,
+    "Dense (bge-m3)": 3
+   }
+  },
+  "J0106": {
+   "query_id": "AG_A_039",
+   "clause_id": "কৃষক কার্ড প্রদানের প্রি-পাইলটিং কার্যক্রম বাস্তবায়নের লক্ষ্যে প্রণোদনা কর্মসূচ_C0005",
+   "ranks": {
+    "Unmochon v2": 2
+   }
+  },
+  "J0107": {
+   "query_id": "AG_A_039",
+   "clause_id": "কৃষক কার্ড প্রদানের প্রি-পাইলটিং কার্যক্রম বাস্তবায়নের লক্ষ্যে প্রণোদনা কর্মসূচ_C0001",
+   "ranks": {
+    "Unmochon v2": 3,
+    "Dense (bge-m3)": 1
+   }
+  },
+  "J0108": {
+   "query_id": "AG_A_039",
+   "clause_id": "কৃষি মন্ত্রণালয়ের বার্ষিক প্রতিবেদন ২০২০-২১_C0161",
+   "ranks": {
+    "Dense (bge-m3)": 2
+   }
+  },
+  "J0109": {
+   "query_id": "AG_A_042",
+   "clause_id": "বাংলাদেশ গম ও ভুট্টা গবেষণা ইনস্টিটিউট আইন, ২০১৭_C0004",
+   "ranks": {
+    "Dense (bge-m3)": 1
+   }
+  },
+  "J0110": {
+   "query_id": "AG_A_042",
+   "clause_id": "বীজ আইন-২০১৮ (বাংলা)_C0005",
+   "ranks": {
+    "Dense (bge-m3)": 2
+   }
+  },
+  "J0111": {
+   "query_id": "AG_A_042",
+   "clause_id": "কৃষি মন্ত্রণালয়ের বার্ষিক প্রতিবেদন ২০২১-২২_C0455",
+   "ranks": {
+    "Unmochon v2": 2
+   }
+  },
+  "J0112": {
+   "query_id": "AG_A_042",
+   "clause_id": "কৃষি মন্ত্রণালয়ের বার্ষিক প্রতিবেদন ২০১৮-১৯ (কমপ্রেসড)_C0450",
+   "ranks": {
+    "Unmochon v2": 3
+   }
+  },
+  "J0113": {
+   "query_id": "AG_A_042",
+   "clause_id": "কৃষি মন্ত্রণালয়ের বার্ষিক প্রতিবেদন ২০১৮-১৯ (কমপ্রেসড)_C0461",
+   "ranks": {
+    "Dense (bge-m3)": 3
+   }
+  },
+  "J0114": {
+   "query_id": "AG_A_042",
+   "clause_id": "বীজ আইন-২০১৮ (বাংলা)_C0004",
+   "ranks": {
+    "Unmochon v2": 1
+   }
+  },
+  "J0115": {
+   "query_id": "AG_A_046",
+   "clause_id": "কৃষি মন্ত্রণালয়ের বার্ষিক প্রতিবেদন ২০২১-২২_C0072",
+   "ranks": {
+    "Dense (bge-m3)": 2
+   }
+  },
+  "J0116": {
+   "query_id": "AG_A_046",
+   "clause_id": "465-497_C0062",
+   "ranks": {
+    "Unmochon v2": 2,
+    "Dense (bge-m3)": 3
+   }
+  },
+  "J0117": {
+   "query_id": "AG_A_046",
+   "clause_id": "কৃষি মন্ত্রণালয়ের বার্ষিক প্রতিবেদন ২০১৭-১৮_C0502",
+   "ranks": {
+    "Unmochon v2": 3
+   }
+  },
+  "J0118": {
+   "query_id": "AG_A_046",
+   "clause_id": "465-497_C0063",
+   "ranks": {
+    "Unmochon v2": 1,
+    "Dense (bge-m3)": 1
+   }
+  },
+  "J0119": {
+   "query_id": "AG_A_047",
+   "clause_id": "465-497_C0063",
+   "ranks": {
+    "Unmochon v2": 1,
+    "Dense (bge-m3)": 1
+   }
+  },
+  "J0120": {
+   "query_id": "AG_A_047",
+   "clause_id": "কৃষি বিপণন আইন, ২০১৮_C0005",
+   "ranks": {
+    "Unmochon v2": 3
+   }
+  },
+  "J0121": {
+   "query_id": "AG_A_047",
+   "clause_id": "কৃষি বিপণন আইন, ২০১৮_C0008",
+   "ranks": {
+    "Unmochon v2": 2
+   }
+  },
+  "J0122": {
+   "query_id": "AG_A_047",
+   "clause_id": "465-497_C0062",
+   "ranks": {
+    "Dense (bge-m3)": 2
+   }
+  },
+  "J0123": {
+   "query_id": "AG_A_047",
+   "clause_id": "বাংলাদেশ কৃষি উন্নয়ন কর্পোরেশন আইন, ২০১৮_C0001",
+   "ranks": {
+    "Dense (bge-m3)": 3
+   }
+  },
+  "J0124": {
+   "query_id": "AG_A_051",
+   "clause_id": "কৃষি মন্ত্রণালয়ের বার্ষিক প্রতিবেদন ২০২১-২২_C0128",
+   "ranks": {
+    "Dense (bge-m3)": 2
+   }
+  },
+  "J0125": {
+   "query_id": "AG_A_051",
+   "clause_id": "কৃষি মন্ত্রণালয়ের বার্ষিক প্রতিবেদন ২০১৭-১৮_C0224",
+   "ranks": {
+    "Unmochon v2": 2
+   }
+  },
+  "J0126": {
+   "query_id": "AG_A_051",
+   "clause_id": "কৃষি মন্ত্রণালয়ের বার্ষিক প্রতিবেদন ২০২০-২১_C0158",
+   "ranks": {
+    "Unmochon v2": 1,
+    "Dense (bge-m3)": 1
+   }
+  },
+  "J0127": {
+   "query_id": "AG_A_051",
+   "clause_id": "কৃষি মন্ত্রণালয়ের বার্ষিক প্রতিবেদন ২০২০-২১_C0156",
+   "ranks": {
+    "Unmochon v2": 3,
+    "Dense (bge-m3)": 3
+   }
+  },
+  "J0128": {
+   "query_id": "AG_A_052",
+   "clause_id": "কৃষি মন্ত্রণালয়ের বার্ষিক প্রতিবেদন ২০২০-২১_C0162",
+   "ranks": {
+    "Dense (bge-m3)": 2
+   }
+  },
+  "J0129": {
+   "query_id": "AG_A_052",
+   "clause_id": "কৃষি মন্ত্রণালয়ের বার্ষিক প্রতিবেদন ২০১৭-১৮_C0476",
+   "ranks": {
+    "Unmochon v2": 1
+   }
+  },
+  "J0130": {
+   "query_id": "AG_A_052",
+   "clause_id": "মধু উৎপাদন বৃদ্ধির লক্ষ্যে প্রণোদনা কর্মসূচির অর্থ ছাড়করণ_C0001",
+   "ranks": {
+    "Dense (bge-m3)": 3
+   }
+  },
+  "J0131": {
+   "query_id": "AG_A_052",
+   "clause_id": "কৃষি মন্ত্রণালয়ের বার্ষিক প্রতিবেদন ২০২১-২২_C0346",
+   "ranks": {
+    "Unmochon v2": 2
+   }
+  },
+  "J0132": {
+   "query_id": "AG_A_052",
+   "clause_id": "গুড় উৎপাদন বৃদ্ধির লক্ষ্যে প্রণোদনা কর্মসূচির অর্থ ছাড়করণ_C0001",
+   "ranks": {
+    "Unmochon v2": 3,
+    "Dense (bge-m3)": 1
+   }
+  },
+  "J0133": {
+   "query_id": "AG_A_054",
+   "clause_id": "গুড় উৎপাদন বৃদ্ধির লক্ষ্যে প্রণোদনা কর্মসূচির অর্থ ছাড়করণ_C0008",
+   "ranks": {
+    "Unmochon v2": 3
+   }
+  },
+  "J0134": {
+   "query_id": "AG_A_054",
+   "clause_id": "উফশী রোপা আমন ধানের আবাদ_C0004",
+   "ranks": {
+    "Unmochon v2": 2
+   }
+  },
+  "J0135": {
+   "query_id": "AG_A_054",
+   "clause_id": "রবি মৌসুমে গম, সরিষা, সূর্যমুখী, চিনাবাদাম, সয়াবিন, শীতকালীন পেঁয়াজ, মুগ, মসুর_C0004",
+   "ranks": {
+    "Dense (bge-m3)": 3
+   }
+  },
+  "J0136": {
+   "query_id": "AG_A_054",
+   "clause_id": "রবি মৌসুমে বোরো (হাইব্রিড) ধান উৎপাদন বৃদ্ধির জন্য প্রণোদনা কর্মসূচি_C0010",
+   "ranks": {
+    "Unmochon v2": 1,
+    "Dense (bge-m3)": 2
+   }
+  },
+  "J0137": {
+   "query_id": "AG_A_054",
+   "clause_id": "সরকারের নির্বাচনী অঙ্গীকার বাস্তবায়নের লক্ষ্যে ২০২৫-২৬ অর্থবছরে_C0004",
+   "ranks": {
+    "Dense (bge-m3)": 1
+   }
+  },
+  "J0138": {
+   "query_id": "AG_A_056",
+   "clause_id": "বরেন্দ্র বহুমুখী উন্নয়ন কর্তৃপক্ষ আইন, ২০১৮_C0001",
+   "ranks": {
+    "Unmochon v2": 1,
+    "Dense (bge-m3)": 1
+   }
+  },
+  "J0139": {
+   "query_id": "AG_A_056",
+   "clause_id": "বরেন্দ্র বহুমুখী উন্নয়ন কর্তৃপক্ষ আইন, ২০১৮_C0008",
+   "ranks": {
+    "Unmochon v2": 3
+   }
+  },
+  "J0140": {
+   "query_id": "AG_A_056",
+   "clause_id": "কৃষি মন্ত্রণালয়ের বার্ষিক প্রতিবেদন ২০১৭-১৮_C0550",
+   "ranks": {
+    "Dense (bge-m3)": 2
+   }
+  },
+  "J0141": {
+   "query_id": "AG_A_056",
+   "clause_id": "কৃষি মন্ত্রণালয়ের বার্ষিক প্রতিবেদন ২০১৮-১৯ (কমপ্রেসড)_C0431",
+   "ranks": {
+    "Dense (bge-m3)": 3
+   }
+  },
+  "J0142": {
+   "query_id": "AG_A_056",
+   "clause_id": "বরেন্দ্র বহুমুখী উন্নয়ন কর্তৃপক্ষ আইন, ২০১৮_C0002",
+   "ranks": {
+    "Unmochon v2": 2
+   }
+  },
+  "J0143": {
+   "query_id": "AG_A_057",
+   "clause_id": "কৃষি মন্ত্রণালয়ের বার্ষিক প্রতিবেদন ২০২০-২১_C0412",
+   "ranks": {
+    "Unmochon v2": 2,
+    "Dense (bge-m3)": 3
+   }
+  },
+  "J0144": {
+   "query_id": "AG_A_057",
+   "clause_id": "কৃষি মন্ত্রণালয়ের বার্ষিক প্রতিবেদন ২০২১-২২_C0422",
+   "ranks": {
+    "Unmochon v2": 3,
+    "Dense (bge-m3)": 2
+   }
+  },
+  "J0145": {
+   "query_id": "AG_A_057",
+   "clause_id": "411-424_C0007",
+   "ranks": {
+    "Unmochon v2": 1
+   }
+  },
+  "J0146": {
+   "query_id": "AG_A_057",
+   "clause_id": "কৃষি মন্ত্রণালয়ের বার্ষিক প্রতিবেদন ২০১৮-১৯ (কমপ্রেসড)_C0418",
+   "ranks": {
+    "Dense (bge-m3)": 1
+   }
+  },
+  "J0147": {
+   "query_id": "AG_A_060",
+   "clause_id": "জাতীয় কৃষি বিপণন নীতি ২০২৩_C0013",
+   "ranks": {
+    "Unmochon v2": 1
+   }
+  },
+  "J0148": {
+   "query_id": "AG_A_060",
+   "clause_id": "জাতীয় কৃষি বিপণন নীতি ২০২২ (খসড়া)_C0008",
+   "ranks": {
+    "Unmochon v2": 3,
+    "Dense (bge-m3)": 2
+   }
+  },
+  "J0149": {
+   "query_id": "AG_A_060",
+   "clause_id": "জাতীয় কৃষি বিপণন নীতি ২০২৩_C0012",
+   "ranks": {
+    "Unmochon v2": 2,
+    "Dense (bge-m3)": 1
+   }
+  },
+  "J0150": {
+   "query_id": "AG_A_060",
+   "clause_id": "জাতীয় কৃষি বিপণন নীতি ২০২৩_C0007",
+   "ranks": {
+    "Dense (bge-m3)": 3
+   }
+  },
+  "J0151": {
+   "query_id": "DM_A_004",
+   "clause_id": "EGPP বাস্তবায়ন নির্দেশিকা_C0040",
+   "ranks": {
+    "Unmochon v2": 1,
+    "Dense (bge-m3)": 1
+   }
+  },
+  "J0152": {
+   "query_id": "DM_A_004",
+   "clause_id": "EGPP বাস্তবায়ন নির্দেশিকা ২০২৫_C0114",
+   "ranks": {
+    "Dense (bge-m3)": 3
+   }
+  },
+  "J0153": {
+   "query_id": "DM_A_004",
+   "clause_id": "EGPP বাস্তবায়ন নির্দেশিকা_C0110",
+   "ranks": {
+    "Unmochon v2": 3
+   }
+  },
+  "J0154": {
+   "query_id": "DM_A_004",
+   "clause_id": "DM_EGPP-Allocation_Budget Allocation_Issue No.434_C0003",
+   "ranks": {
+    "Dense (bge-m3)": 2
+   }
+  },
+  "J0155": {
+   "query_id": "DM_A_004",
+   "clause_id": "EGPP বাস্তবায়ন নির্দেশিকা ২০২৫_C0112",
+   "ranks": {
+    "Unmochon v2": 2
+   }
+  },
+  "J0156": {
+   "query_id": "DM_A_005",
+   "clause_id": "EGPP বাস্তবায়ন নির্দেশিকা_C0110",
+   "ranks": {
+    "Unmochon v2": 1,
+    "Dense (bge-m3)": 1
+   }
+  },
+  "J0157": {
+   "query_id": "DM_A_005",
+   "clause_id": "EGPP বাস্তবায়ন নির্দেশিকা ২০২৫_C0112",
+   "ranks": {
+    "Unmochon v2": 2
+   }
+  },
+  "J0158": {
+   "query_id": "DM_A_005",
+   "clause_id": "টিআর বাস্তবায়ন নির্দেশিকা_C0041",
+   "ranks": {
+    "Dense (bge-m3)": 3
+   }
+  },
+  "J0159": {
+   "query_id": "DM_A_005",
+   "clause_id": "EGPP বাস্তবায়ন নির্দেশিকা ২০২৫_C0042",
+   "ranks": {
+    "Unmochon v2": 3
+   }
+  },
+  "J0160": {
+   "query_id": "DM_A_005",
+   "clause_id": "EGPP বাস্তবায়ন নির্দেশিকা_C0040",
+   "ranks": {
+    "Dense (bge-m3)": 2
+   }
+  },
+  "J0161": {
+   "query_id": "DM_A_006",
+   "clause_id": "EGPP বাস্তবায়ন নির্দেশিকা_C0008",
+   "ranks": {
+    "Dense (bge-m3)": 3
+   }
+  },
+  "J0162": {
+   "query_id": "DM_A_006",
+   "clause_id": "EGPP বাস্তবায়ন নির্দেশিকা_C0046",
+   "ranks": {
+    "Unmochon v2": 3
+   }
+  },
+  "J0163": {
+   "query_id": "DM_A_006",
+   "clause_id": "EGPP বাস্তবায়ন নির্দেশিকা ২০২৫_C0013",
+   "ranks": {
+    "Unmochon v2": 1,
+    "Dense (bge-m3)": 1
+   }
+  },
+  "J0164": {
+   "query_id": "DM_A_006",
+   "clause_id": "EGPP বাস্তবায়ন নির্দেশিকা_C0007",
+   "ranks": {
+    "Unmochon v2": 2,
+    "Dense (bge-m3)": 2
+   }
+  },
+  "J0165": {
+   "query_id": "DM_A_009",
+   "clause_id": "DM_Baby_Food_শিশু খাদ্য ক্রয়পূর্বক বিতরণের লক্ষ্যে অর্থ বরাদ্দ (নং-৩৪৩)_C0001",
+   "ranks": {
+    "Dense (bge-m3)": 3
+   }
+  },
+  "J0166": {
+   "query_id": "DM_A_009",
+   "clause_id": "DM_Baby_Food_শিশু খাদ্য ক্রয়পূর্বক বিতরণের নিমিত্ত অর্থ বরাদ্দ (নং-১২৫)_C0001",
+   "ranks": {
+    "Unmochon v2": 3,
+    "Dense (bge-m3)": 2
+   }
+  },
+  "J0167": {
+   "query_id": "DM_A_009",
+   "clause_id": "DM_Baby_Food_Allocation for procuring baby food (20 district)_C0008",
+   "ranks": {
+    "Unmochon v2": 1
+   }
+  },
+  "J0168": {
+   "query_id": "DM_A_009",
+   "clause_id": "DM_Baby_Food_শিশু খাদ্য ক্রয়পূর্বক বিতরণের লক্ষ্যে অর্থ বরাদ্দ (নং-৪৫৬)_C0001",
+   "ranks": {
+    "Unmochon v2": 2,
+    "Dense (bge-m3)": 1
+   }
+  },
+  "J0169": {
+   "query_id": "DM_A_010",
+   "clause_id": "DM_Baby_Food_শিশু খাদ্য ক্রয়পূর্বক বিতরণের লক্ষ্যে অর্থ বরাদ্দ (নং-৩৪৩)_C0001",
+   "ranks": {
+    "Unmochon v2": 2,
+    "Dense (bge-m3)": 2
+   }
+  },
+  "J0170": {
+   "query_id": "DM_A_010",
+   "clause_id": "DM_Baby_Food_শিশু খাদ্য ক্রয়পূর্বক বিতরণের লক্ষ্যে অর্থ বরাদ্দ (নং-৩৫৪)_C0001",
+   "ranks": {
+    "Unmochon v2": 1,
+    "Dense (bge-m3)": 1
+   }
+  },
+  "J0171": {
+   "query_id": "DM_A_010",
+   "clause_id": "DM_Baby_Food_Procurement and Distribution_C0001",
+   "ranks": {
+    "Unmochon v2": 3,
+    "Dense (bge-m3)": 3
+   }
+  },
+  "J0172": {
+   "query_id": "DM_A_011",
+   "clause_id": "DM_Baby_Food_শিশু খাদ্য ক্রয়পূর্বক বিতরণের লক্ষ্যে অর্থ বরাদ্দ (নং-৪৫৬)_C0001",
+   "ranks": {
+    "Unmochon v2": 3,
+    "Dense (bge-m3)": 2
+   }
+  },
+  "J0173": {
+   "query_id": "DM_A_011",
+   "clause_id": "DM_Baby_Food_শিশু খাদ্য ক্রয়পূর্বক বিতরণের লক্ষ্যে অর্থ বরাদ্দ (নং-৩৫৪)_C0001",
+   "ranks": {
+    "Dense (bge-m3)": 1
+   }
+  },
+  "J0174": {
+   "query_id": "DM_A_011",
+   "clause_id": "DM_Baby_Food_Procurement and Distribution_C0001",
+   "ranks": {
+    "Unmochon v2": 2
+   }
+  },
+  "J0175": {
+   "query_id": "DM_A_011",
+   "clause_id": "DM_Baby_Food_শিশু খাদ্য ক্রয়পূর্বক বিতরণের লক্ষ্যে অর্থ বরাদ্দ (নং-৩৪৩)_C0001",
+   "ranks": {
+    "Unmochon v2": 1,
+    "Dense (bge-m3)": 3
+   }
+  },
+  "J0176": {
+   "query_id": "DM_A_013",
+   "clause_id": "DM_Dry_Food_শুকনা ও অন্যান্য খাবার ক্রয়ের নিমিত্ত (বিআর-২৯) চালের পরিবর্তে প্রয_C0001",
+   "ranks": {
+    "Dense (bge-m3)": 2
+   }
+  },
+  "J0177": {
+   "query_id": "DM_A_013",
+   "clause_id": "DM_GR_আসন্ন শারদীয় দুর্গাপূজা-২০২২ উপলক্ষ্যে ত্রাণ কার্য (চাল) বরাদ্দ (নং-৩৭১)_C0001",
+   "ranks": {
+    "Unmochon v2": 1,
+    "Dense (bge-m3)": 1
+   }
+  },
+  "J0178": {
+   "query_id": "DM_A_013",
+   "clause_id": "DM_GR_আসন্ন প্রবারণা পূর্ণিমা (আশ্বিনী পূর্ণিমা)-২০২২ উপলক্ষ্যে ত্রাণ কার্য (চাল_C0001",
+   "ranks": {
+    "Unmochon v2": 2
+   }
+  },
+  "J0179": {
+   "query_id": "DM_A_013",
+   "clause_id": "DM_GR_আসন্ন প্রবারণা পূর্ণিমা (আশ্বিনী পূর্ণিমা)-২০২২ উপলক্ষ্যে ত্রাণ কার্য (চাল_C0011",
+   "ranks": {
+    "Unmochon v2": 3,
+    "Dense (bge-m3)": 3
+   }
+  },
+  "J0180": {
+   "query_id": "DM_A_019",
+   "clause_id": "কাজের বিনিময়ে খাদ্য বাস্তবায়ন নীতিমালা_C0015",
+   "ranks": {
+    "Unmochon v2": 1,
+    "Dense (bge-m3)": 1
+   }
+  },
+  "J0181": {
+   "query_id": "DM_A_019",
+   "clause_id": "DM_ISEC_Project_2020-21 fy FFW Allocation_1st_Installment_Barisal_C0007",
+   "ranks": {
+    "Dense (bge-m3)": 3
+   }
+  },
+  "J0182": {
+   "query_id": "DM_A_019",
+   "clause_id": "DM_Report-Submission_FFW or TR Project Related_C0001",
+   "ranks": {
+    "Unmochon v2": 3
+   }
+  },
+  "J0183": {
+   "query_id": "DM_A_019",
+   "clause_id": "DM_ISEC_Project_2020-21 FY FFW Allocation_1st_Installment_Cumilla_C0001",
+   "ranks": {
+    "Dense (bge-m3)": 2
+   }
+  },
+  "J0184": {
+   "query_id": "DM_A_019",
+   "clause_id": "কাজের বিনিময়ে খাদ্য বাস্তবায়ন নীতিমালা_C0016",
+   "ranks": {
+    "Unmochon v2": 2
+   }
+  },
+  "J0185": {
+   "query_id": "DM_A_020",
+   "clause_id": "DM_ISEC_Project_2020-21 FY FFW Allocation_1st_Installment_Cumilla_C0001",
+   "ranks": {
+    "Unmochon v2": 2,
+    "Dense (bge-m3)": 3
+   }
+  },
+  "J0186": {
+   "query_id": "DM_A_020",
+   "clause_id": "DM_Report-Submission_FFW or TR Project Related_C0001",
+   "ranks": {
+    "Dense (bge-m3)": 2
+   }
+  },
+  "J0187": {
+   "query_id": "DM_A_020",
+   "clause_id": "কাজের বিনিময়ে খাদ্য বাস্তবায়ন নীতিমালা_C0048",
+   "ranks": {
+    "Unmochon v2": 1,
+    "Dense (bge-m3)": 1
+   }
+  },
+  "J0188": {
+   "query_id": "DM_A_020",
+   "clause_id": "DM_ISEC_Project_khabikha Allocation_Cumilla_C0001",
+   "ranks": {
+    "Unmochon v2": 3
+   }
+  },
+  "J0189": {
+   "query_id": "DM_A_028",
+   "clause_id": "DM_GO_Food_গো খাদ্য ক্রয়ে অর্থ বরাদ্দ_খুলনা, সাতক্ষীরা, পিরোজপুর, বরগুনা, বরিশা_C0001",
+   "ranks": {
+    "Unmochon v2": 1
+   }
+  },
+  "J0190": {
+   "query_id": "DM_A_028",
+   "clause_id": "DM_GO_Food_গো খাদ্য ক্রয় বাবদ অর্থ বরাদ্দ_বগুড়া_C0002",
+   "ranks": {
+    "Unmochon v2": 3
+   }
+  },
+  "J0191": {
+   "query_id": "DM_A_028",
+   "clause_id": "DM_GO_Food_গো-খাদ্য ক্রয়পূর্বক বিতরণের লক্ষ্যে অর্থ বরাদ্দ_রাজশাহী, চাঁপাইনবাবগ_C0002",
+   "ranks": {
+    "Unmochon v2": 2,
+    "Dense (bge-m3)": 1
+   }
+  },
+  "J0192": {
+   "query_id": "DM_A_028",
+   "clause_id": "DM_Baby_Food_শিশু খাদ্য ও গো-খাদ্য বরাদ্দ (নং-৩০৭)_C0001",
+   "ranks": {
+    "Dense (bge-m3)": 3
+   }
+  },
+  "J0193": {
+   "query_id": "DM_A_028",
+   "clause_id": "DM_Baby_Food_ত্রাণ কার্য (নগদ), শিশু খাদ্য ও গো-খাদ্য বরাদ্দ (নং-৩৬৩)_C0001",
+   "ranks": {
+    "Dense (bge-m3)": 2
+   }
+  },
+  "J0194": {
+   "query_id": "DM_A_029",
+   "clause_id": "DM_Baby_Food_ত্রাণ কার্য (নগদ), শিশু খাদ্য ও গো-খাদ্য বরাদ্দ (নং-৩৬৩)_C0001",
+   "ranks": {
+    "Dense (bge-m3)": 3
+   }
+  },
+  "J0195": {
+   "query_id": "DM_A_029",
+   "clause_id": "DM_GO_Food_গো খাদ্য ক্রয়ে অর্থ বরাদ্দ (সিলেট, সুনামগঞ্জ, মৌলভীবাজার, নেত্রকোনা)_C0001",
+   "ranks": {
+    "Unmochon v2": 3
+   }
+  },
+  "J0196": {
+   "query_id": "DM_A_029",
+   "clause_id": "DM_GO_Food_গো খাদ্য ক্রয়পূর্বক বিতরনের লক্ষ্যে নগদ অর্থ বরাদ্দ_ফরিদপুর, গোপালগঞ_C0001",
+   "ranks": {
+    "Unmochon v2": 2
+   }
+  },
+  "J0197": {
+   "query_id": "DM_A_029",
+   "clause_id": "DM_GO_Food_গো খাদ্য ক্রয়পূর্বক বিতরনের লক্ষ্যে নগদ অর্থ বরাদ্দ_ফরিদপুর, গোপালগঞ_C0008",
+   "ranks": {
+    "Unmochon v2": 1,
+    "Dense (bge-m3)": 1
+   }
+  },
+  "J0198": {
+   "query_id": "DM_A_029",
+   "clause_id": "DM_Baby_Food_শিশু খাদ্য ও গো-খাদ্য বরাদ্দ (নং-৩০৭)_C0001",
+   "ranks": {
+    "Dense (bge-m3)": 2
+   }
+  },
+  "J0199": {
+   "query_id": "DM_A_034",
+   "clause_id": "জাতীয় দুর্যোগ ব্যবস্থাপনা পরিকল্পনা (২০২১-২০২৫)_C0013",
+   "ranks": {
+    "Unmochon v2": 2,
+    "Dense (bge-m3)": 1
+   }
+  },
+  "J0200": {
+   "query_id": "DM_A_034",
+   "clause_id": "জাতীয় দুর্যোগ ব্যবস্থাপনা পরিকল্পনা (২০২১-২০২৫)_C0049",
+   "ranks": {
+    "Unmochon v2": 3,
+    "Dense (bge-m3)": 2
+   }
+  },
+  "J0201": {
+   "query_id": "DM_A_034",
+   "clause_id": "জাতীয় দুর্যোগ ব্যবস্থাপনা পরিকল্পনা (২০২১-২০২৫)_C0015",
+   "ranks": {
+    "Dense (bge-m3)": 3
+   }
+  },
+  "J0202": {
+   "query_id": "DM_A_034",
+   "clause_id": "জাতীয় দুর্যোগ ব্যবস্থাপনা পরিকল্পনা (২০২১-২০২৫)_C0008",
+   "ranks": {
+    "Unmochon v2": 1
+   }
+  },
+  "J0203": {
+   "query_id": "DM_A_035",
+   "clause_id": "দুর্যোগ ব্যবস্থাপনা স্থায়ী আদেশাবলী, ২০১০_C0270",
+   "ranks": {
+    "Unmochon v2": 3
+   }
+  },
+  "J0204": {
+   "query_id": "DM_A_035",
+   "clause_id": "জাতীয় দুর্যোগ ব্যবস্থাপনা পরিকল্পনা (২০২১-২০২৫)_C0038",
+   "ranks": {
+    "Unmochon v2": 1,
+    "Dense (bge-m3)": 1
+   }
+  },
+  "J0205": {
+   "query_id": "DM_A_035",
+   "clause_id": "ঘূর্ণিঝড় আশ্রয়কেন্দ্র নির্মাণ, তদারকি এবং ব্যবস্হাপনা নীতিমালা ২০১১ (বাংলা ভার্স_C0015",
+   "ranks": {
+    "Dense (bge-m3)": 3
+   }
+  },
+  "J0206": {
+   "query_id": "DM_A_035",
+   "clause_id": "জাতীয় দুর্যোগ ব্যবস্থাপনা পরিকল্পনা (২০২১-২০২৫)_C0044",
+   "ranks": {
+    "Unmochon v2": 2,
+    "Dense (bge-m3)": 2
+   }
+  },
+  "J0207": {
+   "query_id": "DM_A_036",
+   "clause_id": "বাস্তুচ্যুুতি ব্যবস্থাপনা বিষয়ক জাতীয় কৌশলপত্র বাস্তবায়নে জাতীয় কর্মপরিকল্পনা ২০_C0086",
+   "ranks": {
+    "Unmochon v2": 3,
+    "Dense (bge-m3)": 3
+   }
+  },
+  "J0208": {
+   "query_id": "DM_A_036",
+   "clause_id": "বাস্তুচ্যুুতি ব্যবস্থাপনা বিষয়ক জাতীয় কৌশলপত্র বাস্তবায়নে জাতীয় কর্মপরিকল্পনা ২০_C0074",
+   "ranks": {
+    "Unmochon v2": 2,
+    "Dense (bge-m3)": 1
+   }
+  },
+  "J0209": {
+   "query_id": "DM_A_036",
+   "clause_id": "বাস্তুচ্যুুতি ব্যবস্থাপনা বিষয়ক জাতীয় কৌশলপত্র বাস্তবায়নে জাতীয় কর্মপরিকল্পনা ২০_C0085",
+   "ranks": {
+    "Unmochon v2": 1,
+    "Dense (bge-m3)": 2
+   }
+  },
+  "J0210": {
+   "query_id": "DM_A_037",
+   "clause_id": "জাতীয় দুর্যোগ ব্যবস্থাপনা নীতিমালা ২০১৫_C0039",
+   "ranks": {
+    "Unmochon v2": 2
+   }
+  },
+  "J0211": {
+   "query_id": "DM_A_037",
+   "clause_id": "জাতীয় দুর্যোগ ব্যবস্থাপনা পরিকল্পনা (২০২১-২০২৫)_C0025",
+   "ranks": {
+    "Unmochon v2": 3
+   }
+  },
+  "J0212": {
+   "query_id": "DM_A_037",
+   "clause_id": "দুর্যোগ ব্যবস্থাপনা স্থায়ী আদেশাবলী-২০১৯ (বাংলা ভার্সন-চুড়ান্ত)_C0266",
+   "ranks": {
+    "Dense (bge-m3)": 2
+   }
+  },
+  "J0213": {
+   "query_id": "DM_A_037",
+   "clause_id": "জাতীয় দুর্যোগ ব্যবস্থাপনা নীতিমালা ২০১৫_C0040",
+   "ranks": {
+    "Unmochon v2": 1,
+    "Dense (bge-m3)": 1
+   }
+  },
+  "J0214": {
+   "query_id": "DM_A_037",
+   "clause_id": "DM_ISEC_Project_Allotment of 1st Installment of Female MP-332 (Kabikha-Kabita) (_C0001",
+   "ranks": {
+    "Dense (bge-m3)": 3
+   }
+  },
+  "J0215": {
+   "query_id": "DM_A_038",
+   "clause_id": "SW_OAA_2014_02_Gazette_v1_C0026",
+   "ranks": {
+    "Dense (bge-m3)": 3
+   }
+  },
+  "J0216": {
+   "query_id": "DM_A_038",
+   "clause_id": "জাতীয় দুর্যোগ ব্যবস্থাপনা নীতিমালা ২০১৫_C0041",
+   "ranks": {
+    "Unmochon v2": 1,
+    "Dense (bge-m3)": 1
+   }
+  },
+  "J0217": {
+   "query_id": "DM_A_038",
+   "clause_id": "দুর্যোগ ব্যবস্থাপনা স্থায়ী আদেশাবলী-২০১৯ (বাংলা ভার্সন-চুড়ান্ত)_C0095",
+   "ranks": {
+    "Unmochon v2": 3
+   }
+  },
+  "J0218": {
+   "query_id": "DM_A_038",
+   "clause_id": "SW_OAA_2014_02_Gazette_v1_C0025",
+   "ranks": {
+    "Unmochon v2": 2,
+    "Dense (bge-m3)": 2
+   }
+  },
+  "J0219": {
+   "query_id": "DM_A_040",
+   "clause_id": "জাতীয় দুর্যোগ ব্যবস্থাপনা পরিকল্পনা (২০২১-২০২৫)_C0038",
+   "ranks": {
+    "Unmochon v2": 2
+   }
+  },
+  "J0220": {
+   "query_id": "DM_A_040",
+   "clause_id": "DM_Report-Submission_Submit Service Book_C0005",
+   "ranks": {
+    "Unmochon v2": 1,
+    "Dense (bge-m3)": 1
+   }
+  },
+  "J0221": {
+   "query_id": "DM_A_040",
+   "clause_id": "DM_Report-Submission_Submit Service Book_C0004",
+   "ranks": {
+    "Dense (bge-m3)": 3
+   }
+  },
+  "J0222": {
+   "query_id": "DM_A_040",
+   "clause_id": "জাতীয় দুর্যোগ ব্যবস্থাপনা পরিকল্পনা (২০২১-২০২৫)_C0044",
+   "ranks": {
+    "Unmochon v2": 3,
+    "Dense (bge-m3)": 2
+   }
+  },
+  "J0223": {
+   "query_id": "DM_A_049",
+   "clause_id": "DM_EGPP-Allocation_EGPP Allocation_C0017",
+   "ranks": {
+    "Unmochon v2": 3
+   }
+  },
+  "J0224": {
+   "query_id": "DM_A_049",
+   "clause_id": "DM_EGPP-Allocation_EGPP Allocation_C0006",
+   "ranks": {
+    "Dense (bge-m3)": 2
+   }
+  },
+  "J0225": {
+   "query_id": "DM_A_049",
+   "clause_id": "DM_EGPP-Allocation_EGPP Allocation_C0022",
+   "ranks": {
+    "Dense (bge-m3)": 3
+   }
+  },
+  "J0226": {
+   "query_id": "DM_A_049",
+   "clause_id": "DM_EGPP-Allocation_Budget Allocation_C0001",
+   "ranks": {
+    "Dense (bge-m3)": 1
+   }
+  },
+  "J0227": {
+   "query_id": "DM_A_049",
+   "clause_id": "DM_EGPP-Allocation_EGPP Allocation (DC or DRRO)_C0001",
+   "ranks": {
+    "Unmochon v2": 2
+   }
+  },
+  "J0228": {
+   "query_id": "DM_A_049",
+   "clause_id": "DM_EGPP-Allocation_EGPP Allocation_C0007",
+   "ranks": {
+    "Unmochon v2": 1
+   }
+  },
+  "J0229": {
+   "query_id": "DM_A_056",
+   "clause_id": "DM_Baby_Food_Allocation for procuring baby food_C0001",
+   "ranks": {
+    "Dense (bge-m3)": 2
+   }
+  },
+  "J0230": {
+   "query_id": "DM_A_056",
+   "clause_id": "DM_Baby_Food_শিশু খাদ্য ক্রয়পূর্বক বিতরণের লক্ষ্যে অর্থ বরাদ্দ (নং-১২)_C0029",
+   "ranks": {
+    "Unmochon v2": 1
+   }
+  },
+  "J0231": {
+   "query_id": "DM_A_056",
+   "clause_id": "DM_Baby_Food_শিশু খাদ্য ও গো-খাদ্য বরাদ্দ (নং-৩০৭)_C0001",
+   "ranks": {
+    "Unmochon v2": 2
+   }
+  },
+  "J0232": {
+   "query_id": "DM_A_056",
+   "clause_id": "DM_Baby_Food_শিশু খাদ্য ক্রয়পূর্বক বিতরণের লক্ষ্যে অর্থ বরাদ্দ (নং-৩৪৩)_C0013",
+   "ranks": {
+    "Dense (bge-m3)": 3
+   }
+  },
+  "J0233": {
+   "query_id": "DM_A_056",
+   "clause_id": "DM_Baby_Food_Allocation for procuring baby food (20 district)_C0001",
+   "ranks": {
+    "Unmochon v2": 3,
+    "Dense (bge-m3)": 1
+   }
+  },
+  "J0234": {
+   "query_id": "DM_A_058",
+   "clause_id": "কৃষি মন্ত্রণালয়ের বার্ষিক প্রতিবেদন ২০২২-২৩_C0328",
+   "ranks": {
+    "Dense (bge-m3)": 3
+   }
+  },
+  "J0235": {
+   "query_id": "DM_A_058",
+   "clause_id": "বাস্তুচ্যুুতি ব্যবস্থাপনা বিষয়ক জাতীয় কৌশলপত্র বাস্তবায়নে জাতীয় কর্মপরিকল্পনা ২০_C0010",
+   "ranks": {
+    "Unmochon v2": 3,
+    "Dense (bge-m3)": 1
+   }
+  },
+  "J0236": {
+   "query_id": "DM_A_058",
+   "clause_id": "বাস্তুচ্যুুতি ব্যবস্থাপনা বিষয়ক জাতীয় কৌশলপত্র বাস্তবায়নে জাতীয় কর্মপরিকল্পনা ২০_C0086",
+   "ranks": {
+    "Unmochon v2": 2
+   }
+  },
+  "J0237": {
+   "query_id": "DM_A_058",
+   "clause_id": "বাস্তুচ্যুুতি ব্যবস্থাপনা বিষয়ক জাতীয় কৌশলপত্র বাস্তবায়নে জাতীয় কর্মপরিকল্পনা ২০_C0085",
+   "ranks": {
+    "Unmochon v2": 1,
+    "Dense (bge-m3)": 2
+   }
+  }
+ }
+}

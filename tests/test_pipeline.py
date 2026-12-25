@@ -33,19 +33,34 @@ def run(c):return asyncio.run(c)
 
 @pytest.mark.parametrize('question,expected',[('বয়স্ক ভাতার বয়স কত?','RAG'),('নতুন NID করার নিয়ম কী?','LIVE_SERVICE'),('e-passport documents','LIVE_SERVICE'),('জাতীয় পরিচয়পত্র','LIVE_SERVICE'),('ড্রাইভিং লাইসেন্স','LIVE_SERVICE'),('passport and NID','CLARIFY')])
 def test_routes(settings,question,expected):
-    rag=RagStub();live=LiveStub();r=run(Orchestrator(settings,rag=rag,live=live).ask(Query(question=question)))
+    rag=RagStub();live=LiveStub();r=run(Orchestrator(settings,rag=rag,live=live).ask(Query(question=question,allow_web=True)))
     assert r.route==expected
     if expected!='RAG':assert rag.called==0
 
 def test_explicit_freshness(settings):
-    r=run(Orchestrator(settings,rag=RagStub(),live=LiveStub()).ask(Query(question='বর্তমান বয়স্ক ভাতা কত?')))
+    r=run(Orchestrator(settings,rag=RagStub(),live=LiveStub()).ask(Query(question='বর্তমান বয়স্ক ভাতা কত?',allow_web=True)))
     assert r.route=='LIVE_SERVICE' and r.status=='UNAVAILABLE'
     assert r.evidence[0].freshness=='not_checked'
     assert r.evidence[0].checked_at is None
 
 def test_gap_escalates(settings):
-    live=LiveStub();run(Orchestrator(settings,rag=RagStub(False),live=live).ask(Query(question='কৃষি নীতিমালা কী?')))
+    live=LiveStub();run(Orchestrator(settings,rag=RagStub(False),live=live).ask(Query(question='কৃষি নীতিমালা কী?',allow_web=True)))
     assert live.called==1
+
+def test_web_needs_permission_first(settings):
+    # a corpus gap or a known service asks first; nothing is fetched until the user agrees
+    for question,sufficient in (('কৃষি নীতিমালা কী?',False),('নতুন NID করার নিয়ম কী?',False)):
+        live=LiveStub();r=run(Orchestrator(settings,rag=RagStub(sufficient),live=live).ask(Query(question=question)))
+        assert r.action=='REQUEST_WEB_PERMISSION' and live.called==0
+    # a service question about an indexed ministry (e.g. NID for the widow allowance) stays in the corpus
+    class MinistryRag(RagStub):
+        async def search(self,q,k):
+            return (await super().search(q,k)).model_copy(update={'ministry':'Social Welfare'})
+    live=LiveStub();r=run(Orchestrator(settings,rag=MinistryRag(True),live=live).ask(Query(question='বিধবা ভাতার জন্য NID লাগবে?')))
+    assert r.status=='EVIDENCE_FOUND' and live.called==0
+    # a pure service question is not "answered" by a policy clause that merely mentions it
+    live=LiveStub();r=run(Orchestrator(settings,rag=RagStub(True),live=live).ask(Query(question='নতুন NID করার নিয়ম কী?')))
+    assert r.action=='REQUEST_WEB_PERMISSION' and live.called==0
 
 @pytest.mark.parametrize('url',['https://nidw.gov.bd.evil.com/a','https://evil.com/?next=nidw.gov.bd','http://nidw.gov.bd/','https://user:secret@nidw.gov.bd/','https://nidw.gov.bd:444/','https://127.0.0.1/','https://evilgov.bd/'])
 def test_domain_rejection(url):
@@ -172,3 +187,79 @@ def test_http_response_size_budget(settings):
     backend=HttpBackend(settings,httpx.MockTransport(lambda _:httpx.Response(200,content=b'x'*1000001)))
     result=run(backend.search('test question',3))
     assert not result.sufficient and not result.evidence
+
+
+def test_banglish_detection():
+    from unmochon_live.text import is_banglish
+    assert is_banglish('NID card er pic kivabe change korbo?')
+    assert is_banglish('Amar jomi register kina.')
+    assert not is_banglish('How to apply for emergency food relief?')
+    assert not is_banglish('বিধবা ভাতার বয়স কত')
+
+
+def test_ocr_garbage_detection():
+    from unmochon_live.original import looks_garbled
+    E = lambda t, m=None: Evidence(id='x', text=t, source_kind='corpus_clause', metadata=m or {})
+    assert looks_garbled(E("Tee ভাতার বিধৰা ছাতার hal Ea Cn a জজ ঢাকা রাজবাড়ী argent ee নদ কত শিপ উহ i Te রা a NH"))
+    assert looks_garbled(E("ভালো লেখা " * 10, {"needs_review": True}))
+    assert not looks_garbled(E("প্রতিবন্ধী ভাতার ক্ষেত্রে অবশ্যই সুবর্ণ নাগরিক কার্ড থাকতে হবে এবং Disability Information System (DIS) এর সাথে যাচাই করতে হবে।"))
+    assert not looks_garbled(E("For the purpose of rapid food supply and managing multipurpose shelters during a disaster it is essential to store"))
+
+
+def test_parse_page_drops_menus_and_link_lists():
+    html = ('<html><head><title>T</title></head><body><div class="main-menu"><ul><li><a href="/a">ফরম ও ফি</a> '
+            '<a href="/b">ফরম পাসপোর্টের তথ্য সংশোধনী অঙ্গীকারনামা</a></li></ul></div><div id="content"><ul><li>'
+            '<a href="/x">অফিসসমূহ রাজশাহী বিভাগ বিভাগীয় পাসপোর্ট ও ভিসা অফিস</a> <a href="/y">আঞ্চলিক পাসপোর্ট অফিস</a></li></ul>'
+            '<p>Synthetic paragraph: the application form and the fee are described on this page.</p></div></body></html>')
+    assert parse_page('https://dip.gov.bd/', html.encode()).passages == [
+        'Synthetic paragraph: the application form and the fee are described on this page.']
+
+
+def test_fee_word_does_not_match_inside_office():
+    from unmochon_live.web import has_word
+    assert has_word('আবেদন ফি ২০ টাকা', 'ফি') and not has_word('অফিস আদেশ নং ১৭৬৩', 'ফি')
+
+
+def test_fee_word_ignores_invisible_joiners():
+    from unmochon_live.web import has_word
+    assert not has_word('অ‌ফি‌সিয়াল পাস‌পোর্ট ইস্যুকরণ', 'ফি')
+
+
+def test_banglish_detection_inflected_words():
+    from unmochon_live.text import is_banglish
+    assert is_banglish('haor onchol koyta jela')
+    assert is_banglish('aush prodona te koto bigha jomir shohayota')
+    assert not is_banglish('Is there a free seed program for farmers this season?')
+
+
+def test_reranker_union_title_numbers_and_threshold():
+    import types
+    from unmochon_live import rerank
+    assert rerank.numbers('২০টি জেলায় ৫০০ টাকা') == '20টি জেলায় 500 টাকা'
+    assert rerank.doc_title('SW_LOAN_2005_00_Policy_v1').startswith('প্রতিবন্ধী')  # from doc_metadata
+    assert rerank.doc_title('XX_TEST_2009_00_Policy_v1') == 'XX TEST 2009'
+
+    class Col:
+        def get(self, ids, include):
+            return {'ids': ids, 'documents': [f'text {i}' for i in ids], 'metadatas': [{'doc_id': 'D'} for _ in ids]}
+
+    class Ret:
+        collection = Col()
+        def search(self, q, top_k):
+            return [{'id': 'a', 'text': 'alpha', 'doc_id': 'D'}, {'id': 'b', 'text': '২০ টাকা', 'doc_id': 'D'}]
+        def _dense(self, q, k):
+            return ['b', 'c']
+
+    seen = []
+    class Cross:
+        def predict(self, pairs, batch_size=32):
+            seen.extend(pairs)
+            return [2.0 if '20' in c else 0.1 for _, c in pairs]
+
+    r = rerank.Reranker.__new__(rerank.Reranker)
+    r.cfg, r.cross = {'pool': 'union', 'title': True, 'numbers': True, 'threshold': 1.0}, Cross()
+    top, confident = r.rank(Ret(), 'কত টাকা ২০', 3)
+    assert [c['id'] for c in top] == ['b', 'a', 'c'] and confident
+    assert top[2].get('dense_only') and all(c.startswith('D: ') for _, c in seen)
+    r.cfg['threshold'] = 5.0
+    assert r.rank(Ret(), 'x', 3)[1] is False

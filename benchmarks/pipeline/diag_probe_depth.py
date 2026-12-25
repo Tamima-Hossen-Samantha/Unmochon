@@ -11,8 +11,9 @@ except ImportError:
     from src.unmochon_live.retrieval.shared import to_ascii_digits
     from src.unmochon_live.retrieval.tokenize_bn import tokenize
 
-CHROMA = r"C:\unmochon_cache\chromedb_v3"; COLL = "unmochon_clauses"
-BM25   = r"C:\unmochon_cache\bm25_index_v3.pkl"
+import sys as _sys; from pathlib import Path as _P; _sys.path.insert(0, str(_P(__file__).resolve().parent)); import _paths  # noqa: E402
+CHROMA = _paths.CHROMA_PATH; COLL = _paths.COLLECTION
+BM25   = __import__("os").getenv("UNMOCHON_BM25", r"C:\unmochon_cache\bm25_index_v3.pkl")
 SPLIT  = REPO / "data" / "benchmark" / "holdout_split_v1.json"
 Q = "SocialMin_OldAgeAll_2013_00_Policy_v1.pdf_C0015"
 T = "SW_MULTI_2025_10_Circular_v2_C0001"

@@ -1,0 +1,8 @@
+{
+ "model": "BAAI/bge-reranker-v2-m3",
+ "pool": "union",
+ "title": true,
+ "numbers": false,
+ "threshold": 0.7676,
+ "enabled": true
+}

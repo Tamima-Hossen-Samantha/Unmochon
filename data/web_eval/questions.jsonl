@@ -1,0 +1,30 @@
+{"id": "WEB_01", "service": "nid", "question": "নতুন জাতীয় পরিচয়পত্রের জন্য কীভাবে আবেদন করতে হয়?", "authority_domains": ["nidw.gov.bd", "ecs.gov.bd"]}
+{"id": "WEB_02", "service": "nid", "question": "জাতীয় পরিচয়পত্রের তথ্য সংশোধনের ফি কত?", "authority_domains": ["nidw.gov.bd", "ecs.gov.bd"]}
+{"id": "WEB_03", "service": "nid", "question": "হারানো জাতীয় পরিচয়পত্র পুনরায় পেতে কী করতে হবে?", "authority_domains": ["nidw.gov.bd", "ecs.gov.bd"]}
+{"id": "WEB_04", "service": "nid", "question": "How can I download my NID card online?", "authority_domains": ["nidw.gov.bd", "ecs.gov.bd"]}
+{"id": "WEB_05", "service": "passport", "question": "ই-পাসপোর্টের আবেদন ফি কত?", "authority_domains": ["epassport.gov.bd", "dip.gov.bd"]}
+{"id": "WEB_06", "service": "passport", "question": "ই-পাসপোর্ট আবেদনের জন্য কী কী কাগজপত্র লাগে?", "authority_domains": ["epassport.gov.bd", "dip.gov.bd"]}
+{"id": "WEB_07", "service": "passport", "question": "পাসপোর্ট নবায়ন করার নিয়ম কী?", "authority_domains": ["epassport.gov.bd", "dip.gov.bd"]}
+{"id": "WEB_08", "service": "passport", "question": "How do I check my e-passport application status?", "authority_domains": ["epassport.gov.bd", "dip.gov.bd"]}
+{"id": "WEB_09", "service": "birth_registration", "question": "জন্ম নিবন্ধন সংশোধনের আবেদন কীভাবে করতে হয়?", "authority_domains": ["bdris.gov.bd", "orgbdr.gov.bd"]}
+{"id": "WEB_10", "service": "birth_registration", "question": "অনলাইনে জন্ম নিবন্ধন যাচাই কীভাবে করা যায়?", "authority_domains": ["bdris.gov.bd", "orgbdr.gov.bd"]}
+{"id": "WEB_11", "service": "birth_registration", "question": "মৃত্যু নিবন্ধনের জন্য কী কী কাগজপত্র প্রয়োজন?", "authority_domains": ["bdris.gov.bd", "orgbdr.gov.bd"]}
+{"id": "WEB_12", "service": "birth_registration", "question": "জন্ম নিবন্ধন সনদ পেতে কত টাকা ফি লাগে?", "authority_domains": ["bdris.gov.bd", "orgbdr.gov.bd"]}
+{"id": "WEB_13", "service": "driving_license", "question": "ড্রাইভিং লাইসেন্সের জন্য কত টাকা খরচ হয়?", "authority_domains": ["brta.gov.bd", "bsp.brta.gov.bd"]}
+{"id": "WEB_14", "service": "driving_license", "question": "শিক্ষানবিশ ড্রাইভিং লাইসেন্সের আবেদন কীভাবে করতে হয়?", "authority_domains": ["brta.gov.bd", "bsp.brta.gov.bd"]}
+{"id": "WEB_15", "service": "driving_license", "question": "ড্রাইভিং লাইসেন্স নবায়নের নিয়ম কী?", "authority_domains": ["brta.gov.bd", "bsp.brta.gov.bd"]}
+{"id": "WEB_16", "service": "driving_license", "question": "How do I apply for a smart card driving licence?", "authority_domains": ["brta.gov.bd", "bsp.brta.gov.bd"]}
+{"id": "WEB_17", "service": "land", "question": "জমির খতিয়ান অনলাইনে কীভাবে দেখা যায়?", "authority_domains": ["land.gov.bd", "minland.gov.bd", "eporcha.gov.bd", "ldtax.gov.bd", "mutation.land.gov.bd"]}
+{"id": "WEB_18", "service": "land", "question": "নামজারি আবেদনের ফি কত?", "authority_domains": ["land.gov.bd", "minland.gov.bd", "eporcha.gov.bd", "ldtax.gov.bd", "mutation.land.gov.bd"]}
+{"id": "WEB_19", "service": "land", "question": "ভূমি উন্নয়ন কর অনলাইনে কীভাবে পরিশোধ করা যায়?", "authority_domains": ["land.gov.bd", "minland.gov.bd", "eporcha.gov.bd", "ldtax.gov.bd", "mutation.land.gov.bd"]}
+{"id": "WEB_20", "service": "land", "question": "সার্টিফাইড খতিয়ানের জন্য কীভাবে আবেদন করব?", "authority_domains": ["land.gov.bd", "minland.gov.bd", "eporcha.gov.bd", "ldtax.gov.bd", "mutation.land.gov.bd"]}
+{"id": "WEB_21", "service": "land", "question": "নামজারি আবেদনের বর্তমান অবস্থা কোথায় দেখা যায়?", "authority_domains": ["land.gov.bd", "minland.gov.bd", "eporcha.gov.bd", "ldtax.gov.bd", "mutation.land.gov.bd"]}
+{"id": "WEB_22", "service": "police", "question": "পুলিশ ক্লিয়ারেন্স সার্টিফিকেটের জন্য কীভাবে আবেদন করব?", "authority_domains": ["police.gov.bd", "pcc.police.gov.bd", "gd.police.gov.bd", "mha.gov.bd"]}
+{"id": "WEB_23", "service": "police", "question": "অনলাইনে জিডি কীভাবে করা যায়?", "authority_domains": ["police.gov.bd", "pcc.police.gov.bd", "gd.police.gov.bd", "mha.gov.bd"]}
+{"id": "WEB_24", "service": "police", "question": "পুলিশ ক্লিয়ারেন্সের জন্য কী কী কাগজপত্র লাগে?", "authority_domains": ["police.gov.bd", "pcc.police.gov.bd", "gd.police.gov.bd", "mha.gov.bd"]}
+{"id": "WEB_25", "service": "trade_license", "question": "ট্রেড লাইসেন্সের জন্য কীভাবে আবেদন করতে হয়?", "authority_domains": ["dncc.gov.bd", "dscc.gov.bd", "lgd.gov.bd"]}
+{"id": "WEB_26", "service": "trade_license", "question": "ট্রেড লাইসেন্স নবায়নের ফি কত?", "authority_domains": ["dncc.gov.bd", "dscc.gov.bd", "lgd.gov.bd"]}
+{"id": "WEB_27", "service": "trade_license", "question": "অনলাইনে ট্রেড লাইসেন্স নবায়ন করা যায় কি?", "authority_domains": ["dncc.gov.bd", "dscc.gov.bd", "lgd.gov.bd"]}
+{"id": "WEB_28", "service": "tin", "question": "ই-টিআইএন রেজিস্ট্রেশন কীভাবে করতে হয়?", "authority_domains": ["nbr.gov.bd", "incometax.gov.bd", "secure.incometax.gov.bd"]}
+{"id": "WEB_29", "service": "tin", "question": "টিআইএন সার্টিফিকেট অনলাইনে কীভাবে পাওয়া যায়?", "authority_domains": ["nbr.gov.bd", "incometax.gov.bd", "secure.incometax.gov.bd"]}
+{"id": "WEB_30", "service": "tin", "question": "আয়কর রিটার্ন জমা দেওয়ার শেষ তারিখ কবে?", "authority_domains": ["nbr.gov.bd", "incometax.gov.bd", "secure.incometax.gov.bd"]}

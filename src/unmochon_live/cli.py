@@ -5,13 +5,13 @@ import logging
 import sys
 from .config import Settings
 from .orchestrator import Orchestrator
-from .base_orchestrator import BaseOrchestrator
 from .schemas import Query
 
 def main():
     parser=argparse.ArgumentParser(description="Unmochon Live Week 1")
     sub=parser.add_subparsers(dest="command",required=True)
     ask=sub.add_parser("ask");ask.add_argument("question");ask.add_argument("--json",action="store_true")
+    ask.add_argument("--web",action="store_true",help="allow the official-website search (as if the user agreed)")
     update=sub.add_parser("update-dataset", help="Offline original-filtered ChromaDB + BM25 update")
     update.add_argument("folder")
     update.add_argument("--metadata", help="Original-format doc_metadata.json updates")
@@ -41,11 +41,19 @@ def main():
         database_lock = FileLock(str(settings.root / ".database.lock"), timeout=0)
         database_lock.acquire()  # released automatically on process exit
 
-    engine=(BaseOrchestrator(settings) if settings.rag_backend == "original" else Orchestrator(settings))
+    from .api import make_orchestrator
+    engine=make_orchestrator(settings)
     async def run():
         if args.command=="ask":
-            result=await engine.ask(Query(question=args.question))
-            print(result.model_dump_json(indent=2) if args.json else f"Route: {result.route} | Status: {result.status}\n\n{result.answer}\n\n"+"\n".join(result.warnings));return
+            result=await engine.ask(Query(question=args.question,allow_web=args.web))
+            if args.json:
+                print(result.model_dump_json(indent=2));return
+            print(f"Route: {result.route} | Status: {result.status} | Action: {result.action}")
+            print("Steps: "+" -> ".join(result.trace))
+            print("Warnings:\n  "+"\n  ".join(result.warnings or ["-"]))
+            for e in result.evidence:
+                print(f"  [{e.source_kind}] {e.title or e.document_id} | {e.source_url or ''} | {' '.join(e.text.split())[:120]}")
+            return
         print("Unmochon Live — type exit to quit; live sources may be unavailable.")
         while True:
             try:q=await asyncio.to_thread(input,"আপনি > ")

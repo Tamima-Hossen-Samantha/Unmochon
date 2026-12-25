@@ -76,7 +76,8 @@ def main() -> None:
     ap.add_argument("--model", default=os.getenv("EMBED_MODEL", "BAAI/bge-m3"))
     ap.add_argument("--k", type=int, default=10)
     ap.add_argument("--k-negative", type=int, default=5, help="pool size for missing/unrelated")
-    ap.add_argument("--system-predictions", help="optional predictions jsonl to add the system's own top-k")
+    ap.add_argument("--system-predictions", action="append", default=[],
+                    help="predictions jsonl to add a system's top-k (repeatable: one per retrieval variant)")
     a = ap.parse_args()
 
     from unmochon_live.pt_nli import candgen
@@ -104,9 +105,10 @@ def main() -> None:
     qm = candgen.bm25_query_matrix([tokenize(q["question"]) for q in qs], vocab)
     sparse = (qm @ w.T.tocsc()).toarray()
 
-    system = {}
-    if a.system_predictions:
-        system = {p["query_id"]: p["ranked_ids"] for p in read_jsonl(a.system_predictions)}
+    system = {}  # query_id -> [(lane_name, ranked_ids), ...]
+    for path in a.system_predictions:
+        for p in read_jsonl(path):
+            system.setdefault(p["query_id"], []).append((p.get("run") or Path(path).stem, p["ranked_ids"]))
 
     out = Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -136,9 +138,10 @@ def main() -> None:
                 add(pos[nfc(q["source_clause_id"])], "source")
             elif q.get("source_clause_id"):
                 print(f"  WARN {q['query_id']}: source clause not in index: {q['source_clause_id']}")
-            for cid in system.get(q["query_id"], [])[:a.k]:
-                if nfc(cid) in pos:
-                    add(pos[nfc(cid)], "system")
+            for run_name, ranked in system.get(q["query_id"], []):
+                for cid in ranked[:a.k]:
+                    if nfc(cid) in pos:
+                        add(pos[nfc(cid)], "sys:" + run_name.split()[0].lower())
             order = sorted(lanes, key=lambda i: (-float(dense[qi][i]), i))
             for n, i in enumerate(order, 1):
                 wr.writerow({

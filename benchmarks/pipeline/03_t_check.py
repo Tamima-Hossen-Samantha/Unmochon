@@ -38,8 +38,9 @@ except ImportError:
         to_trivalent,
     )
 
-CHROMA_PATH = r"C:\unmochon_cache\chromedb_v3"
-COLLECTION = "unmochon_clauses"
+import sys as _sys; _sys.path.insert(0, str(Path(__file__).resolve().parent)); import _paths  # noqa: E402
+CHROMA_PATH = _paths.CHROMA_PATH
+COLLECTION = _paths.COLLECTION
 PIPELINE_VERSION = "t_check_v1"
 GET_BATCH = 2000
 

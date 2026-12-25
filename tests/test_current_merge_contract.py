@@ -40,7 +40,7 @@ def test_stage6_live_service_does_not_fetch_any_web():
             return RagResult(backend='stage6_fixture',generation='verified_test',
                              action='ASK_CLARIFICATION',sufficient=False)
     w=MockWeb();r=MockRag()
-    response=asyncio.run(Orchestrator(base_settings(),rag=r,live=w).ask(Query(question='নতুন NID করার নিয়ম কী?')))
+    response=asyncio.run(Orchestrator(base_settings(),rag=r,live=w).ask(Query(question='নতুন NID করার নিয়ম কী?',allow_web=True)))
     assert response.route == 'LIVE_SERVICE'
     assert response.status == 'NEEDS_VERIFICATION'
     assert response.backend == 'stage6_fixture'
@@ -55,12 +55,12 @@ def test_legacy_original_web_path_remains_available_for_opt_in_legacy_backend():
             self.called+=1
             return [], ['Offline synthetic'], [], 'UNAVAILABLE'
     w=StubWeb()
-    response=asyncio.run(Orchestrator(base_settings('corpus'), rag=object(),live=w).ask(Query(question='নতুন NID করার নিয়ম কী?')))
+    response=asyncio.run(Orchestrator(base_settings('corpus'), rag=object(),live=w).ask(Query(question='নতুন NID করার নিয়ম কী?',allow_web=True)))
     assert response.route == 'LIVE_SERVICE' and response.status == 'UNAVAILABLE' and w.called==1
 
 def test_original_ui_features_still_in_static_file():
     js=(ROOT/'src/unmochon_live/ui/static/app.js').read_text(encoding='utf-8')
-    for symbol in ('function viewerURL','function renderExtracted','function renderConflictCard',
+    for symbol in ('function viewerURL','function withClause','function renderConflictCard',
                    'function renderStage6Sources', 'renderStage6Sources(data)', 'evidence.viewer_url'):
         assert symbol in js
     assert 'সবচেয়ে সাম্প্রতিক ডকুমেন্ট অনুযায়ী "বর্তমান" মান প্রযোজ্য' not in js

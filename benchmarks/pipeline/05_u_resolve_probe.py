@@ -7,8 +7,9 @@ from pathlib import Path
 import unicodedata
 import chromadb
 
-CHROMA = r"C:\unmochon_cache\chromedb_v3"
-COLL = "unmochon_clauses"
+import sys as _sys; _sys.path.insert(0, str(Path(__file__).resolve().parent)); import _paths  # noqa: E402
+CHROMA = _paths.CHROMA_PATH
+COLL = _paths.COLLECTION
 TARGET = "SOCIALMin_DisaAllow_2025_01_Policy_v1_C0029"
 
 

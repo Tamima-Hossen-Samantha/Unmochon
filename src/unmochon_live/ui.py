@@ -216,6 +216,9 @@ def install_ui(app, settings, execute):
         except (ValueError, OSError, KeyError) as ex:
             raise HTTPException(409, str(ex)) from ex
 
+    from .clause_assist_routes import install_clause_assist
+    install_clause_assist(app, check_origin, lambda req: bool(sessions.read(req.cookies.get(COOKIE))))
+
     @app.get('/verified-pdf/{raw_sha}.pdf', include_in_schema=False)
     async def verified_research_pdf(raw_sha: str, request: Request):
         check_origin(request)

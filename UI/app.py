@@ -35,7 +35,7 @@ sys.path.insert(0, os.path.join(HERE, "..", "chatbot", "scripts"))
 
 from scripts.retrieval.search              import HybridRetriever
 from scripts.retrieval.translator          import Translator
-from scripts.retrieval.two_stage           import two_stage_search
+from scripts.retrieval.two_stage           import two_stage_search, _score_clause
 from scripts.retrieval.extractor_map       import EXTRACTORS_FOR_INTENT
 from chatbot.scripts.intent              import detect_intents
 from chatbot.scripts.explainer           import build_plain_explanation
@@ -58,13 +58,20 @@ META_PATH = str(METADATA_PATH)
 # Loaded once by the Live adapter (or lazily by original Flask /ask).
 retriever = None
 translator = None
+reranker = None
 DOC_METADATA = {}
 
 
 def initialize(retriever_instance=None, translator_instance=None):
-    global retriever, translator, DOC_METADATA
+    global retriever, translator, reranker, DOC_METADATA
     retriever = retriever_instance or HybridRetriever()
     translator = translator_instance or Translator()
+    try:  # second-stage reranker, settings chosen on the dev questions (config/reranker.json)
+        from unmochon_live.rerank import Reranker
+        reranker = Reranker.from_config()
+    except Exception as e:  # noqa: BLE001
+        print(f"[init] reranker not loaded ({e}); using the two-stage search")
+        reranker = None
     from original_paths import METADATA_PATH
     if METADATA_PATH.exists():
         DOC_METADATA = json.loads(METADATA_PATH.read_text(encoding="utf-8"))
@@ -247,6 +254,8 @@ def _viewer_url(clause_id, doc_id, ministry, page, highlight_text,
 
     viewer = f"/pdfjs/web/viewer.html?file={pdf_url}"
     fragment = f"#page={page}"
+    if clause_id:
+        fragment += f"&clause={quote(str(clause_id), safe='')}"
     if hl:
         fragment += f"&search={quote(hl)}&phrase=true&highlight=true"
     return viewer + fragment
@@ -429,6 +438,21 @@ def ask():
     return jsonify(search_question(question))
 
 
+def reranked_search(question, intents, return_k):
+    """Hybrid candidates -> cross-encoder reranker. Clauses are always shown; those below the
+    dev-chosen threshold are marked 'low' (not verified), which makes the app offer official websites."""
+    ranked, _ = reranker.rank(retriever, question, return_k)
+    threshold = reranker.cfg.get("threshold", float("-inf"))
+    out = []
+    for c in ranked:
+        _, extracted = _score_clause(c["text"], question, intents, EXTRACTORS_FOR_INTENT)
+        ok = c["rerank_score"] >= threshold
+        out.append({**c, "score": c["rerank_score"], "extracted": extracted,
+                    "confidence_tier": "high" if ok else "low",
+                    "note": None if ok else "যাচাই করা যায়নি, মূল লেখা দেখুন / Not verified, see original source"})
+    return out
+
+
 def search_question(question, return_k=5):
     """Original UI query pipeline, reused verbatim by Live's adapter."""
     t_start = time.time()
@@ -445,7 +469,7 @@ def search_question(question, return_k=5):
 
     # ---- retrieval ----
     t0 = time.time()
-    results = two_stage_search(
+    results = reranked_search(translated, intents, return_k) if reranker else two_stage_search(
         retriever             = retriever,
         question              = translated,
         intents               = intents,

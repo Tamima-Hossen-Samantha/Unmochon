@@ -1,18 +1,186 @@
 {
-  "schema_version": "1.0",
-  "policy_domains": ["dss.gov.bd", "msw.gov.bd", "moa.gov.bd", "modmr.gov.bd", "ddm.gov.bd"],
-  "services": [
-    {"id":"nid", "aliases":["nid","national identity","voter","এনআইডি","জাতীয় পরিচয়","জাতীয় পরিচয়","ভোটার"],
-     "domains":["nidw.gov.bd","ecs.gov.bd"],
-     "seeds":["https://www.nidw.gov.bd/enroll_obtaining.php","https://www.nidw.gov.bd/"]},
-    {"id":"passport", "aliases":["passport","e-passport","পাসপোর্ট"],
-     "domains":["epassport.gov.bd","dip.gov.bd"],
-     "seeds":["https://www.epassport.gov.bd/instructions/instructions","https://www.epassport.gov.bd/landing/notices/33","https://dip.gov.bd/"]},
-    {"id":"birth_registration", "aliases":["birth registration","জন্ম নিবন্ধন","জন্মনিবন্ধন"],
-     "domains":["bdris.gov.bd","orgbdr.gov.bd"],
-     "seeds":["https://orgbdr.gov.bd/"]},
-    {"id":"driving_license", "aliases":["driving licence","driving license","ড্রাইভিং লাইসেন্স"],
-     "domains":["brta.gov.bd","bsp.brta.gov.bd"],
-     "seeds":["https://brta.gov.bd/"]}
-  ]
+ "schema_version": "1.0",
+ "policy_domains": [
+  "dss.gov.bd",
+  "msw.gov.bd",
+  "moa.gov.bd",
+  "modmr.gov.bd",
+  "ddm.gov.bd"
+ ],
+ "services": [
+  {
+   "id": "nid",
+   "aliases": [
+    "nid",
+    "national identity",
+    "voter",
+    "এনআইডি",
+    "জাতীয় পরিচয়",
+    "জাতীয় পরিচয়",
+    "ভোটার",
+    "id card",
+    "আইডি কার্ড",
+    "পরিচয়পত্র"
+   ],
+   "domains": [
+    "nidw.gov.bd",
+    "ecs.gov.bd"
+   ],
+   "seeds": [
+    "https://www.nidw.gov.bd/enroll_obtaining.php",
+    "https://www.nidw.gov.bd/"
+   ]
+  },
+  {
+   "id": "passport",
+   "aliases": [
+    "passport",
+    "e-passport",
+    "পাসপোর্ট"
+   ],
+   "domains": [
+    "epassport.gov.bd",
+    "dip.gov.bd"
+   ],
+   "seeds": [
+    "https://www.epassport.gov.bd/instructions/passport-fees",
+    "https://www.epassport.gov.bd/instructions/instructions",
+    "https://www.epassport.gov.bd/landing/notices/33",
+    "https://dip.gov.bd/"
+   ]
+  },
+  {
+   "id": "birth_registration",
+   "aliases": [
+    "birth registration",
+    "জন্ম নিবন্ধন",
+    "জন্মনিবন্ধন",
+    "birth certificate",
+    "death registration",
+    "death certificate",
+    "জন্ম সনদ",
+    "মৃত্যু নিবন্ধন",
+    "মৃত্যু সনদ",
+    "jonmo nibondhon"
+   ],
+   "domains": [
+    "bdris.gov.bd",
+    "orgbdr.gov.bd"
+   ],
+   "seeds": [
+    "https://orgbdr.gov.bd/",
+    "https://bdris.gov.bd/"
+   ]
+  },
+  {
+   "id": "driving_license",
+   "aliases": [
+    "driving licence",
+    "driving license",
+    "ড্রাইভিং লাইসেন্স"
+   ],
+   "domains": [
+    "brta.gov.bd",
+    "bsp.brta.gov.bd"
+   ],
+   "seeds": [
+    "https://brta.gov.bd/"
+   ]
+  },
+  {
+   "id": "land",
+   "aliases": [
+    "khatian",
+    "mutation",
+    "namjari",
+    "khajna",
+    "খতিয়ান",
+    "খতিয়ান",
+    "নামজারি",
+    "খাজনা",
+    "ভূমি উন্নয়ন কর",
+    "দাগ নম্বর",
+    "জমির মালিকানা",
+    "land record",
+    "jomir"
+   ],
+   "domains": [
+    "land.gov.bd",
+    "minland.gov.bd",
+    "eporcha.gov.bd",
+    "ldtax.gov.bd",
+    "mutation.land.gov.bd"
+   ],
+   "seeds": [
+    "https://land.gov.bd/",
+    "https://minland.gov.bd/",
+    "https://www.eporcha.gov.bd/"
+   ]
+  },
+  {
+   "id": "police",
+   "aliases": [
+    "police clearance",
+    "police verification",
+    "online gd",
+    "general diary",
+    "পুলিশ ক্লিয়ারেন্স",
+    "পুলিশ ভেরিফিকেশন",
+    "জিডি",
+    "থানায়"
+   ],
+   "domains": [
+    "police.gov.bd",
+    "pcc.police.gov.bd",
+    "gd.police.gov.bd",
+    "mha.gov.bd"
+   ],
+   "seeds": [
+    "https://pcc.police.gov.bd/ppcc/",
+    "https://www.police.gov.bd/",
+    "https://pcc.police.gov.bd/",
+    "https://gd.police.gov.bd/"
+   ]
+  },
+  {
+   "id": "trade_license",
+   "aliases": [
+    "trade license",
+    "trade licence",
+    "ট্রেড লাইসেন্স"
+   ],
+   "domains": [
+    "dncc.gov.bd",
+    "dscc.gov.bd",
+    "lgd.gov.bd"
+   ],
+   "seeds": [
+    "https://www.dncc.gov.bd/",
+    "https://www.dscc.gov.bd/"
+   ]
+  },
+  {
+   "id": "tin",
+   "aliases": [
+    "e-tin",
+    "etin",
+    "tin certificate",
+    "tin registration",
+    "income tax",
+    "টিআইএন",
+    "ই-টিআইএন",
+    "আয়কর",
+    "আয়কর"
+   ],
+   "domains": [
+    "nbr.gov.bd",
+    "incometax.gov.bd",
+    "secure.incometax.gov.bd"
+   ],
+   "seeds": [
+    "https://nbr.gov.bd/",
+    "https://secure.incometax.gov.bd/TINHome"
+   ]
+  }
+ ]
 }

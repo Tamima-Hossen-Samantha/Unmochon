@@ -161,3 +161,19 @@ def test_moved_with_relevant_clause_is_rejected():
 def test_nfc_unifies_precomposed_and_decomposed_bengali():
     pre, dec = "বাস্তবায়ন", "বাস্তবায়ন"
     assert pre != dec and common.nfc(pre) == common.nfc(dec)
+
+
+def test_committed_split_is_balanced_and_leak_free():
+    import collections
+    rows = []
+    for m in ("SW", "AG", "DM"):
+        rows += [json.loads(l) for l in open(ROOT / f"data/dataset300/questions_draft_{m}.jsonl", encoding="utf-8")]
+    held = collections.Counter(r["ministry"] for r in rows if r["case_type"] == "answerable" and r["split"] == "heldout")
+    assert all(n >= 18 for n in held.values()) and len(held) == 3
+    fam_splits = collections.defaultdict(set)
+    for r in rows:
+        if r["case_type"] in ("answerable", "misspelled"):
+            fam_splits[r["document_family"]].add(r["split"])
+    assert all(len(s) == 1 for s in fam_splits.values())
+    by = {r["query_id"]: r for r in rows}
+    assert all(r["split"] == by[r["variant_of"]]["split"] for r in rows if r["case_type"] == "misspelled")

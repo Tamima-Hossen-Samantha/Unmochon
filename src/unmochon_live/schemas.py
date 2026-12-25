@@ -8,6 +8,8 @@ def now():
 class Query(BaseModel):
     question: str = Field(min_length=2, max_length=2000)
     top_k: int = Field(default=3, ge=1, le=10)
+    # set only after the user agreed to search official government websites for this question
+    allow_web: bool = False
     @model_validator(mode="after")
     def nonblank(self):
         self.question = self.question.strip()

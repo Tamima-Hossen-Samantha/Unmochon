@@ -12,6 +12,25 @@ from .text import tokens
 
 class SourceError(ValueError): pass
 
+
+def has_word(text, word):
+    """Whole-word match: "ফি" (fee) must not match inside "অফিস" (office), even when the page puts
+    invisible joiners (U+200C/U+200D) inside words, as in "অ\u200cফি\u200cসিয়াল"."""
+    text = text.replace("\u200c", "").replace("\u200d", "")
+    return re.search(r"(?<![\w\u0980-\u09ff])" + re.escape(word) + r"(?![\w\u0980-\u09ff])", text) is not None
+
+
+def tls_verify():
+    """Certificates are always verified. With the `truststore` package the OS trust store is used,
+    which (on Windows) also completes the incomplete certificate chains many .gov.bd sites send;
+    plain Python/certifi rejects those, so every page would fail as unreadable."""
+    try:
+        import ssl
+        import truststore
+        return truststore.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+    except ImportError:
+        return True
+
 def host_allowed(host, domains):
     return any(host == d or host.endswith("." + d) for d in domains)
 
@@ -47,8 +66,8 @@ class OfficialFetcher:
 
     async def fetch(self,url,domains=()):
         async with httpx.AsyncClient(timeout=self.settings.web_timeout, follow_redirects=False,
-                transport=self.transport, trust_env=False,
-                headers={"User-Agent":"UnmochonResearch/0.1 (read-only official information retrieval)"}) as client:
+                transport=self.transport, trust_env=False, verify=tls_verify(),
+                headers={"User-Agent":"Mozilla/5.0 (compatible; UnmochonResearch/0.1; read-only official information retrieval)"}) as client:
             for _ in range(5):
                 host=verify_url(url,domains)
                 await self.resolver(host)
@@ -77,13 +96,19 @@ def parse_page(url,raw,encoding="utf-8"):
     links=[urljoin(url,a["href"]) for a in soup.select("a[href]")]
     for node in soup.select("script,style,nav,footer,header,aside,form,noscript"):
         node.decompose()
+    # Government portal templates put menus in plain divs/lists: drop blocks named like navigation.
+    for node in soup.select('[class*="menu"],[id*="menu"],[class*="nav"],[id*="nav"],[class*="breadcrumb"],'
+                            '[class*="footer"],[id*="footer"],[class*="sidebar"],[id*="sidebar"],[class*="dropdown"]'):
+        node.decompose()
     content=soup.select_one("main,article,#content,.content") or soup.body or soup
     passages=[]
     for node in content.select("h1,h2,h3,p,li,td"):
         # Avoid repeated blocks nested inside a list item or table cell.
         if node.find_parent(["p","li","td"]): continue
         t=re.sub(r"\s+"," ",node.get_text(" ",strip=True))
-        if len(t)>=30 and t not in passages: passages.append(t[:4000])
+        links_text=sum(len(a.get_text(" ",strip=True)) for a in node.select("a"))
+        if len(t)>=30 and links_text<=0.5*len(t) and t not in passages:  # a block of links is a menu
+            passages.append(t[:4000])
     if not passages:
         text=re.sub(r"\s+"," ",content.get_text(" ",strip=True))
         if len(text)>=60: passages=[text[:4000]]
@@ -94,7 +119,7 @@ class DuckDuckGoSearch:
     def __init__(self, settings): self.settings=settings
     async def search(self, question, domains):
         filters=" OR ".join("site:"+d for d in domains) if domains else "site:gov.bd"
-        async with httpx.AsyncClient(timeout=self.settings.web_timeout,trust_env=False) as client:
+        async with httpx.AsyncClient(timeout=self.settings.web_timeout,trust_env=False,verify=tls_verify()) as client:
             async with client.stream("GET","https://html.duckduckgo.com/html/",params={"q":question+" "+filters}) as r:
                 r.raise_for_status();chunks=[];size=0
                 async for chunk in r.aiter_bytes():
@@ -126,17 +151,19 @@ class LiveRetriever:
             nonlocal fetched
             queue=list(seeds)
             if self.settings.enable_web_search:
-                try: queue.extend(await self.searcher.search(question,domains))
+                try:
+                    found=await self.searcher.search(question,domains)
+                    trace.append(f"SEARCH_RESULTS:{len(found)}");queue[:0]=found  # specific pages before home pages
                 except (httpx.HTTPError,SourceError):warnings.append("Search unavailable; using curated official entry points.")
             seen=set();qt=set(tokens(question))
             qlower=question.lower()
             intent_groups=[
                 (("document","কাগজ","নথি"),("document","কাগজ","নথি","nid","brc","birth","জন্ম","পরিচয়","পরিচয়")),
-                (("fee","ফি","খরচ"),("fee","ফি","টাকা","bdt","cost")),
+                (("fee","fees","ফি","খরচ"),("fee","fees","ফি","টাকা","bdt","cost","tk")),
                 (("age","বয়স","বয়স"),("age","বয়স","বয়স","বছর")),
             ]
             requested=[evidence_terms for query_terms,evidence_terms in intent_groups
-                if any(w in qlower for w in query_terms)]
+                if any(has_word(qlower,w) for w in query_terms)]
             while queue and len(seen)<self.settings.web_max_pages:
                 url=queue.pop(0)
                 if url in seen:continue
@@ -144,8 +171,9 @@ class LiveRetriever:
                 except (SourceError,ValueError):continue
                 seen.add(url)
                 try:page=await self.fetcher.fetch(url,domains)
-                except (httpx.HTTPError,SourceError,OSError,UnicodeError):
-                    warnings.append("An official page could not be read; no facts inferred from it.");continue
+                except (httpx.HTTPError,SourceError,OSError,UnicodeError) as ex:
+                    code=f" {ex.response.status_code}" if isinstance(ex,httpx.HTTPStatusError) else ""
+                    warnings.append(f"Could not read {urlsplit(url).hostname} ({type(ex).__name__}{code}); no facts inferred from it.");continue
                 fetched+=1
                 ranked=[]
                 for text in page.passages:
@@ -153,10 +181,11 @@ class LiveRetriever:
                     # Service name alone or a maintenance banner is not an answer.
                     requirement_words=("document","application","registration","eligib","require","কাগজ","আবেদন","নিবন্ধ","প্রয়োজন","যোগ্য","ফরম","বয়স","fee","cost","ফি","টাকা")
                     has_detail=any(w in text.lower() for w in requirement_words)
-                    intent_match=all(any(w in text.lower() for w in terms) for terms in requested)
+                    intent_match=all(any(has_word(text.lower(),w) for w in terms) for terms in requested)
                     if (matched or requested) and has_detail and intent_match:
                         ranked.append((len(matched),text))
                 for _,text in sorted(ranked,key=lambda item:item[0],reverse=True)[:2]:
+                    if any(e.text==text for e in evidence):continue  # same block on every page of a site
                     evidence.append(Evidence(id=hashlib.sha256((page.url+text).encode()).hexdigest()[:16],
                         text=text,source_kind="official_web",title=page.title,source_url=page.url,
                         checked_at=page.checked_at,content_sha256=page.sha256,
@@ -165,7 +194,8 @@ class LiveRetriever:
                     try:verify_url(link,domains)
                     except (SourceError,ValueError):continue
                     if link not in seen and link not in queue and any(s in unquote(link).lower() for s in
-                        ("instruction","document","faq","enroll","registration","নিবন্ধ","কাগজ","প্রয়োজন")):
+                        ("instruction","document","faq","enroll","registration","fee","clearance","khatian","porcha",
+                         "mutation","namjari","নিবন্ধ","কাগজ","প্রয়োজন","ফি","খতিয়ান","নামজারি")):
                         queue.append(link)
         try:
             async with asyncio.timeout(self.settings.web_total):await work()

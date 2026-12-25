@@ -1,6 +1,20 @@
 # Contract: Clause tooltip + voice read-out (Team B / Codex)
 
-Status: v1, 2026-11-21. Owner of contract: Team A. Implementer: Team B (Codex).
+Status: v2, 2026-11-26 — IMPLEMENTED by Claude (src/unmochon_live/clause_assist*.py, UI/static/pdfjs/web/unmochon_tooltip.*); Codex reviews.
+
+**v2 change:** endpoints are read-only **GET**s keyed by clause_id, because the PDF.js viewer is a static page without the UI's CSRF token. The server looks the text up itself, so arbitrary text cannot be translated or synthesised. Same-origin check + signed session cookie still required.
+
+| endpoint | returns |
+|---|---|
+| `GET /ui/clause/{id}` | clause text, page, bbox |
+| `GET /ui/clause/{id}/explain?lang=bn\|en` | explanation, provider, machine_translated |
+| `GET /ui/clause/{id}/audio?part=clause\|explanation&lang=bn\|en` | audio/wav, `X-TTS-Cache: hit\|miss`; 503 `{fallback:browser}` if the model cannot load |
+
+Numbers are converted to spoken words before TTS (MMS drops digit characters). The original v1 text follows for reference.
+
+---
+
+Original v1 owner: Team A. Implementer: Team B (Codex).
 Branch for this work: `codex/tooltip-voice`. Team A reviews the diff against THIS file.
 Changing any shape below requires editing this file in the same PR.
 

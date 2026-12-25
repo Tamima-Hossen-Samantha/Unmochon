@@ -10,8 +10,9 @@ import re, sys, importlib.util
 import chromadb
 
 REPO = Path(__file__).resolve().parents[2]
-CHROMA = r"C:\unmochon_cache\chromedb_v3"
-COLL = "unmochon_clauses"
+import sys as _sys; _sys.path.insert(0, str(Path(__file__).resolve().parent)); import _paths  # noqa: E402
+CHROMA = _paths.CHROMA_PATH
+COLL = _paths.COLLECTION
 spec = importlib.util.spec_from_file_location(
     "d", str(REPO / "benchmarks" / "pipeline" / "04_u_detect.py")
 )

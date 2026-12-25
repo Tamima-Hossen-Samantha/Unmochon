@@ -47,6 +47,7 @@
     }
   };
   const text = (key) => labels[language][key] || key;
+  const debugMode = () => new URLSearchParams(location.search).get("debug") === "1";
   function escapeHTML(value) {
     return String(value == null ? "" : value).replace(/[&<>"']/g, c => ({"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"}[c]));
   }
@@ -84,34 +85,164 @@
     const internal = viewerURL(evidence.viewer_url);
     if (internal) return internal;
     const source = safeURL(evidence.source_url);
-    return source && /\.pdf(?:[?#]|$)/i.test(source) && Number(evidence.page) > 0
-      ? source.split('#')[0] + '#page=' + Number(evidence.page) : null;
+    // Official PDF on a government site: open it in OUR viewer (fetched by the server for this
+    // clause) so it shows the highlight and the panel instead of downloading.
+    if (source && /\.pdf(?:[?#]|$)/i.test(source) && evidence.source_kind !== "official_web" && evidence.id) {
+      const file = "/ui/clause/" + encodeURIComponent(evidence.id) + "/source";
+      return "/pdfjs/web/viewer.html?file=" + encodeURIComponent(file) + (Number(evidence.page) > 0 ? "#page=" + Number(evidence.page) : "");
+    }
+    return null;
   }
-  function renderExtracted(extracted) {
-    // Original UI's extracted-values markup, using the original pipeline output.
-    if (!extracted || !extracted.length) return "";
-    return `<div class="extracted-values">${extracted.map(e => `<div class="extracted-row"><span class="ex-label">${escapeHTML(e.label)}:</span><span class="ex-value">${escapeHTML(e.value)}</span></div>`).join("")}</div>`;
+  // ---------- compact result rows (source line, title link, 2-3 line snippet)
+  const MINISTRIES = {
+    "Social Welfare": {logo: "/logo/ministry_sw.png", bn: "সমাজকল্যাণ মন্ত্রণালয়", en: "Ministry of Social Welfare"},
+    "Agriculture": {logo: "/logo/ministry_ag.png", bn: "কৃষি মন্ত্রণালয়", en: "Ministry of Agriculture"},
+    "Disaster Management": {logo: "/logo/ministry_dm.png", bn: "দুর্যোগ ব্যবস্থাপনা ও ত্রাণ মন্ত্রণালয়", en: "Ministry of Disaster Management and Relief"}
+  };
+  const MINISTRY_CODES = {SW: "Social Welfare", AG: "Agriculture", DM: "Disaster Management"};
+  function ministryInfo(evidence) {
+    const raw = evidence.ministry || (evidence.metadata && evidence.metadata.ministry) || "";
+    const code = String(evidence.document_id || evidence.id || "").split("_")[0].toUpperCase();
+    return MINISTRIES[raw] || MINISTRIES[MINISTRY_CODES[raw]] || MINISTRIES[MINISTRY_CODES[code]] || null;
+  }
+  const DOC_TYPES = [
+    [/gazette/i, "সরকারি গেজেট", "Gazette"], [/circular/i, "পরিপত্র", "Circular"], [/(?:^|_)(?:law|act)(?:_|$)/i, "আইন", "Act"],
+    [/rules?(?:_|$)/i, "বিধিমালা", "Rules"], [/guideline|manual/i, "নির্দেশিকা", "Guideline"], [/polic(?:y|ies)/i, "নীতিমালা", "Policy"],
+    [/notice|notification/i, "প্রজ্ঞাপন", "Notification"], [/order|_GR_/i, "সরকারি আদেশ", "Order"], [/budget/i, "বাজেট", "Budget"],
+    [/report/i, "প্রতিবেদন", "Report"], [/project/i, "প্রকল্প দলিল", "Project document"]
+  ];
+  function docType(evidence) {
+    const id = String(evidence.document_id || evidence.id || "");
+    const hit = DOC_TYPES.find(([re]) => re.test(id));
+    return hit ? hit[language === "bn" ? 1 : 2] : (language === "bn" ? "সরকারি নথি" : "Government document");
+  }
+  const bnDigits = value => language === "bn" ? String(value).replace(/[0-9]/g, d => "০১২৩৪৫৬৭৮৯"[d]) : String(value);
+  const BOILERPLATE = /শেষ হাল-?নাগাদ|last updated|কনটেন্ট\s*:|^পাতা$|^content\s*:/i;
+  function lastUpdated(raw) {
+    const m = String(raw || "").match(/(?:শেষ হাল-?নাগাদ করা হয়েছে|last updated)\s*[:：]\s*([^\n]+)/i);
+    return m ? m[1].trim() : null;
+  }
+  function sentences(raw) {
+    return String(raw || "").split(/(?<=[।?!.;])\s+|\n+/).map(x => x.trim())
+      .filter(x => x.length > 12 && !BOILERPLATE.test(x));
+  }
+  function snippetFor(evidence, question) {
+    // Literal source sentences only; never a generated paraphrase on the results page.
+    const all = sentences(evidence.text);
+    if (!all.length) return String(evidence.text || "").slice(0, 280);
+    const terms = String(question || "").toLowerCase().split(/[\s,।?!.]+/).filter(w => w.length > 1);
+    const score = x => terms.reduce((n, w) => n + (x.toLowerCase().includes(w) ? 1 : 0), 0);
+    let best = 0;
+    all.forEach((x, i) => { if (score(x) > score(all[best])) best = i; });
+    // Show the whole policy line: walk back to the sentence that starts the item ("(খ) বয়স: …"),
+    // stopping at the end of the previous item (";").
+    let first = best;
+    while (first > 0 && best - first < 2 && !ITEM_START.test(all[first]) && !/;\s*$/.test(all[first - 1])) first--;
+    let out = all.slice(first, best + 1).join(" ");
+    if (out.length < 140 && all[best + 1] && !ITEM_START.test(all[best + 1]) && !/;\s*$/.test(all[best])) out += " " + all[best + 1];
+    return out.length > 320 ? out.slice(0, 320) + "…" : out;
+  }
+  function hostOf(raw) { try { return new URL(raw).hostname.replace(/^www\./, ""); } catch (_) { return ""; } }
+  function textFragmentURL(source, snippet, fullText) {
+    // Browser text fragments (#:~:text=) scroll to and highlight quoted text on a web page.
+    // Two directives: the WHOLE clause (start…end words) and, as a fallback, the best sentence.
+    // The browser highlights whichever matches the live page; unsupported browsers just open it.
+    if (!source || /\.pdf(?:[?#]|$)/i.test(source) || !snippet) return source;
+    const enc = w => encodeURIComponent(w).replace(/-/g, "%2D").replace(/,/g, "%2C").replace(/&/g, "%26");
+    const clean = t => String(t || "").replace(/…$/, "").replace(/^\s*(?:\(?[০-৯0-9a-zক-ঙ]{1,3}[).।:]\s*)+/, "").trim();
+    const directive = t => {
+      const w = clean(t).split(/\s+/).filter(Boolean);
+      if (w.length < 3) return null;
+      return w.length <= 8 ? enc(w.join(" ")) : enc(w.slice(0, 4).join(" ")) + "," + enc(w.slice(-3).join(" "));
+    };
+    const parts = [];
+    const whole = String(fullText || "").replace(/\s+/g, " ").trim();
+    if (whole && whole.split(" ").length <= 45) parts.push(directive(whole));
+    // the shown line (start…end words), then its last sentence alone as a fallback
+    const line = snippet.replace(/…$/, "");
+    parts.push(directive(line));
+    const sents = line.split(/(?<=[।?!;])\s+/).filter(x => x.trim().length > 12);
+    if (sents.length > 1) parts.push(directive(sents[sents.length - 1]));
+    const uniq = [...new Set(parts.filter(Boolean))];
+    return uniq.length ? source.split("#")[0] + "#:~:" + uniq.map(d => "text=" + d).join("&") : source;
+  }
+  function idmSafe(viewer) {
+    // Download managers (e.g. IDM) grab any request ending in ".pdf", so PDF.js never receives the
+    // file. Local PDFs are therefore loaded from /ui/doc/<base64 path>, which has no .pdf in it.
+    try {
+      const u = new URL(viewer, location.origin);
+      const f = u.searchParams.get("file") || "";
+      if (f.startsWith("/pdf/")) {
+        const rel = decodeURIComponent(f.slice(5));
+        const b64 = btoa(unescape(encodeURIComponent(rel))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+        u.searchParams.set("file", "/ui/doc/" + b64);
+        return u.pathname + u.search + u.hash;
+      }
+    } catch (_) { /* keep as is */ }
+    return viewer;
+  }
+  function withClause(viewer, evidence, quote) {
+    if (!viewer || !evidence.id) return viewer;
+    viewer = idmSafe(viewer);
+    const [base, hash = ""] = viewer.split("#");
+    // keep page=…, set our clause and answer sentence; drop the old word-by-word &search=
+    const keep = hash.split("&").filter(x => x && !/^(clause|quote|search|highlight)=/.test(x));
+    const q = String(quote || "").replace(/…$/, "").trim();
+    keep.push("clause=" + encodeURIComponent(evidence.id));
+    if (q.length >= 8) keep.push("quote=" + encodeURIComponent(q.slice(0, 220)));
+    return base + "#" + keep.join("&");
+  }
+  // Our index sometimes splits one line of a policy into two clauses at "।" (e.g. "(খ) বয়স: … হবে।"
+  // and "তবে … হবে;"). Walk back through the previous clauses of the same page until the
+  // one that starts the item (a list marker such as "(খ)" or "৩."), so the web highlight covers the
+  // whole line, not half of it. Falls back to the plain link on any error.
+  const ITEM_START = /^\s*(?:\(?[০-৯0-9]{1,3}[).।:]|\(?[ক-হa-z][).]|[-•▪])/;
+  async function extendToLine(a) {
+    // Runs right after the results render, so the user's own click opens the final link:
+    // browsers only apply #:~:text= highlights on real user navigations.
+    try {
+      const r = await fetch("/ui/clause/" + encodeURIComponent(a.dataset.extendClause) + "?context=2", {credentials: "same-origin"});
+      if (!r.ok) return;
+      const c = await r.json();
+      const ctx = c.context || [];
+      const at = ctx.findIndex(x => x.target);
+      if (at < 0) return;
+      const parts = [ctx[at].text];
+      for (let i = at - 1; i >= 0 && !ITEM_START.test(parts[0]); i--) {
+        if (ctx[i].page != null && c.page != null && ctx[i].page !== c.page) break;
+        parts.unshift(ctx[i].text);
+      }
+      if (parts.length > 1) a.href = textFragmentURL(a.href.split("#")[0], a.dataset.snippet, parts.join(" "));
+    } catch (_) { /* keep the plain link */ }
   }
   function renderCard(evidence, index, data) {
-    const url = safeURL(evidence.source_url);
-    const viewer = sourceViewer(evidence);
     const isWeb = evidence.source_kind === "official_web";
-    const candidate = data.status !== "EVIDENCE_FOUND" && !isWeb;
-    return `<article id="clause-${index}" class="result-card${index === 0 ? " result-card-top" : ""}">
-      <div class="card-header"><span class="badge ${isWeb ? "badge-high" : "badge-" + (evidence.confidence_tier || "low")}">${escapeHTML(evidence.confidence_tier ? ({high:"নিশ্চিত তথ্য",medium:"সম্ভাব্য উত্তর",low:"মূল লেখা দেখুন",source:"সরকারি উৎসের তথ্য"}[evidence.confidence_tier] || text("clause")) : text(isWeb ? "web" : "clause"))}</span>${evidence.page != null ? `<span class="ministry">${escapeHTML(text("page"))} ${escapeHTML(evidence.page)}</span>` : ""}</div>
-      <h2 class="card-title">${escapeHTML(evidence.title || evidence.document_id || evidence.source_url || evidence.id)}</h2>
-      ${candidate ? `<p class="low-note">${escapeHTML(text("candidate"))}</p>` : ""}
-      ${evidence.explanation ? `<div class="explanation-box"><div class="explanation-label">সহজ ভাষায়:</div><div class="explanation-text">${escapeHTML(evidence.explanation)}</div></div>` : ""}
-      ${renderExtracted(evidence.extracted)}
-      ${!evidence.explanation ? `<p class="evidence-excerpt">${escapeHTML(excerpt(evidence, data.question))}</p>` : ""}
-      <details class="source-block"><summary>${escapeHTML(text("original"))}</summary><p class="clause-text">${escapeHTML(evidence.text)}</p></details>
-      <div class="provenance">
-        <span>${escapeHTML(text("published"))}: ${escapeHTML(dateText(evidence.published_at))}</span>
-        ${evidence.metadata && evidence.metadata.verification_method ? `<span>Verification: ${escapeHTML(evidence.metadata.verification_method)} · ${escapeHTML(evidence.metadata.date_status || "")}</span>` : ""}
-        ${isWeb && evidence.checked_at ? `<span>${escapeHTML(text("checked"))}: ${escapeHTML(dateText(evidence.checked_at))}</span>` : ""}
-        <span>${escapeHTML(text(isWeb ? "fetched" : "notChecked"))}</span>
-      </div>
-      <div class="citation"><span class="doc-id">${escapeHTML(evidence.document_id || evidence.title || "")}</span><div class="citation-links">${url ? `<a href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer" class="source-link">${escapeHTML(text("source"))}</a>` : ""}${viewer ? `<a href="${escapeHTML(viewer)}" target="_blank" rel="noopener noreferrer" class="view-link">${escapeHTML(language === "bn" ? "পিডিএফ দেখুন (পৃষ্ঠা " + evidence.page + ")" : "View PDF (page " + evidence.page + ")")}</a>` : (data.backend === "original_hybrid_two_stage" ? `<span class="no-pdf">${escapeHTML(language === "bn" ? "পিডিএফ উপলব্ধ নয়" : "PDF unavailable")}</span>` : "")}</div></div>
+    const source = safeURL(evidence.source_url);
+    const snippet = snippetFor(evidence, data.question);
+    const viewer = withClause(sourceViewer(evidence), evidence, snippetFor(evidence, data.question));
+    const href = viewer || textFragmentURL(source, snippet, evidence.text);
+    const ministry = ministryInfo(evidence);
+    const host = hostOf(source);
+    const agency = ministry ? ministry[language] : (host || (language === "bn" ? "সরকারি উৎস" : "Official source"));
+    const meta = isWeb ? [agency, host && host !== agency ? host : ""] :
+      [agency, docType(evidence), evidence.page ? text("page") + " " + bnDigits(evidence.page) : ""];
+    const icon = ministry ? `<img class="res-icon" src="${escapeHTML(ministry.logo)}" alt="">`
+      : `<span class="res-icon res-icon-letter" aria-hidden="true">${escapeHTML((agency || "?").trim().charAt(0).toUpperCase())}</span>`;
+    const title = escapeHTML(evidence.title || evidence.document_id || host || evidence.id);
+    const updated = lastUpdated(evidence.text);
+    const details = [
+      evidence.published_at ? `<span>${escapeHTML(text("published"))}: ${escapeHTML(dateText(evidence.published_at))}</span>` : "",
+      updated ? `<span>${language === "bn" ? "শেষ হালনাগাদ" : "Last updated"}: ${escapeHTML(updated)}</span>` : "",
+      isWeb && evidence.checked_at ? `<span>${escapeHTML(text("checked"))}: ${escapeHTML(dateText(evidence.checked_at))}</span>` : "",
+      source && viewer ? `<a href="${escapeHTML(source)}" target="_blank" rel="noopener noreferrer">${escapeHTML(text("source"))}</a>` : ""
+    ].filter(Boolean).join("");
+    return `<article id="clause-${index}" class="res-row">
+      <div class="res-source">${icon}<span class="res-meta">${meta.filter(Boolean).map(escapeHTML).join(" · ")}</span></div>
+      <h2 class="res-title">${href ? `<a href="${escapeHTML(href)}" target="_blank" rel="noopener noreferrer">${title}</a>` : title}</h2>
+      <p class="res-snippet">${escapeHTML(snippet)}</p>
+      <div class="res-actions">${viewer ? `<a class="res-btn" href="${escapeHTML(viewer)}" target="_blank" rel="noopener noreferrer">${language === "bn" ? "পিডিএফে দেখুন" : "Open PDF"}</a>` : ""}${source && !/\.pdf(?:[?#]|$)/i.test(source) ? `<a class="res-btn res-btn-web" href="${escapeHTML(textFragmentURL(source, snippet, evidence.text))}" target="_blank" rel="noopener noreferrer"${!isWeb ? ` data-extend-clause="${escapeHTML(evidence.id)}" data-snippet="${escapeHTML(snippet)}"` : ""}>${language === "bn" ? "ওয়েবসাইটে দেখুন" : "Open website"}</a>` : ""}</div>
+      <details class="res-more"><summary>${language === "bn" ? "মূল ধারা দেখুন" : "View original clause"}</summary>
+        <p class="res-full">${escapeHTML(evidence.text)}</p>${details ? `<div class="res-facts">${details}</div>` : ""}</details>
     </article>`;
   }
   function renderConflictCard(conflict) {
@@ -148,49 +279,55 @@
 
 
   function renderOverview(data) {
+    // Plain-language summaries for indexed clauses live in the PDF viewer panel.
+    // Web research answers keep up to three source sentences with citations here.
     const overview = data.overview || {};
-    if (!(overview.blocks || []).length) return "";
     const all = data.evidence || [];
+    if (!all.some(e => e.source_kind === "official_web")) return "";
+    const blocks = (overview.blocks || []).filter(b => !BOILERPLATE.test(b.text) && String(b.text).trim().length > 24).slice(0, 3);
+    if (!blocks.length) return "";
     const citations = ids => ids.map(id => {
       const index = all.findIndex(e => e.id === id);
       if (index < 0) return "";
       const e = all[index];
-      const url = sourceViewer(e) || safeURL(e.source_url);
-      const name = e.ministry || e.title || (language === "bn" ? "মূল উৎস" : "Source");
-      return `<a class="source-chip" href="${escapeHTML(url || "#clause-" + index)}" ${url ? 'target="_blank" rel="noopener noreferrer"' : ""}>${escapeHTML(name)} <span>[${index + 1}]</span></a>`;
+      const url = withClause(sourceViewer(e), e) || textFragmentURL(safeURL(e.source_url), snippetFor(e, data.question), e.text);
+      return `<a class="source-chip" href="${escapeHTML(url || "#clause-" + index)}" ${url ? 'target="_blank" rel="noopener noreferrer"' : ""}>${escapeHTML(bnDigits(index + 1))}</a>`;
     }).join(" ");
-    return `<section class="answer-overview"><h1>${language === "bn" ? "উৎসভিত্তিক ব্যাখ্যা" : "Answer from sources"}</h1>
-      <p class="overview-intro">${escapeHTML(overview.intro)}</p>
-      <ul class="overview-points">${overview.blocks.map(b => `<li><span>${escapeHTML(b.text)}</span> ${citations(b.evidence_ids || [])}</li>`).join("")}</ul>
-      <div class="overview-foot">${language === "bn" ? "নিচে মূল clause, নথির বিবরণ ও উৎসের লিংক দেখুন।" : "Original clauses, document details and source links are below."}</div></section>`;
+    return `<section class="answer-overview"><ol class="overview-points">${blocks.map(b => `<li><span>${escapeHTML(b.text)}</span> ${citations(b.evidence_ids || [])}</li>`).join("")}</ol></section>`;
   }
   function renderStage6Sources(data) {
+    if (data.action === "REQUEST_WEB_PERMISSION") {
+      // fast mode: ask, then re-run the same question with permission to read official websites
+      const bn = language === "bn";
+      return `<section class="res-status web-permission">
+        <p class="res-status-q">${escapeHTML(bn ? "সংরক্ষিত নথিতে যথেষ্ট তথ্য পাওয়া যায়নি। সরকারি ওয়েবসাইটে খুঁজব?" : "Stored documents do not have enough information. Search official government websites?")}</p>
+        <div class="res-status-actions"><button type="button" class="btn-primary" data-web="yes">${bn ? "সরকারি উৎসে খুঁজুন" : "Search official sources"}</button><button type="button" class="btn-plain" data-web="no">${bn ? "এখন নয়" : "Not now"}</button></div>
+        <p class="res-status-note">${escapeHTML(bn ? "শুধু .gov.bd সরকারি ওয়েবসাইট পড়া হবে।" : "Only official .gov.bd websites are read.")}</p></section>`;
+    }
     if (data.action !== "REQUEST_RESEARCH_PERMISSION") return "";
     const offer = data.research_offer;
-    let html = `<section class="status-panel status-warning"><h2>নতুন গবেষণার অনুমতি প্রয়োজন</h2><p>এই প্রশ্নের যথেষ্ট তথ্য জ্ঞানভান্ডারে নেই। সরকারি উৎস থেকে খুঁজে তথ্য যোগ করতে অনুমতি দিন।</p>`;
-    if (offer && offer.available) {
-      html += `<p><strong>দপ্তর:</strong> ${escapeHTML(offer.ministry)} · <strong>বিষয়:</strong> ${escapeHTML(offer.program)}</p>
-        <p>${escapeHTML(offer.conditional_update_disclosure)}</p>
-        <details><summary>অনুসন্ধানের পরিসর</summary><p>${escapeHTML((offer.hosts || []).join(", "))}</p><p>সর্বোচ্চ ${escapeHTML(offer.max_http_requests)} HTTP request · ${escapeHTML(offer.max_pages)} পৃষ্ঠা</p></details>
-        <div class="research-controls" data-research-ticket="${escapeHTML(offer.ticket)}">
-          <label><input type="checkbox" id="research-ack"> সরকারি উৎসে গবেষণা, পাওয়া readable content জ্ঞানভান্ডারে যোগ করা এবং প্রশ্নটি আবার চালানোর অনুমতি দিচ্ছি।</label>
-          <div><button type="button" data-research-action="approve" disabled>গবেষণা শুরু করুন</button><button type="button" data-research-action="deny">বাতিল করুন</button></div><p class="research-state" role="status"></p></div>`;
-    } else html += `<p>${escapeHTML((offer && offer.reason) || "এই বিষয়ের সরকারি উৎসের পরিসর নির্ধারণ করা যায়নি।")}</p>`;
-    return html + "</section>";
+    const bn = language === "bn";
+    if (!(offer && offer.available)) {
+      return `<section class="res-status"><p>${escapeHTML(bn ? "সংরক্ষিত নথিতে যথেষ্ট তথ্য পাওয়া যায়নি, এবং এই বিষয়ের সরকারি ওয়েবসাইট চিহ্নিত করা যায়নি।" : "Not enough information in stored documents, and no official website could be identified for this topic.")}</p></section>`;
+    }
+    return `<section class="res-status research-controls" data-research-ticket="${escapeHTML(offer.ticket)}">
+      <p class="res-status-q">${escapeHTML(bn ? "সংরক্ষিত নথিতে যথেষ্ট তথ্য পাওয়া যায়নি। সরকারি ওয়েবসাইটে খুঁজব?" : "Stored documents do not have enough information. Search official websites?")}</p>
+      <div class="res-status-actions"><button type="button" class="btn-primary" data-research-action="approve">${bn ? "সরকারি উৎসে খুঁজুন" : "Search official sources"}</button><button type="button" class="btn-plain" data-research-action="deny">${bn ? "এখন নয়" : "Not now"}</button></div>
+      <p class="res-status-note">${escapeHTML((bn ? "যেসব সাইটে খোঁজা হবে: " : "Sites searched: ") + (offer.hosts || []).join(", "))}. ${escapeHTML(bn ? "পাওয়া সরকারি তথ্য জ্ঞানভান্ডারে যোগ হবে।" : "Readable official content found will be added to the index.")}</p>
+      <p class="research-state" role="status"></p></section>`;
   }
   function renderResults(data) {
     const route = data.route === "RAG" ? "rag" : data.route === "CLARIFY" ? "clarify" : "live";
     const found = data.status === "EVIDENCE_FOUND";
     let note = text(found ? "foundNote" : data.status === "UNAVAILABLE" ? "unavailableNote" : "verifyNote");
     if (data.status === "CLARIFICATION_REQUIRED") note = data.answer;
-    let html = found ? renderOverview(data) : `<section class="status-panel status-warning"><div class="route-row"><span class="badge badge-low">${escapeHTML(text(route))}</span></div><h1>${escapeHTML(data.action === "REQUEST_RESEARCH_PERMISSION" ? "নতুন তথ্য অনুসন্ধান প্রয়োজন" : text(data.status))}</h1><p>${escapeHTML(note)}</p></section>`;
-    if (data.translated) html += `<div class="translation-note"><span class="label">অনুবাদিত প্রশ্ন:</span><span class="value">${escapeHTML(data.translated)}</span></div>`;
+    let html = found ? renderOverview(data)
+      : (/^REQUEST_(RESEARCH|WEB)_PERMISSION$/.test(data.action || "") ? "" : `<section class="res-status"><p>${escapeHTML(note)}</p></section>`);
     (data.conflicts || []).forEach(conflict => { html += renderConflictCard(conflict); });
     html += renderStage6Sources(data);
-    if (!(data.overview && (data.overview.blocks || []).length) && (data.evidence || []).length && data.answer) html += `<section class="result-card"><h2 class="card-title">${language === "bn" ? "উত্তর ও সমর্থনকারী উদ্ধৃতি" : "Answer and supporting quote"}</h2><p class="stage6-clause-text">${escapeHTML(data.answer)}</p></section>`;
     if (!(data.evidence || []).length && data.answer) html += `<div class="no-results"><p>${escapeHTML(data.answer)}</p></div>`;
     (data.evidence || []).forEach((item, index) => { html += renderCard(item, index, data); });
-    html += `<details class="diagnostics"><summary>${escapeHTML(text("diagnostics"))}</summary>
+    if (debugMode()) html += `<details class="diagnostics"><summary>${escapeHTML(text("diagnostics"))}</summary>
       <p>Generation: ${escapeHTML(data.generation || "")} · Current applicability verified: ${Boolean(data.current_policy_verified)}</p>
       <p>${escapeHTML(text("backend"))}: ${escapeHTML(data.backend)}${String(data.backend).includes("corpus_bm25") ? `<br>${escapeHTML(text("baseline"))}` : ""}</p>
       <p>${escapeHTML(text("elapsed"))}: ${escapeHTML(data.elapsed_ms)} ms</p>
@@ -198,11 +335,13 @@
       <pre>${escapeHTML((data.trace || []).join(" → "))}</pre>
     </details>`;
     document.getElementById("results-container").innerHTML = html;
+    document.querySelectorAll("a[data-extend-clause]").forEach(extendToLine);
+    document.querySelectorAll(".web-permission [data-web]").forEach(b => b.addEventListener("click", () => {
+      if (b.dataset.web === "yes") runSearch(data.question, {allow_web: true});
+      else b.closest(".web-permission").innerHTML = `<p>${escapeHTML(language === "bn" ? "ঠিক আছে, ওয়েবে খোঁজা হয়নি।" : "OK, the web was not searched.")}</p>`;
+    }));
     const controls = document.querySelector(".research-controls");
     if (controls) {
-      const ack = controls.querySelector("#research-ack");
-      const allow = controls.querySelector('[data-research-action="approve"]');
-      ack.addEventListener("change", () => { allow.disabled = !ack.checked; });
       controls.querySelectorAll("[data-research-action]").forEach(button => {
         button.addEventListener("click", () => researchDecision(controls, button.dataset.researchAction));
       });
@@ -225,8 +364,9 @@
     controls.querySelectorAll("button").forEach(b => b.disabled = true);
     try {
       const result = await researchPost("/ui/research/decision", ticket,
-        {decision, allow_conditional_update:decision === "approve" && controls.querySelector("#research-ack").checked});
-      status.textContent = decision === "deny" ? "অনুমতি বাতিল হয়েছে। কোনো crawl বা update হয়নি।" : "অনুমোদিত গবেষণা শুরু হয়েছে…";
+        {decision, allow_conditional_update:decision === "approve"});
+      status.textContent = decision === "deny" ? (language === "bn" ? "ঠিক আছে, ওয়েবে খোঁজা হয়নি।" : "OK, the web was not searched.")
+        : (language === "bn" ? "সরকারি উৎসে খোঁজা হচ্ছে…" : "Searching official sources…");
       if (result.status === "crawling") {
         researchJob = {ticket};
         pollResearch(controls, ticket);
@@ -237,7 +377,7 @@
     if (controls.querySelector("[data-research-cancel]")) return;
     const button = document.createElement("button");
     button.type = "button"; button.dataset.researchCancel = "1";
-    button.textContent = "চলমান গবেষণা বাতিল করুন";
+    button.textContent = language === "bn" ? "বাতিল করুন" : "Cancel"; button.className = "btn-plain";
     button.addEventListener("click", async () => {
       button.disabled = true;
       try { await researchPost("/ui/research/cancel", ticket); pollResearch(controls, ticket); }
@@ -258,9 +398,10 @@
       try {
         const state = await researchPost("/ui/research/status", ticket);
         const detail = state.detail || {};
-        status.textContent = (progress[state.status] || state.status) + " · active index-এ নতুন item: " + state.index_writes +
-          (detail.message_bn || detail.message ? " · " + (detail.message_bn || detail.message) : "");
-        if (detail.issues) status.textContent += " · " + detail.issues.map(i => (i.reasons || []).join(", ")).join("; ");
+        const busy = ["crawling","processing","processed","verifying","updating","activating","requerying","staged_unverified"].includes(state.status);
+        status.textContent = busy ? (language === "bn" ? "সরকারি উৎসে খোঁজা হচ্ছে… (" + (progress[state.status] || state.status) + ")" : "Searching official sources… (" + state.status + ")")
+          : (progress[state.status] || state.status) + (detail.message_bn || detail.message ? " · " + (detail.message_bn || detail.message) : "");
+        if (debugMode() && detail.issues) status.textContent += " · " + detail.issues.map(i => (i.reasons || []).join(", ")).join("; ");
         if (state.can_cancel) cancelControl(controls, ticket);
         if (["answer_ready","research_complete"].includes(state.status) && state.result) {
           researchJob = null; lastResult = state.result; renderResults(lastResult); return;
@@ -268,7 +409,7 @@
         if (["crawling","processing","processed","verifying","updating","activating","requerying","cancelling","staged_unverified"].includes(state.status)) {
           researchPoll = setTimeout(update, 2000);
         } else {
-          if (detail.error_type) status.textContent += " · " + detail.error_type + ": " + (detail.message || "");
+          if (debugMode() && detail.error_type) status.textContent += " · " + detail.error_type + ": " + (detail.message || "");
           const cancel = controls.querySelector("[data-research-cancel]");
           if (cancel && !state.can_cancel) cancel.disabled = true;
         }
@@ -284,21 +425,22 @@
     container.innerHTML = `<div class="error" role="alert"><p>${escapeHTML(message)}</p><button type="button" class="retry-button">${escapeHTML(text("retry"))}</button></div>`;
     container.querySelector("button").addEventListener("click", () => runSearch(question));
   }
-  async function runSearch(question) {
+  async function runSearch(question, opts) {
     const loading = document.getElementById("loading");
     if (!loading) return;
     if (question.trim().length < 2 || question.length > 2000) { showError(text("invalid"), question); return; }
     if (!csrf()) { showLogin(); showError(text("signIn"), question); return; }
     if (activeController) activeController.abort();
     const controller = new AbortController(); activeController = controller;
-    loading.textContent = text("loading"); loading.hidden = false;
+    loading.textContent = opts && opts.allow_web ? (language === "bn" ? "সরকারি ওয়েবসাইটে খোঁজা হচ্ছে…" : "Searching official websites…") : text("loading");
+    loading.hidden = false;
     document.getElementById("results-container").innerHTML = "";
     const timeout = setTimeout(() => controller.abort(), 210000); // Stage 6 verifies the pair in a separate process
     try {
       const response = await fetch("/ui/query", {
         method: "POST", credentials: "same-origin", signal: controller.signal,
         headers: {"Content-Type":"application/json", "X-CSRF-Token":csrf()},
-        body: JSON.stringify({question: question.trim(), top_k:5})
+        body: JSON.stringify(Object.assign({question: question.trim(), top_k:5}, opts || {}))
       });
       if (response.status === 401) { showLogin(); throw new Error(text("expired")); }
       if (response.status === 503) throw new Error(text("rate"));
@@ -318,12 +460,25 @@
     input.placeholder = input.getAttribute("data-" + language + "-placeholder") || text("invalid");
     input.setAttribute("aria-label", language === "bn" ? "আপনার প্রশ্ন" : "Your question");
     document.getElementById("lang-toggle-link").textContent = language === "bn" ? "English" : "বাংলা";
+    // Whole interface follows the language; the emblem stays, the wordmark is Bangla or English.
+    const word = document.querySelector(".word-main");
+    if (word) { word.src = language === "bn" ? "/logo/unmochon_word_bn.png" : "/logo/unmochon_word_en.png"; word.alt = language === "bn" ? "উন্মোচন" : "Unmochon"; }
+    document.title = document.querySelector(".results-page")
+      ? (language === "bn" ? "উন্মোচন | ফলাফল" : "Unmochon | Results")
+      : (language === "bn" ? "উন্মোচন" : "Unmochon");
+    const submit = document.querySelector('#search-form button[type="submit"]');
+    if (submit) submit.setAttribute("aria-label", language === "bn" ? "খুঁজুন" : "Search");
+    const home = document.querySelector(".search-logo");
+    if (home) home.setAttribute("aria-label", language === "bn" ? "হোম" : "Home");
     if (lastResult) renderResults(lastResult);
   }
   document.addEventListener("DOMContentLoaded", () => {
     const overviewStyles = document.createElement('link');
     overviewStyles.rel = 'stylesheet'; overviewStyles.href = '/static/overview.css';
     document.head.appendChild(overviewStyles);
+    const rowStyles = document.createElement('link');  // compact result rows; style.css stays byte-identical
+    rowStyles.rel = 'stylesheet'; rowStyles.href = '/static/results.css';
+    document.head.appendChild(rowStyles);
     try { language = localStorage.getItem("unmochon-language") === "en" ? "en" : "bn"; } catch (_) {}
     applyLanguage();
     document.getElementById("lang-toggle-link").addEventListener("click", event => {

@@ -4,8 +4,15 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI,Header,HTTPException
 from .config import Settings
 from .orchestrator import Orchestrator
-from .base_orchestrator import BaseOrchestrator
 from .schemas import Query,Response
+
+def make_orchestrator(settings):
+    """original = the in-process hybrid two-stage pipeline, wrapped by the orchestrator so that
+    known services and corpus gaps can offer an official-website search (after permission)."""
+    if settings.rag_backend == "original":
+        from .original import OriginalBackend
+        return Orchestrator(settings, rag=OriginalBackend(settings))
+    return Orchestrator(settings)
 
 def create_app(settings=None,orchestrator=None):
     settings=settings or Settings.load()
@@ -16,7 +23,7 @@ def create_app(settings=None,orchestrator=None):
         if settings.rag_backend == "original" and orchestrator is None:
             database_lock.acquire()
         try:
-            app.state.orchestrator=orchestrator or await asyncio.to_thread(BaseOrchestrator if settings.rag_backend == "original" else Orchestrator,settings)
+            app.state.orchestrator=orchestrator or await asyncio.to_thread(make_orchestrator,settings)
             app.state.capacity=asyncio.Semaphore(4)
             yield
         finally:
