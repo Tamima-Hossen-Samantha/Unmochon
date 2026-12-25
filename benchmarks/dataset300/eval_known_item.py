@@ -297,9 +297,13 @@ def main() -> None:
                     help="save the dev-chosen reranker settings to config/reranker.json (the app reads it)")
     ap.add_argument("--banglish", action="store_true",
                     help="reranker systems first rewrite Banglish questions in Bangla (the app's Ollama step)")
+    ap.add_argument("--skip-app", action="store_true",
+                    help="baselines and --extra-models only: the app is not loaded (one index connection, less memory)")
     ap.add_argument("--ablation", action="store_true",
                     help="also score variants of the app's pipeline (documents kept, ministry filter, OOS gate)")
     a = ap.parse_args()
+    if a.skip_app and (a.ablation or a.rerank):
+        ap.error("--skip-app cannot be combined with --ablation or --rerank")
     out = Path(a.out_dir)
     out.mkdir(parents=True, exist_ok=True)
 
@@ -319,8 +323,9 @@ def main() -> None:
     # ministry inference, its two-stage search) + the app's OCR-garbage filter, explanations off.
     from unmochon_live.config import Settings
     from unmochon_live.original import OriginalBackend
-    app_backend = OriginalBackend(Settings.load())
-    app_backend.original.build_plain_explanation = lambda *x, **k: None
+    app_backend = None if a.skip_app else OriginalBackend(Settings.load())
+    if app_backend:
+        app_backend.original.build_plain_explanation = lambda *x, **k: None
     # Name the dense baseline after the model the index was actually built with (from .env).
     from unmochon_live.retrieval import config as rcfg
     dense_name = f"Dense ({Path(str(rcfg.EMBED_MODEL)).name})"
@@ -343,7 +348,7 @@ def main() -> None:
         dm = ExtraDense(name, r.collection, Path(a.emb_cache) if a.emb_cache else out / "emb_cache")
         short = name.split("/")[-1]
         extra.append((f"Dense ({short})", f"BM25 + {short} RRF", dm))
-    SYSTEMS[:] = BASE_SYSTEMS + [x for e in extra for x in e[:2]] + [FULL] + \
+    SYSTEMS[:] = BASE_SYSTEMS + [x for e in extra for x in e[:2]] + ([] if a.skip_app else [FULL]) + \
         ([v[0] for v in ABLATIONS] if a.ablation else []) + ([RERANK] if a.rerank else [])
     if a.rerank:
         from unmochon_live import rerank as rr
@@ -393,12 +398,15 @@ def main() -> None:
             t = time.perf_counter(); fx = [i for i, _ in r._rrf([dm.search(ex, 50), bm50], 60)][:DEPTH]
             lat[hname].append(time.perf_counter() - t + lat["BM25"][-1])
             got.update({dname: dx, hname: fx})
-        t = time.perf_counter()
-        served = app_backend._search(text, DEPTH)
-        lat[FULL].append(time.perf_counter() - t)
-        fu = [e.id for e in served.evidence]
+        if app_backend:
+            t = time.perf_counter()
+            served = app_backend._search(text, DEPTH)
+            lat[FULL].append(time.perf_counter() - t)
+            fu = [e.id for e in served.evidence]
+            got[FULL] = fu
+        else:
+            served, fu = None, []
         declined = not fu  # the app shows nothing = it declined the question
-        got[FULL] = fu
         if a.ablation:
             for name, top_docs, use_ministry, gate in ABLATIONS:
                 t = time.perf_counter()
@@ -438,7 +446,7 @@ def main() -> None:
             continue
         if q["case_type"] == "verified_missing":
             gaps_n += 1
-            gaps_not_confident += not served.sufficient
+            gaps_not_confident += bool(served) and not served.sufficient
             continue
         if q not in eval_rows:
             continue
@@ -503,9 +511,10 @@ def main() -> None:
     ans = [q for q in eval_rows if q["case_type"] == "answerable"]
     mis = [q for q in eval_rows if q["case_type"] == "misspelled"]
     by_id = {q["query_id"]: q for q in eval_rows}
-    app_rr = getattr(app_backend.original, "reranker", None)
+    app_rr = getattr(app_backend.original, "reranker", None) if app_backend else None
     report = {
-        "app_pipeline": ("reranker " + json.dumps(app_rr.cfg)) if app_rr else "old two-stage search (no config/reranker.json)",
+        "app_pipeline": "not run (--skip-app)" if not app_backend else
+                        ("reranker " + json.dumps(app_rr.cfg)) if app_rr else "old two-stage search (no config/reranker.json)",
         "method": "known-item: LLM-drafted questions, gold = source clause (strict) / its document (doc). "
                   "No ministry filter. Human-verified evaluation in progress.",
         "counts": {"answerable_evaluated": len(ans), "misspelled_evaluated": len(mis),
@@ -531,7 +540,7 @@ def main() -> None:
                  "gained_by_typo": sum(1 for x, y in zip(o, t) if y and not x)}
     report["misspelled_paired"] = rb
     # significance: Unmochon full vs each baseline, Strict Hit@5, exact McNemar (paired)
-    main = V2 if a.rerank else FULL  # the proposed system each baseline is compared with
+    main = V2 if a.rerank else FULL if app_backend else "Hybrid RRF"  # the system each baseline is compared with
     full_v = hits_vector(ans, runs[main])
     report["significance_vs_full_hit@5"] = {"compared_system": main}
     for s in [x for x in SYSTEMS if x != main]:
@@ -540,6 +549,8 @@ def main() -> None:
         c = sum(1 for f, x in zip(full_v, base) if x and not f)
         report["significance_vs_full_hit@5"][s] = {"full_wins": b, "baseline_wins": c,
                                                    "mcnemar_p": mcnemar_exact(b, c)}
+    if not app_backend:  # the app was not run: no out-of-scope or coverage numbers
+        oos_rows, gaps_n = [], 0
     report["out_of_scope_declined_by_full_system"] = {"k": oos_declined, "n": len(oos_rows),
                                                       "rate": round(oos_declined / len(oos_rows), 3) if oos_rows else 0}
     report["coverage_gaps_not_answered_confidently"] = {"k": gaps_not_confident, "n": gaps_n,

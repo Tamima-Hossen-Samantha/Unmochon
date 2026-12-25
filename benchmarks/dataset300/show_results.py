@@ -4,7 +4,7 @@
   python benchmarks/dataset300/show_results.py results/poster_eval_v5 --make-engine-sheet results/engine_compare.csv
 
 Table 1  Unmochon vs methods used in published work, all run on OUR held-out questions and corpus.
-         --others: an eval_known_item.py run with --extra-models (other published embedding models).
+         --others: one or more eval_known_item.py runs with --extra-models (other published embedding models).
 Table 2  (literature comparison: not printed here, see the poster).
 Extra    Robustness: spelling mistakes / Banglish, and out-of-scope questions (for the poster text).
 Table 3  Unmochon vs Google / Bing / ChatGPT on 30 held-out questions; the sheet is filled by hand.
@@ -109,7 +109,7 @@ def make_engine_sheet(qs, rep, path):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("out", nargs="?", default="results/poster_eval_v5")
-    ap.add_argument("--others", default="", help="eval_known_item.py run with --extra-models")
+    ap.add_argument("--others", nargs="*", default=[], help="eval_known_item.py run(s) with --extra-models")
     ap.add_argument("--engines", default="", help="filled engine_compare.csv")
     ap.add_argument("--make-engine-sheet", default="", help="write the blank Google/Bing/ChatGPT sheet here")
     a = ap.parse_args()
@@ -119,8 +119,10 @@ def main():
     if a.make_engine_sheet:
         return make_engine_sheet(qs, rep, Path(a.make_engine_sheet))
 
-    others = Path(a.others) if a.others else None
-    orep = json.loads((others / "known_item_report.json").read_text(encoding="utf-8")) if others else {}
+    runs = [(rep, out)] + [(json.loads((Path(o) / "known_item_report.json").read_text(encoding="utf-8")), Path(o))
+                           for o in a.others]
+    def find(key, section):  # first run that scored this method (the main run wins)
+        return next(((r, f) for r, f in runs if key in section(r)), (None, None))
     held = heldout_ids(qs, rep)
     ours = preds(out, OURS[2])
     gold = lambda i: qs[i]["source_clause_id"]
@@ -129,8 +131,8 @@ def main():
     # TABLE 1 - every method on the same held-out questions, same clauses
     rows = []
     for key, label, fname, ref in METHODS + [OURS]:
-        src, folder = (rep, out) if key in rep["answerable_by_split"]["heldout"] else (orep, others)
-        if not src or key not in src["answerable_by_split"]["heldout"]:
+        src, folder = find(key, lambda r: r["answerable_by_split"]["heldout"])
+        if not src:
             continue
         b, p = src["answerable_by_split"]["heldout"][key], preds(folder, fname)
         if key == OURS[0]:
@@ -150,8 +152,8 @@ def main():
     # EXTRA - robustness (for the poster text)
     typo_rows = []
     for key, label, _, ref in METHODS + [OURS]:
-        src = rep if key in rep["misspelled_paired"] else orep
-        if src and key in src.get("misspelled_paired", {}):
+        src, _ = find(key, lambda r: r.get("misspelled_paired", {}))
+        if src:
             t = src["misspelled_paired"][key]
             o, m = t["original_strict_hit@5"]["rate"], t["misspelled_strict_hit@5"]["rate"]
             typo_rows.append([f"{label} {ref}".strip(), pct(o), pct(m), f"{100 * (m - o):+.1f} pts"])

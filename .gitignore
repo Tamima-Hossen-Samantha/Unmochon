@@ -53,3 +53,4 @@ results/form_test*
 *Responses*.xlsx
 .env*
 .database.lock
+results/*/emb_cache/
