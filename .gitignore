@@ -42,7 +42,14 @@ reference_pipelines/
 
 # generated / large
 docs/project_dump.md
-data/tts_cache/docs/project_dump.md
+data/tts_cache/
+docs/project_dump.md
 data/tts_cache/
 /*.txt
 data/pt_nli/*.key.jsonl
+data/pdf_cache/
+*.wav
+results/form_test*
+*Responses*.xlsx
+.env*
+.database.lock

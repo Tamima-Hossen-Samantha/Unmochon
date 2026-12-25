@@ -1,4 +1,0 @@
-Loaded 28 test questions
-
-Loading retriever (model + indexes, may take ~30s first time) ...
-
